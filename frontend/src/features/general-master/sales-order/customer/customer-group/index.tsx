@@ -1,0 +1,375 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react"
+import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
+import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
+import { ServerDataTable } from "@/components/server-data-table"
+import { Button } from "@/components/ui/button"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { toast } from "@/components/ui/toast"
+import { ImportExcelDialog } from "@/components/import-excel-dialog"
+import { downloadExcel, downloadExcelTemplate, readExcelFile, type ExcelColumn } from "@/lib/excel"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  importMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
+
+type Row = {
+  id: string
+  cg_cust_group: string
+  cg_cust_group_desc: string | null
+  cg_cust_group_short: string | null
+  cg_def_price_code: string | null
+  cg_def_disc_code: string | null
+}
+const excelColumns: ExcelColumn[] = [
+  { key: "cg_cust_group", header: "cg_cust_group" },
+  { key: "cg_cust_group_desc", header: "cg_cust_group_desc" },
+  { key: "cg_cust_group_short", header: "cg_cust_group_short" },
+  { key: "cg_def_price_code", header: "cg_def_price_code" },
+  { key: "cg_def_disc_code", header: "cg_def_disc_code" },
+]
+
+export function CustomerGroupPage() {
+  const [rows, setRows] = useState<Row[]>([])
+  const [total, setTotal] = useState(0)
+  const [pageCount, setPageCount] = useState(1)
+  const [loading, setLoading] = useState(true)
+  const [search, setSearch] = useState("")
+  const [searchDraft, setSearchDraft] = useState("")
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
+  const [sorting, setSorting] = useState<SortingState>([])
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [editing, setEditing] = useState<Row | null>(null)
+  const [values, setValues] = useState<Record<string, unknown>>({})
+  const [saving, setSaving] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [priceOptions, setPriceOptions] = useState<{ value: string; label: string }[]>([])
+  const load = useCallback(async () => {
+    setLoading(true)
+    try {
+      const params = new URLSearchParams({
+        page: String(pagination.pageIndex + 1),
+        per_page: String(pagination.pageSize),
+        search,
+      })
+      const sort = sorting[0]
+      if (sort) {
+        params.set("sort", sort.id)
+        params.set("direction", sort.desc ? "desc" : "asc")
+      }
+      const result = await listMasterData<Row>("customer-groups", params)
+      setRows(result.data)
+      setTotal(result.total)
+      setPageCount(result.last_page)
+    } catch (cause) {
+      toast.add({
+        title: "Could not load customer groups",
+        description: cause instanceof Error ? cause.message : "Please try again.",
+        type: "error",
+      })
+    } finally {
+      setLoading(false)
+    }
+  }, [pagination.pageIndex, pagination.pageSize, sorting, search])
+  const loadOptions = useCallback(async () => {
+    try {
+      const result = await listMasterData<{ ipc_code: string; ipc_desc: string | null }>(
+        "price-types",
+        new URLSearchParams({ page: "1", per_page: "100" }),
+      )
+      setPriceOptions(
+        result.data.map((item) => ({
+          value: item.ipc_code,
+          label: item.ipc_desc ? `${item.ipc_code} - ${item.ipc_desc}` : item.ipc_code,
+        })),
+      )
+    } catch (cause) {
+      toast.add({
+        title: "Could not load price types",
+        description: cause instanceof Error ? cause.message : "Please try again.",
+        type: "error",
+      })
+    }
+  }, [])
+  useEffect(() => {
+    const timeout = window.setTimeout(() => void load(), 0)
+    return () => window.clearTimeout(timeout)
+  }, [load])
+  useEffect(() => {
+    const timeout = window.setTimeout(() => void loadOptions(), 0)
+    return () => window.clearTimeout(timeout)
+  }, [loadOptions])
+  const openDrawer = useCallback((record: Row | null = null) => {
+    setEditing(record)
+    setValues(record ? { ...record } : {})
+    setDrawerOpen(true)
+  }, [])
+  const removeRecord = useCallback(
+    async (record: Row) => {
+      if (!window.confirm("Delete this customer group?")) return
+      try {
+        await deleteMasterData("customer-groups", record.id)
+        toast.add({ title: "Customer group deleted", type: "success" })
+        await load()
+      } catch (cause) {
+        toast.add({
+          title: "Could not delete customer group",
+          description: cause instanceof Error ? cause.message : "Please try again.",
+          type: "error",
+        })
+      }
+    },
+    [load],
+  )
+  const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("cg_cust_group", {
+        header: "Group",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("cg_cust_group_desc", { header: "Description" }),
+      columnHelper.accessor("cg_cust_group_short", { header: "Short" }),
+      columnHelper.accessor("cg_def_price_code", { header: "Price Code" }),
+      columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
+              <EllipsisIcon data-icon="inline" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => openDrawer(row.original)}>
+                <PencilIcon data-icon="inline-start" />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}>
+                <Trash2Icon data-icon="inline-start" />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      }),
+    ],
+    [columnHelper, openDrawer, removeRecord],
+  )
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setSaving(true)
+    try {
+      if (editing) await updateMasterData("customer-groups", editing.id, values)
+      else await createMasterData("customer-groups", values)
+      toast.add({ title: editing ? "Customer group updated" : "Customer group created", type: "success" })
+      setDrawerOpen(false)
+      await load()
+    } catch (cause) {
+      toast.add({
+        title: "Could not save customer group",
+        description: cause instanceof Error ? cause.message : "Please try again.",
+        type: "error",
+      })
+    } finally {
+      setSaving(false)
+    }
+  }
+  async function importFile(file: File) {
+    try {
+      const rows = await readExcelFile(file)
+      const result = await importMasterData("customer-groups", { rows })
+      toast.add({ title: "Import completed", description: `${result.imported} record(s) imported.`, type: "success" })
+      await load()
+    } catch (cause) {
+      toast.add({
+        title: "Could not import customer groups",
+        description: cause instanceof Error ? cause.message : "Please try again.",
+        type: "error",
+      })
+    }
+  }
+  async function exportRows() {
+    try {
+      const result = await exportMasterData<Record<string, unknown>>("customer-groups")
+      await downloadExcel(result.data, excelColumns, "customer-groups.xls")
+    } catch (cause) {
+      toast.add({
+        title: "Could not export customer groups",
+        description: cause instanceof Error ? cause.message : "Please try again.",
+        type: "error",
+      })
+    }
+  }
+  function setField(name: string, value: unknown) {
+    setValues((current) => ({ ...current, [name]: value }))
+  }
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / SALES ORDER / CUSTOMER</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Customer Group</h1>
+          <p className="text-sm text-muted-foreground">Manage customer groups and defaults.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".xls,.xml,.csv"
+            className="hidden"
+            onChange={(event) => {
+              const file = event.target.files?.[0]
+              if (file) void importFile(file)
+            }}
+          />
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "customer-groups.xls")}>
+            <FileDownIcon data-icon="inline-start" />
+            Template
+          </Button>
+          <ImportExcelDialog endpoint="customer-groups" title="Customer Groups" onImported={load} />
+          <Button variant="outline" onClick={() => void exportRows()}>
+            <DownloadIcon data-icon="inline-start" />
+            Export
+          </Button>
+          <Button onClick={() => openDrawer()}>
+            <PlusIcon data-icon="inline-start" />
+            Add customer group
+          </Button>
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="relative flex-1">
+          <SearchIcon className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground size-4" />
+          <Input
+            value={searchDraft}
+            onChange={(event) => setSearchDraft(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                setPagination((current) => ({ ...current, pageIndex: 0 }))
+                setSearch(searchDraft)
+              }
+            }}
+            placeholder="Search customer groups..."
+            className="pl-9"
+          />
+        </div>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
+      </div>
+      <ServerDataTable
+        data={rows}
+        columns={columns}
+        loading={loading}
+        pagination={pagination}
+        pageCount={pageCount}
+        sorting={sorting}
+        total={total}
+        onPaginationChange={setPagination}
+        onSortingChange={setSorting}
+      />
+      <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
+        <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
+          <DrawerHeader className="border-b">
+            <DrawerTitle>{editing ? "Edit Customer Group" : "Create Customer Group"}</DrawerTitle>
+            <DrawerDescription>Enter customer group fields.</DrawerDescription>
+          </DrawerHeader>
+          <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
+            <div className="flex-1 overflow-y-auto px-4 py-5">
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="cg_cust_group">Customer group *</FieldLabel>
+                  <Input
+                    id="cg_cust_group"
+                    value={String(values.cg_cust_group ?? "")}
+                    onChange={(event) => setField("cg_cust_group", event.target.value)}
+                    maxLength={10}
+                    required
+                  />
+                  <FieldDescription>Unique customer group code.</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="cg_cust_group_desc">Description</FieldLabel>
+                  <Input
+                    id="cg_cust_group_desc"
+                    value={String(values.cg_cust_group_desc ?? "")}
+                    onChange={(event) => setField("cg_cust_group_desc", event.target.value)}
+                    maxLength={40}
+                  />
+                  <FieldDescription>Customer group description.</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="cg_cust_group_short">Short name</FieldLabel>
+                  <Input
+                    id="cg_cust_group_short"
+                    value={String(values.cg_cust_group_short ?? "")}
+                    onChange={(event) => setField("cg_cust_group_short", event.target.value)}
+                    maxLength={30}
+                  />
+                  <FieldDescription>Short display name.</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel>Default price code</FieldLabel>
+                  <Select
+                    value={String(values.cg_def_price_code ?? "")}
+                    onValueChange={(value) => setField("cg_def_price_code", value)}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select price type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {priceOptions.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FieldDescription>Default price code relation.</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="cg_def_disc_code">Default discount code</FieldLabel>
+                  <Input
+                    id="cg_def_disc_code"
+                    value={String(values.cg_def_disc_code ?? "")}
+                    onChange={(event) => setField("cg_def_disc_code", event.target.value)}
+                    maxLength={10}
+                  />
+                  <FieldDescription>Default discount code.</FieldDescription>
+                </Field>
+              </FieldGroup>
+            </div>
+            <DrawerFooter className="border-t">
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving}>
+                {saving ? "Saving..." : "Save"}
+              </Button>
+            </DrawerFooter>
+          </form>
+        </DrawerContent>
+      </Drawer>
+    </div>
+  )
+}

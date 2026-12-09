@@ -1,0 +1,58 @@
+const TOKEN_KEY = "ids.auth.token"
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const token = sessionStorage.getItem(TOKEN_KEY)
+  const response = await fetch(path, {
+    ...options,
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
+  })
+  const data = await response.json().catch(() => null)
+  if (!response.ok) {
+    throw new Error(
+      typeof data === "object" && data !== null && "message" in data && typeof data.message === "string"
+        ? data.message
+        : "Request failed.",
+    )
+  }
+  return data as T
+}
+
+export function listMasterData<T>(path: string, params: URLSearchParams) {
+  return request<{ data: T[]; current_page: number; last_page: number; per_page: number; total: number }>(
+    `/api/${path}?${params.toString()}`,
+  )
+}
+
+export function createMasterData<T>(path: string, values: T) {
+  return request<{ data: T }>(`/api/${path}`, {
+    method: "POST",
+    body: JSON.stringify(values),
+  })
+}
+
+export function updateMasterData<T>(path: string, id: string, values: T) {
+  return request<{ data: T }>(`/api/${path}/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(values),
+  })
+}
+
+export function deleteMasterData(path: string, id: string) {
+  return request<{ message: string }>(`/api/${path}/${id}`, { method: "DELETE" })
+}
+
+export function importMasterData(path: string, rows: Record<string, unknown>) {
+  return request<{ imported: number }>(`/api/${path}/import`, {
+    method: "POST",
+    body: JSON.stringify(rows),
+  })
+}
+
+export function exportMasterData<T>(path: string) {
+  return request<{ data: T[] }>(`/api/${path}/export`)
+}
