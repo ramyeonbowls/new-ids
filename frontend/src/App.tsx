@@ -87,6 +87,26 @@ const CustomerSubBeatPage = lazy(() =>
     default: module.CustomerSubBeatPage,
   })),
 )
+const CustomerIndustryPage = lazy(() =>
+  import("@/features/general-master/sales-order/customer/customer-industry").then((module) => ({
+    default: module.CustomerIndustryPage,
+  })),
+)
+const CustomerMarketPage = lazy(() =>
+  import("@/features/general-master/sales-order/customer/customer-market").then((module) => ({
+    default: module.CustomerMarketPage,
+  })),
+)
+const CustomerLocationPage = lazy(() =>
+  import("@/features/general-master/sales-order/customer/customer-location").then((module) => ({
+    default: module.CustomerLocationPage,
+  })),
+)
+const CustomerTopPage = lazy(() =>
+  import("@/features/general-master/sales-order/customer/customer-top").then((module) => ({
+    default: module.CustomerTopPage,
+  })),
+)
 
 const TOKEN_KEY = "ids.auth.token"
 
@@ -206,29 +226,37 @@ function App() {
               ? "Price Type"
               : pathname.includes("/customer-types")
                 ? "Customer Type"
-                : pathname.includes("/customer-type-level")
-                  ? `Customer Type Level ${pathname.slice(-1)}`
-                  : pathname.includes("/customer-groups")
-                    ? "Customer Group"
-                    : pathname.includes("/customer-classifications")
-                      ? "Customer Classification"
-                      : pathname.includes("/customer-categories")
-                        ? "Customer Category"
-                        : pathname.includes("/customer-counter-types")
-                          ? "Customer Counter Type"
-                          : pathname.includes("/customer-districts")
-                            ? "Customer District"
-                            : pathname.includes("/customer-beats")
-                              ? "Customer Beat"
-                              : pathname.includes("/customer-sub-beats")
-                                ? "Customer Sub-Beat"
+                : pathname.includes("/customer-type-level2")
+                  ? "Customer Type Level 2"
+                  : pathname.includes("/customer-type-level3")
+                    ? "Customer Type Level 3"
+                    : pathname.includes("/customer-type-level4")
+                      ? "Customer Type Level 4"
+                      : pathname.includes("/customer-type-level5")
+                        ? "Customer Type Level 5"
+                        : pathname.includes("/customer-groups")
+                          ? "Customer Group"
+                          : pathname.includes("/customer-classifications")
+                            ? "Customer Classification"
+                            : pathname.includes("/customer-categories")
+                              ? "Customer Category"
+                              : pathname.includes("/customer-counter-types")
+                                ? "Customer Counter Type"
                                 : pathname.includes("/customer-districts")
                                   ? "Customer District"
                                   : pathname.includes("/customer-beats")
                                     ? "Customer Beat"
                                     : pathname.includes("/customer-sub-beats")
                                       ? "Customer Sub-Beat"
-                                      : "Home"
+                                      : pathname.includes("/customer-industries")
+                                        ? "Customer Industry"
+                                        : pathname.includes("/customer-markets")
+                                          ? "Customer Market"
+                                          : pathname.includes("/customer-locations")
+                                            ? "Customer Location"
+                                            : pathname.includes("/customer-tops")
+                                              ? "Customer TOP"
+                                              : "Home"
 
   return (
     <SidebarProvider className="text-foreground">
@@ -492,6 +520,62 @@ function App() {
                   }
                 >
                   <CustomerSubBeatPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/customer/customer-industries"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Customer Industry...
+                    </p>
+                  }
+                >
+                  <CustomerIndustryPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/customer/customer-markets"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Customer Market...
+                    </p>
+                  }
+                >
+                  <CustomerMarketPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/customer/customer-locations"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Customer Location...
+                    </p>
+                  }
+                >
+                  <CustomerLocationPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/customer/customer-tops"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Customer TOP...
+                    </p>
+                  }
+                >
+                  <CustomerTopPage />
                 </Suspense>
               }
             />

@@ -8,8 +8,12 @@ use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerClassificatio
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerCounterTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerDistrictController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerGroupController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerIndustryController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerLocationController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerMarketController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerSubBeatController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTitleController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTopController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTypeLevel2Controller;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTypeLevel3Controller;
@@ -43,6 +47,10 @@ Route::middleware('auth:api')->group(function (): void {
         'customer-districts' => CustomerDistrictController::class,
         'customer-beats' => CustomerBeatController::class,
         'customer-sub-beats' => CustomerSubBeatController::class,
+        'customer-industries' => CustomerIndustryController::class,
+        'customer-markets' => CustomerMarketController::class,
+        'customer-locations' => CustomerLocationController::class,
+        'customer-tops' => CustomerTopController::class,
         'price-types' => PriceTypeController::class,
     ] as $path => $controller) {
         Route::get("/{$path}", [$controller, 'index']);
@@ -64,6 +72,10 @@ Route::middleware('auth:api')->group(function (): void {
             'customer-districts',
             'customer-beats',
             'customer-sub-beats',
+            'customer-industries',
+            'customer-markets',
+            'customer-locations',
+            'customer-tops',
             'price-types' => 'id',
         };
         Route::put("/{$path}/{{$parameter}}", [$controller, 'update']);

@@ -298,7 +298,7 @@ export function CustomerSubBeatPage() {
         onSortingChange={setSorting}
       />
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
-        <DrawerContent className="w-full">
+        <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b">
             <DrawerTitle>{editing ? "Edit Customer Sub-Beat" : "Create Customer Sub-Beat"}</DrawerTitle>
             <DrawerDescription>Enter district, beat, and sub-beat fields.</DrawerDescription>

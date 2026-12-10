@@ -26,6 +26,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarRail,
 } from "@/components/ui/sidebar"
 import type { User } from "@/lib/auth"
@@ -49,11 +52,11 @@ function isMenuBranch(item: MenuBranch | MenuLeaf): item is MenuBranch {
 function NavigationBranch({
   item,
   pathname,
-  depth = 0,
+  nested = false,
 }: {
   item: MenuBranch
   pathname: string
-  depth?: number
+  nested?: boolean
 }) {
   const hasActiveChild = (children: Array<MenuBranch | MenuLeaf>): boolean =>
     children.some((child) => (isMenuBranch(child) ? hasActiveChild(child.children) : pathname === child.url))
@@ -61,45 +64,53 @@ function NavigationBranch({
   const isOpen = item.defaultOpen || hasActiveChild(item.children)
 
   return (
-    <Collapsible defaultOpen={isOpen} className="group/navigation">
-      <SidebarMenuItem>
+    <Collapsible
+      defaultOpen={isOpen}
+      className="group/navigation"
+      render={nested ? <SidebarMenuSubItem /> : <SidebarMenuItem />}
+    >
+      {nested ? (
         <CollapsibleTrigger
-          className={[
-            "flex h-8 w-full items-center gap-2 rounded-md text-xs font-medium text-muted-foreground",
-            "group-data-[collapsible=icon]:hidden",
-            depth === 0 ? "px-3" : depth === 1 ? "pl-6 pr-3" : "pl-9 pr-3",
-          ].join(" ")}
+          render={
+            <SidebarMenuSubButton
+              render={<button type="button" />}
+              isActive={hasActiveChild(item.children)}
+              size="sm"
+              className="w-full justify-start group-data-[collapsible=icon]:hidden"
+            />
+          }
         >
-          {depth > 0 ? <span className="size-1 shrink-0 rounded-full bg-sidebar-border" /> : null}
           <span className="truncate">{item.title}</span>
-          <ChevronRightIcon className="ml-auto size-3.5 shrink-0 transition-transform duration-200 group-data-open/navigation:rotate-90" />
+          <ChevronRightIcon className="ml-auto size-3.5 shrink-0 transition-transform duration-200 group-data-open/navigation:rotate-90 group-data-[collapsible=icon]:hidden" />
         </CollapsibleTrigger>
-      </SidebarMenuItem>
+      ) : (
+        <CollapsibleTrigger
+          render={
+            <SidebarMenuButton
+              tooltip={item.title}
+              className="h-8 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden"
+            />
+          }
+        >
+          <span className="truncate">{item.title}</span>
+          <ChevronRightIcon className="ml-auto size-3.5 shrink-0 transition-transform duration-200 group-data-open/navigation:rotate-90 group-data-[collapsible=icon]:hidden" />
+        </CollapsibleTrigger>
+      )}
       <CollapsibleContent className="group-data-[collapsible=icon]:hidden">
-        <SidebarMenu className="gap-0.5">
+        <SidebarMenuSub>
           {item.children.map((child) =>
             isMenuBranch(child) ? (
-              <SidebarMenuItem key={child.title}>
-                <NavigationBranch item={child} pathname={pathname} depth={depth + 1} />
-              </SidebarMenuItem>
+              <NavigationBranch key={child.title} item={child} pathname={pathname} nested />
             ) : (
-              <SidebarMenuItem key={child.url}>
-                <SidebarMenuButton
-                  isActive={pathname === child.url}
-                  render={<Link to={child.url} />}
-                  tooltip={child.title}
-                  className={[
-                    "h-7 text-xs",
-                    depth === 0 ? "pl-6" : depth === 1 ? "pl-9" : "pl-12",
-                  ].join(" ")}
-                >
+              <SidebarMenuSubItem key={child.url}>
+                <SidebarMenuSubButton isActive={pathname === child.url} render={<Link to={child.url} />} size="sm">
                   <child.icon />
                   <span>{child.title}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
             ),
           )}
-        </SidebarMenu>
+        </SidebarMenuSub>
       </CollapsibleContent>
     </Collapsible>
   )
@@ -131,10 +142,18 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
       { title: "Customer Group", url: "/sales-order/customer/customer-groups", icon: UsersRoundIcon },
       { title: "Customer Classification", url: "/sales-order/customer/customer-classifications", icon: Building2Icon },
       { title: "Customer Category", url: "/sales-order/customer/customer-categories", icon: StoreIcon },
-      { title: "Customer Counter Type", url: "/sales-order/customer/customer-counter-types", icon: BadgeDollarSignIcon },
+      {
+        title: "Customer Counter Type",
+        url: "/sales-order/customer/customer-counter-types",
+        icon: BadgeDollarSignIcon,
+      },
       { title: "Customer District", url: "/sales-order/customer/customer-districts", icon: MapPinIcon },
       { title: "Customer Beat", url: "/sales-order/customer/customer-beats", icon: Layers3Icon },
       { title: "Customer Sub-Beat", url: "/sales-order/customer/customer-sub-beats", icon: MapPinIcon },
+      { title: "Customer Industry", url: "/sales-order/customer/customer-industries", icon: Building2Icon },
+      { title: "Customer Market", url: "/sales-order/customer/customer-markets", icon: StoreIcon },
+      { title: "Customer Location", url: "/sales-order/customer/customer-locations", icon: MapPinIcon },
+      { title: "Customer TOP", url: "/sales-order/customer/customer-tops", icon: BadgeDollarSignIcon },
     ],
   }
 
