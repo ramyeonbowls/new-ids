@@ -27,27 +27,28 @@ import {
   updateMasterData,
 } from "@/lib/master-data"
 
-export type SimpleMasterField = {
-  name: string
-  label: string
-  description: string
-  required?: boolean
-  maxLength?: number
-  type?: "text" | "number" | "flag"
-  options?: Array<{ value: string; label: string }>
+type EmployeeLevelRecord = {
+  id: string
+  et_emp_type: string
+  et_emp_desc: string | null
+  et_emp_short: string | null
+  et_emp_group: string | null
 }
 
-type Props = {
-  title: string
-  endpoint: string
-  codeField: string
-  excelColumns: ExcelColumn[]
-  fields: SimpleMasterField[]
+type UserGroup = {
+  groupid: string
+  groupname: string
 }
 
-export function SimpleMasterPage({ title, endpoint, codeField, excelColumns, fields }: Props) {
-  type Row = { id: string; [key: string]: unknown }
-  const [rows, setRows] = useState<Row[]>([])
+const excelColumns: ExcelColumn[] = [
+  { key: "et_emp_type", header: "et_emp_type" },
+  { key: "et_emp_desc", header: "et_emp_desc" },
+  { key: "et_emp_short", header: "et_emp_short" },
+  { key: "et_emp_group", header: "et_emp_group" },
+]
+
+export function EmployeeLevelPage() {
+  const [rows, setRows] = useState<EmployeeLevelRecord[]>([])
   const [total, setTotal] = useState(0)
   const [pageCount, setPageCount] = useState(1)
   const [loading, setLoading] = useState(true)
@@ -56,8 +57,9 @@ export function SimpleMasterPage({ title, endpoint, codeField, excelColumns, fie
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
   const [sorting, setSorting] = useState<SortingState>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [editing, setEditing] = useState<Row | null>(null)
+  const [editing, setEditing] = useState<EmployeeLevelRecord | null>(null)
   const [values, setValues] = useState<Record<string, unknown>>({})
+  const [groups, setGroups] = useState<UserGroup[]>([])
   const [saving, setSaving] = useState(false)
 
   const load = useCallback(async () => {
@@ -73,63 +75,74 @@ export function SimpleMasterPage({ title, endpoint, codeField, excelColumns, fie
         params.set("sort", sort.id)
         params.set("direction", sort.desc ? "desc" : "asc")
       }
-      const result = await listMasterData<Row>(endpoint, params)
+      const result = await listMasterData<EmployeeLevelRecord>("employee-levels", params)
       setRows(result.data)
       setTotal(result.total)
       setPageCount(result.last_page)
     } catch (cause) {
       toast.add({
-        title: `Could not load ${title.toLowerCase()}`,
+        title: "Could not load employee levels",
         description: cause instanceof Error ? cause.message : "Please try again.",
         type: "error",
       })
     } finally {
       setLoading(false)
     }
-  }, [endpoint, pagination.pageIndex, pagination.pageSize, sorting, search, title])
+  }, [pagination.pageIndex, pagination.pageSize, search, sorting])
+
+  const loadGroups = useCallback(async () => {
+    try {
+      const result = await listMasterData<UserGroup>("user-groups", new URLSearchParams({ per_page: "100" }))
+      setGroups(result.data)
+    } catch {
+      setGroups([])
+    }
+  }, [])
 
   useEffect(() => {
     const timeout = window.setTimeout(() => void load(), 0)
     return () => window.clearTimeout(timeout)
   }, [load])
 
-  const openDrawer = useCallback((record: Row | null = null) => {
+  useEffect(() => {
+    const timeout = window.setTimeout(() => void loadGroups(), 0)
+    return () => window.clearTimeout(timeout)
+  }, [loadGroups])
+
+  const openDrawer = useCallback((record: EmployeeLevelRecord | null = null) => {
     setEditing(record)
-    setValues(record ? { ...record } : { cl_cust_flg_pharmacy: "N" })
+    setValues(record ? { ...record } : {})
     setDrawerOpen(true)
   }, [])
+
   const removeRecord = useCallback(
-    async (record: Row) => {
-      if (!window.confirm(`Delete this ${title.toLowerCase()}?`)) return
+    async (record: EmployeeLevelRecord) => {
+      if (!window.confirm("Delete this employee level?")) return
       try {
-        await deleteMasterData(endpoint, record.id)
-        toast.add({ title: `${title} deleted`, type: "success" })
+        await deleteMasterData("employee-levels", record.id)
+        toast.add({ title: "Employee level deleted", type: "success" })
         await load()
       } catch (cause) {
         toast.add({
-          title: `Could not delete ${title.toLowerCase()}`,
+          title: "Could not delete employee level",
           description: cause instanceof Error ? cause.message : "Please try again.",
           type: "error",
         })
       }
     },
-    [endpoint, load, title],
+    [load],
   )
 
-  const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
+  const columnHelper = useMemo(() => createColumnHelper<EmployeeLevelRecord>(), [])
   const columns = useMemo(
     () => [
-      ...fields.map((field) =>
-        columnHelper.accessor((row) => row[field.name], {
-          id: field.name,
-          header: field.label,
-          cell: (info) => (
-            <span className={field.name === codeField ? "font-medium" : undefined}>
-              {String(info.getValue() ?? "-")}
-            </span>
-          ),
-        }),
-      ),
+      columnHelper.accessor("et_emp_type", {
+        header: "Employee Level",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("et_emp_desc", { header: "Description" }),
+      columnHelper.accessor("et_emp_short", { header: "Short Name" }),
+      columnHelper.accessor("et_emp_group", { header: "User Group" }),
       columnHelper.display({
         id: "actions",
         header: "Actions",
@@ -152,21 +165,21 @@ export function SimpleMasterPage({ title, endpoint, codeField, excelColumns, fie
         ),
       }),
     ],
-    [columnHelper, codeField, fields, openDrawer, removeRecord],
+    [columnHelper, openDrawer, removeRecord],
   )
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setSaving(true)
     try {
-      if (editing) await updateMasterData(endpoint, editing.id, values)
-      else await createMasterData(endpoint, values)
-      toast.add({ title: editing ? `${title} updated` : `${title} created`, type: "success" })
+      if (editing) await updateMasterData("employee-levels", editing.id, values)
+      else await createMasterData("employee-levels", values)
+      toast.add({ title: editing ? "Employee level updated" : "Employee level created", type: "success" })
       setDrawerOpen(false)
       await load()
     } catch (cause) {
       toast.add({
-        title: `Could not save ${title.toLowerCase()}`,
+        title: "Could not save employee level",
         description: cause instanceof Error ? cause.message : "Please try again.",
         type: "error",
       })
@@ -177,48 +190,45 @@ export function SimpleMasterPage({ title, endpoint, codeField, excelColumns, fie
 
   async function exportRows() {
     try {
-      const result = await exportMasterData<Record<string, unknown>>(endpoint)
-      await downloadExcel(result.data, excelColumns, `${endpoint}.xls`)
+      const result = await exportMasterData<Record<string, unknown>>("employee-levels")
+      await downloadExcel(result.data, excelColumns, "employee-levels.xls")
     } catch (cause) {
       toast.add({
-        title: `Could not export ${title.toLowerCase()}`,
+        title: "Could not export employee levels",
         description: cause instanceof Error ? cause.message : "Please try again.",
         type: "error",
       })
     }
   }
 
-  function setField(name: string, value: unknown) {
-    setValues((current) => ({ ...current, [name]: value }))
-  }
-
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / SALES ORDER / CUSTOMER</p>
-          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-          <p className="text-sm text-muted-foreground">Manage {title.toLowerCase()} master data.</p>
+          <p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / SALES ORDER / EMPLOYEE</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Employee Level</h1>
+          <p className="text-sm text-muted-foreground">Manage employee level codes and user groups.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, `${endpoint}.xls`)}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "employee-levels.xls")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>
-          <ImportExcelDialog endpoint={endpoint} title={title} onImported={load} />
+          <ImportExcelDialog endpoint="employee-levels" title="Employee Levels" onImported={load} />
           <Button variant="outline" onClick={() => void exportRows()}>
             <DownloadIcon data-icon="inline-start" />
             Export
           </Button>
           <Button onClick={() => openDrawer()}>
             <PlusIcon data-icon="inline-start" />
-            Add {title.toLowerCase()}
+            Add level
           </Button>
         </div>
       </div>
+
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <SearchIcon className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground" />
+          <SearchIcon className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground size-4" />
           <Input
             value={searchDraft}
             onChange={(event) => setSearchDraft(event.target.value)}
@@ -228,7 +238,7 @@ export function SimpleMasterPage({ title, endpoint, codeField, excelColumns, fie
                 setSearch(searchDraft)
               }
             }}
-            placeholder={`Search ${title.toLowerCase()}...`}
+            placeholder="Search employee levels..."
             className="pl-9"
           />
         </div>
@@ -242,6 +252,7 @@ export function SimpleMasterPage({ title, endpoint, codeField, excelColumns, fie
           Search
         </Button>
       </div>
+
       <ServerDataTable
         data={rows}
         columns={columns}
@@ -253,47 +264,66 @@ export function SimpleMasterPage({ title, endpoint, codeField, excelColumns, fie
         onPaginationChange={setPagination}
         onSortingChange={setSorting}
       />
+
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b">
-            <DrawerTitle>{editing ? `Edit ${title}` : `Create ${title}`}</DrawerTitle>
-            <DrawerDescription>Enter the fields below.</DrawerDescription>
+            <DrawerTitle>{editing ? "Edit Employee Level" : "Create Employee Level"}</DrawerTitle>
+            <DrawerDescription>Enter employee level information.</DrawerDescription>
           </DrawerHeader>
           <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 overflow-y-auto px-4 py-5">
               <FieldGroup>
-                {fields.map((field) => (
-                  <Field key={field.name}>
-                    <FieldLabel htmlFor={field.name}>
-                      {field.label}
-                      {field.required ? " *" : ""}
-                    </FieldLabel>
-                    {field.type === "flag" ? (
-                      <Select
-                        value={String(values[field.name] ?? "N")}
-                        onValueChange={(value) => setField(field.name, value)}
-                      >
-                        <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select Y or N" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Y">Yes</SelectItem>
-                          <SelectItem value="N">No</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    ) : (
-                      <Input
-                        id={field.name}
-                        type={field.type === "number" ? "number" : "text"}
-                        value={String(values[field.name] ?? "")}
-                        onChange={(event) => setField(field.name, event.target.value)}
-                        maxLength={field.maxLength}
-                        required={field.required}
-                      />
-                    )}
-                    <FieldDescription>{field.description}</FieldDescription>
-                  </Field>
-                ))}
+                <Field>
+                  <FieldLabel htmlFor="et_emp_type">Employee Level *</FieldLabel>
+                  <Input
+                    id="et_emp_type"
+                    value={String(values.et_emp_type ?? "")}
+                    onChange={(event) => setValues((current) => ({ ...current, et_emp_type: event.target.value }))}
+                    maxLength={15}
+                    required
+                  />
+                  <FieldDescription>Unique employee level code. Maximum 15 characters.</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="et_emp_desc">Description</FieldLabel>
+                  <Input
+                    id="et_emp_desc"
+                    value={String(values.et_emp_desc ?? "")}
+                    onChange={(event) => setValues((current) => ({ ...current, et_emp_desc: event.target.value }))}
+                    maxLength={50}
+                  />
+                  <FieldDescription>Employee level description. Maximum 50 characters.</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="et_emp_short">Short Name</FieldLabel>
+                  <Input
+                    id="et_emp_short"
+                    value={String(values.et_emp_short ?? "")}
+                    onChange={(event) => setValues((current) => ({ ...current, et_emp_short: event.target.value }))}
+                    maxLength={30}
+                  />
+                  <FieldDescription>Short employee level name. Maximum 30 characters.</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="et_emp_group">User Group</FieldLabel>
+                  <Select
+                    value={String(values.et_emp_group ?? "")}
+                    onValueChange={(value) => setValues((current) => ({ ...current, et_emp_group: value }))}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select user group" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {groups.map((group) => (
+                        <SelectItem key={group.groupid} value={group.groupid}>
+                          {group.groupid} - {group.groupname}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FieldDescription>Link this employee level to a user master group.</FieldDescription>
+                </Field>
               </FieldGroup>
             </div>
             <DrawerFooter className="border-t">

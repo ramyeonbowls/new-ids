@@ -19,9 +19,23 @@ use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTypeLevel2Con
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTypeLevel3Controller;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTypeLevel4Controller;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTypeLevel5Controller;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Employee\EmployeeController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Employee\EmployeeLevelController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Expedisi\ExpedisiMasterController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanCategoryController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanGroupController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\ShippingZoneController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SIMTypeController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorCategoryController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorClassificationController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\BranchController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\EntityController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\RegionController;
+use App\Http\Controllers\GeneralMaster\UserMaster\UserGroupAclController;
+use App\Http\Controllers\GeneralMaster\UserMaster\UserGroupController;
+use App\Http\Controllers\GeneralMaster\UserMaster\UserMasterGroupController;
+use App\Http\Controllers\GeneralMaster\UserMaster\WebMenuController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
@@ -29,6 +43,13 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:lo
 Route::middleware('auth:api')->group(function (): void {
     Route::get('/user', [AuthController::class, 'user']);
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/user-master-groups', [UserMasterGroupController::class, 'store']);
+    Route::get('/user-master-groups/menus', [UserMasterGroupController::class, 'menus']);
+    Route::get('/user-master-groups', [UserMasterGroupController::class, 'index']);
+    Route::put('/user-master-groups/{id}', [UserMasterGroupController::class, 'update']);
+    Route::delete('/user-master-groups/{id}', [UserMasterGroupController::class, 'destroy']);
+    Route::post('/user-master-groups/import', [UserMasterGroupController::class, 'import']);
+    Route::get('/user-master-groups/export', [UserMasterGroupController::class, 'export']);
 
     foreach ([
         'regions' => RegionController::class,
@@ -52,6 +73,19 @@ Route::middleware('auth:api')->group(function (): void {
         'customer-locations' => CustomerLocationController::class,
         'customer-tops' => CustomerTopController::class,
         'price-types' => PriceTypeController::class,
+        'employee-levels' => EmployeeLevelController::class,
+        'employees' => EmployeeController::class,
+        'shipping-zones' => ShippingZoneController::class,
+        'salesman-categories' => SalesmanCategoryController::class,
+        'salesman-groups' => SalesmanGroupController::class,
+        'sim-types' => SIMTypeController::class,
+        'vendor-types' => VendorTypeController::class,
+        'vendor-categories' => VendorCategoryController::class,
+        'vendor-classifications' => VendorClassificationController::class,
+        'expedisi-masters' => ExpedisiMasterController::class,
+        'user-groups' => UserGroupController::class,
+        'web-menus' => WebMenuController::class,
+        'user-group-acls' => UserGroupAclController::class,
     ] as $path => $controller) {
         Route::get("/{$path}", [$controller, 'index']);
         Route::post("/{$path}", [$controller, 'store']);
@@ -76,6 +110,19 @@ Route::middleware('auth:api')->group(function (): void {
             'customer-markets',
             'customer-locations',
             'customer-tops',
+            'user-groups',
+            'web-menus',
+            'user-group-acls',
+            'employee-levels',
+            'employees',
+            'shipping-zones',
+            'salesman-categories',
+            'salesman-groups',
+            'sim-types',
+            'vendor-types',
+            'vendor-categories',
+            'vendor-classifications',
+            'expedisi-masters',
             'price-types' => 'id',
         };
         Route::put("/{$path}/{{$parameter}}", [$controller, 'update']);

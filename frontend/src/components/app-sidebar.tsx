@@ -157,10 +157,46 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     ],
   }
 
+  const employee: MenuBranch = {
+    title: "Employee",
+    defaultOpen: pathname.startsWith("/sales-order/employee"),
+    children: [
+      { title: "Employee Level", url: "/sales-order/employee/employee-levels", icon: Layers3Icon },
+      { title: "Employee Master", url: "/sales-order/employee/employees", icon: CircleUserRoundIcon },
+    ],
+  }
+
+  const salesman: MenuBranch = {
+    title: "Salesman",
+    defaultOpen: pathname.startsWith("/sales-order/salesman"),
+    children: [
+      { title: "Shipping Zone", url: "/sales-order/salesman/shipping-zones", icon: MapPinIcon },
+      { title: "Salesman Category", url: "/sales-order/salesman/salesman-categories", icon: Layers3Icon },
+      { title: "Salesman Group", url: "/sales-order/salesman/salesman-groups", icon: UsersRoundIcon },
+      { title: "SIM Type", url: "/sales-order/salesman/sim-types", icon: CircleUserRoundIcon },
+    ],
+  }
+
+  const vendor: MenuBranch = {
+    title: "Vendor",
+    defaultOpen: pathname.startsWith("/sales-order/vendor"),
+    children: [
+      { title: "Vendor Type", url: "/sales-order/vendor/vendor-types", icon: Layers3Icon },
+      { title: "Vendor Category", url: "/sales-order/vendor/vendor-categories", icon: CircleUserRoundIcon },
+      { title: "Vendor Classification", url: "/sales-order/vendor/vendor-classifications", icon: Building2Icon },
+    ],
+  }
+
+  const expedisi: MenuBranch = {
+    title: "Expedisi",
+    defaultOpen: pathname.startsWith("/sales-order/expedisi"),
+    children: [{ title: "Expedisi Master", url: "/sales-order/expedisi/expedisi-masters", icon: Building2Icon }],
+  }
+
   const salesOrder: MenuBranch = {
     title: "Sales Order",
     defaultOpen: pathname.startsWith("/sales-order"),
-    children: [customer],
+    children: [customer, employee, salesman, vendor, expedisi],
   }
 
   const productMaster: MenuBranch = {
@@ -200,6 +236,17 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
             General Master
           </SidebarGroupLabel>
           <SidebarMenu className="gap-0.5">
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                isActive={pathname === "/general-master/user-master-group"}
+                render={<Link to="/general-master/user-master-group" />}
+                tooltip="User Master Group"
+                className="h-8 text-xs"
+              >
+                <UsersRoundIcon />
+                <span>User Master Group</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
             <NavigationBranch item={salesOrganization} pathname={pathname} />
             <NavigationBranch item={salesOrder} pathname={pathname} />
             <NavigationBranch item={productMaster} pathname={pathname} />

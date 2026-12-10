@@ -107,6 +107,61 @@ const CustomerTopPage = lazy(() =>
     default: module.CustomerTopPage,
   })),
 )
+const EmployeeLevelPage = lazy(() =>
+  import("@/features/general-master/employee/employee-level").then((module) => ({
+    default: module.EmployeeLevelPage,
+  })),
+)
+const EmployeeMasterPage = lazy(() =>
+  import("@/features/general-master/employee/employee-master").then((module) => ({
+    default: module.EmployeeMasterPage,
+  })),
+)
+const ShippingZonePage = lazy(() =>
+  import("@/features/general-master/sales-order/salesman/shipping-zone").then((module) => ({
+    default: module.ShippingZonePage,
+  })),
+)
+const SalesmanCategoryPage = lazy(() =>
+  import("@/features/general-master/sales-order/salesman/salesman-category").then((module) => ({
+    default: module.SalesmanCategoryPage,
+  })),
+)
+const SalesmanGroupPage = lazy(() =>
+  import("@/features/general-master/sales-order/salesman/salesman-group").then((module) => ({
+    default: module.SalesmanGroupPage,
+  })),
+)
+const SIMTypePage = lazy(() =>
+  import("@/features/general-master/sales-order/salesman/sim-type").then((module) => ({
+    default: module.SIMTypePage,
+  })),
+)
+const VendorTypePage = lazy(() =>
+  import("@/features/general-master/sales-order/vendor/vendor-type").then((module) => ({
+    default: module.VendorTypePage,
+  })),
+)
+const VendorCategoryPage = lazy(() =>
+  import("@/features/general-master/sales-order/vendor/vendor-category").then((module) => ({
+    default: module.VendorCategoryPage,
+  })),
+)
+const VendorClassificationPage = lazy(() =>
+  import("@/features/general-master/sales-order/vendor/vendor-classification").then((module) => ({
+    default: module.VendorClassificationPage,
+  })),
+)
+const ExpedisiMasterPage = lazy(() =>
+  import("@/features/general-master/sales-order/expedisi/expedisi-master").then((module) => ({
+    default: module.ExpedisiMasterPage,
+  })),
+)
+const UserMasterGroupPage = lazy(() =>
+  import("@/features/general-master/user-master-group").then((module) => ({
+    default: module.UserMasterGroupPage,
+  })),
+)
 
 const TOKEN_KEY = "ids.auth.token"
 
@@ -256,7 +311,30 @@ function App() {
                                             ? "Customer Location"
                                             : pathname.includes("/customer-tops")
                                               ? "Customer TOP"
-                                              : "Home"
+                                              : pathname === "/sales-order/employee/employee-levels"
+                                                ? "Employee Level"
+                                                : pathname === "/sales-order/employee/employees"
+                                                  ? "Employee Master"
+                                                  : pathname === "/sales-order/salesman/shipping-zones"
+                                                    ? "Shipping Zone"
+                                                    : pathname === "/sales-order/salesman/salesman-categories"
+                                                      ? "Salesman Category"
+                                                      : pathname === "/sales-order/salesman/salesman-groups"
+                                                        ? "Salesman Group"
+                                                        : pathname === "/sales-order/salesman/sim-types"
+                                                          ? "SIM Type"
+                                                          : pathname === "/sales-order/vendor/vendor-types"
+                                                            ? "Vendor Type"
+                                                            : pathname === "/sales-order/vendor/vendor-categories"
+                                                              ? "Vendor Category"
+                                                              : pathname ===
+                                                                  "/sales-order/vendor/vendor-classifications"
+                                                                ? "Vendor Classification"
+                                                                : pathname === "/sales-order/expedisi/expedisi-masters"
+                                                                  ? "Expedisi Master"
+                                                                  : pathname === "/general-master/user-master-group"
+                                                                    ? "User Master Group"
+                                                                    : "Home"
 
   return (
     <SidebarProvider className="text-foreground">
@@ -278,7 +356,17 @@ function App() {
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
                 <span className="hidden text-muted-foreground sm:inline">Sales Order</span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
-                <span className="hidden text-muted-foreground sm:inline">Customer</span>
+                <span className="hidden text-muted-foreground sm:inline">
+                  {pathname.startsWith("/sales-order/employee")
+                    ? "Employee"
+                    : pathname.startsWith("/sales-order/salesman")
+                      ? "Salesman"
+                      : pathname.startsWith("/sales-order/vendor")
+                        ? "Vendor"
+                        : pathname.startsWith("/sales-order/expedisi")
+                          ? "Expedisi"
+                          : "Customer"}
+                </span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
               </>
             ) : pathname.startsWith("/product-master") ? (
@@ -580,6 +668,146 @@ function App() {
               }
             />
             <Route
+              path="/sales-order/employee/employee-levels"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Employee Level...
+                    </p>
+                  }
+                >
+                  <EmployeeLevelPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/employee/employees"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Employee Master...
+                    </p>
+                  }
+                >
+                  <EmployeeMasterPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/salesman/shipping-zones"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Shipping Zone...
+                    </p>
+                  }
+                >
+                  <ShippingZonePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/salesman/salesman-categories"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Salesman Category...
+                    </p>
+                  }
+                >
+                  <SalesmanCategoryPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/salesman/salesman-groups"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Salesman Group...
+                    </p>
+                  }
+                >
+                  <SalesmanGroupPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/salesman/sim-types"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading SIM Type...
+                    </p>
+                  }
+                >
+                  <SIMTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/vendor/vendor-types"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Vendor Type...
+                    </p>
+                  }
+                >
+                  <VendorTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/vendor/vendor-categories"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Vendor Category...
+                    </p>
+                  }
+                >
+                  <VendorCategoryPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/vendor/vendor-classifications"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Vendor Classification...
+                    </p>
+                  }
+                >
+                  <VendorClassificationPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/expedisi/expedisi-masters"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Expedisi Master...
+                    </p>
+                  }
+                >
+                  <ExpedisiMasterPage />
+                </Suspense>
+              }
+            />
+            <Route
               path="/product-master/price-types"
               element={
                 <Suspense
@@ -590,6 +818,20 @@ function App() {
                   }
                 >
                   <PriceTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/general-master/user-master-group"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading User Master Group...
+                    </p>
+                  }
+                >
+                  <UserMasterGroupPage />
                 </Suspense>
               }
             />
