@@ -187,7 +187,7 @@ export function ExpedisiMasterPage() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("expedisi-masters")
-      await downloadExcel(result.data, excelColumns, "expedisi-masters.xls")
+      await downloadExcel(result.data, excelColumns, "expedisi-masters.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export expedisi masters",
@@ -210,7 +210,7 @@ export function ExpedisiMasterPage() {
           <p className="text-sm text-muted-foreground">Manage expedisi code and contact information.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "expedisi-masters.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "expedisi-masters.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

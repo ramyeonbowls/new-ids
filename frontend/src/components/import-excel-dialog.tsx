@@ -92,7 +92,7 @@ export function ImportExcelDialog({ endpoint, title, onImported }: ImportExcelDi
           <DialogDescription>Select an Excel/CSV file and preview the rows before importing.</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4">
-          <input ref={fileInputRef} type="file" accept=".xls,.xml,.csv" className="sr-only" onChange={handleFile} />
+          <input ref={fileInputRef} type="file" accept=".xlsx,.xls,.xml,.csv" className="sr-only" onChange={handleFile} />
           <Button variant="outline" onClick={() => fileInputRef.current?.click()} className="h-9 w-full justify-start">
             <FileSpreadsheetIcon data-icon="inline-start" />
             {fileName || "Choose Excel file"}

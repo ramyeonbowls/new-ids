@@ -410,7 +410,7 @@ export function UserMasterGroupPage() {
       })
       const data = await response.json().catch(() => null)
       if (!response.ok) throw new Error(data?.message ?? "Could not export user groups.")
-      await downloadExcel(data?.data ?? [], excelColumns, "user-master-groups.xls")
+      await downloadExcel(data?.data ?? [], excelColumns, "user-master-groups.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export user groups",
@@ -429,7 +429,7 @@ export function UserMasterGroupPage() {
           <p className="text-sm text-muted-foreground">Manage user groups and their menu access.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "user-master-groups.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "user-master-groups.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

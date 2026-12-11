@@ -149,7 +149,7 @@ export function WarehouseTypePage() {
   }
   async function exportRows() {
     const r = await exportMasterData<Record<string, unknown>>("warehouse-types")
-    await downloadExcel(r.data, excelColumns, "warehouse-types.xls")
+    await downloadExcel(r.data, excelColumns, "warehouse-types.xlsx")
   }
   return (
     <div className="flex flex-col gap-6">
@@ -159,7 +159,7 @@ export function WarehouseTypePage() {
           <h1 className="text-2xl font-semibold tracking-tight">Warehouse Type</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "warehouse-types.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "warehouse-types.xlsx")}>
             <FileDownIcon />
             Template
           </Button>

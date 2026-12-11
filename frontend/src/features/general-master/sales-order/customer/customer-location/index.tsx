@@ -162,7 +162,7 @@ export function CustomerLocationPage() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("customer-locations")
-      await downloadExcel(result.data, excelColumns, "customer-locations.xls")
+      await downloadExcel(result.data, excelColumns, "customer-locations.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export locations",
@@ -183,7 +183,7 @@ export function CustomerLocationPage() {
           <p className="text-sm text-muted-foreground">Manage customer location types.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "customer-locations.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "customer-locations.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

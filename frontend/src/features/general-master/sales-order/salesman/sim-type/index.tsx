@@ -151,7 +151,7 @@ export function SIMTypePage() {
   }
   async function exportRows() {
     const result = await exportMasterData<Record<string, unknown>>("sim-types")
-    await downloadExcel(result.data, excelColumns, "sim-types.xls")
+    await downloadExcel(result.data, excelColumns, "sim-types.xlsx")
   }
 
   return (
@@ -163,7 +163,7 @@ export function SIMTypePage() {
           <p className="text-sm text-muted-foreground">Manage SIM type codes.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "sim-types.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "sim-types.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

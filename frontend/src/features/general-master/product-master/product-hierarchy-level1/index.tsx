@@ -207,7 +207,7 @@ export function ProductHierarchyLevel1Page() {
 
   async function exportRows() {
     const result = await exportMasterData<Record<string, unknown>>("product-hierarchy-level1")
-    await downloadExcel(result.data, excelColumns, "product-hierarchy-level1.xls")
+    await downloadExcel(result.data, excelColumns, "product-hierarchy-level1.xlsx")
   }
 
   function setField(name: string, value: unknown) {
@@ -242,7 +242,7 @@ export function ProductHierarchyLevel1Page() {
         <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
-            onClick={() => void downloadExcelTemplate(excelColumns, "product-hierarchy-level1.xls")}
+            onClick={() => void downloadExcelTemplate(excelColumns, "product-hierarchy-level1.xlsx")}
           >
             <FileDownIcon data-icon="inline-start" />
             Template

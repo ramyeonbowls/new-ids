@@ -112,7 +112,7 @@ export function MasterUnitTaxPage() {
 
   async function exportRows() {
     const result = await exportMasterData<Record<string, unknown>>("master-unit-taxes")
-    await downloadExcel(result.data, excelColumns, "master-unit-taxes.xls")
+    await downloadExcel(result.data, excelColumns, "master-unit-taxes.xlsx")
   }
 
   return (
@@ -120,7 +120,7 @@ export function MasterUnitTaxPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div><p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / TAX MASTER</p><h1 className="text-2xl font-semibold tracking-tight">Master Unit Tax</h1></div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "master-unit-taxes.xls")}><FileDownIcon />Template</Button>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "master-unit-taxes.xlsx")}><FileDownIcon />Template</Button>
           <ImportExcelDialog endpoint="master-unit-taxes" title="Master Unit Taxes" onImported={load} />
           <Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button>
           <Button onClick={() => openDrawer()}><PlusIcon />Add unit tax</Button>

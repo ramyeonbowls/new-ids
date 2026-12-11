@@ -151,7 +151,7 @@ export function SalesmanGroupPage() {
   }
   async function exportRows() {
     const result = await exportMasterData<Record<string, unknown>>("salesman-groups")
-    await downloadExcel(result.data, excelColumns, "salesman-groups.xls")
+    await downloadExcel(result.data, excelColumns, "salesman-groups.xlsx")
   }
 
   return (
@@ -163,7 +163,7 @@ export function SalesmanGroupPage() {
           <p className="text-sm text-muted-foreground">Manage salesman group codes.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "salesman-groups.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "salesman-groups.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

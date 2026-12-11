@@ -176,7 +176,7 @@ export function InventoryTransactionTypePage() {
   }
   async function exportRows() {
     const r = await exportMasterData<Record<string, unknown>>("inventory-transaction-types")
-    await downloadExcel(r.data, excelColumns, "inventory-transaction-types.xls")
+    await downloadExcel(r.data, excelColumns, "inventory-transaction-types.xlsx")
   }
   function setField(name: string, value: unknown) {
     setValues((c) => ({ ...c, [name]: value }))
@@ -191,7 +191,7 @@ export function InventoryTransactionTypePage() {
         <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
-            onClick={() => void downloadExcelTemplate(excelColumns, "inventory-transaction-types.xls")}
+            onClick={() => void downloadExcelTemplate(excelColumns, "inventory-transaction-types.xlsx")}
           >
             <FileDownIcon />
             Template

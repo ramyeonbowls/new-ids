@@ -278,7 +278,7 @@ export function BranchPage() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("branches")
-      await downloadExcel(result.data, excelColumns, "branches.xls")
+      await downloadExcel(result.data, excelColumns, "branches.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export branches",
@@ -349,14 +349,14 @@ export function BranchPage() {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".xls,.xml,.csv"
+            accept=".xlsx,.xls,.xml,.csv"
             className="hidden"
             onChange={(event) => {
               const file = event.target.files?.[0]
               if (file) void importFile(file)
             }}
           />
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "branches.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "branches.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

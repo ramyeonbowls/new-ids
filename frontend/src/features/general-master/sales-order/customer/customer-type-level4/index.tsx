@@ -214,7 +214,7 @@ export function CustomerTypeLevel4Page() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("customer-type-level4")
-      await downloadExcel(result.data, excelColumns, "customer-type-level4.xls")
+      await downloadExcel(result.data, excelColumns, "customer-type-level4.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export level 4 types",
@@ -249,7 +249,7 @@ export function CustomerTypeLevel4Page() {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".xls,.xml,.csv"
+            accept=".xlsx,.xls,.xml,.csv"
             className="hidden"
             onChange={(event) => {
               const file = event.target.files?.[0]
@@ -258,7 +258,7 @@ export function CustomerTypeLevel4Page() {
           />
           <Button
             variant="outline"
-            onClick={() => void downloadExcelTemplate(excelColumns, "customer-type-level4.xls")}
+            onClick={() => void downloadExcelTemplate(excelColumns, "customer-type-level4.xlsx")}
           >
             <FileDownIcon data-icon="inline-start" />
             Template

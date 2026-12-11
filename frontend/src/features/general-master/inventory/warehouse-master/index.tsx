@@ -208,7 +208,7 @@ export function WarehouseMasterPage() {
   }
   async function exportRows() {
     const r = await exportMasterData<Record<string, unknown>>("warehouse-masters")
-    await downloadExcel(r.data, excelColumns, "warehouse-masters.xls")
+    await downloadExcel(r.data, excelColumns, "warehouse-masters.xlsx")
   }
   function setField(name: string, value: unknown) {
     setValues((c) => ({ ...c, [name]: value }))
@@ -237,7 +237,7 @@ export function WarehouseMasterPage() {
           <h1 className="text-2xl font-semibold tracking-tight">Warehouse Master</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "warehouse-masters.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "warehouse-masters.xlsx")}>
             <FileDownIcon />
             Template
           </Button>

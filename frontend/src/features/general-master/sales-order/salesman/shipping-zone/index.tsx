@@ -204,7 +204,7 @@ export function ShippingZonePage() {
 
   async function exportRows() {
     const result = await exportMasterData<Record<string, unknown>>("shipping-zones")
-    await downloadExcel(result.data, excelColumns, "shipping-zones.xls")
+    await downloadExcel(result.data, excelColumns, "shipping-zones.xlsx")
   }
 
   return (
@@ -216,7 +216,7 @@ export function ShippingZonePage() {
           <p className="text-sm text-muted-foreground">Manage regional shipping zones.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "shipping-zones.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "shipping-zones.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

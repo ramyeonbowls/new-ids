@@ -191,7 +191,7 @@ export function EmployeeLevelPage() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("employee-levels")
-      await downloadExcel(result.data, excelColumns, "employee-levels.xls")
+      await downloadExcel(result.data, excelColumns, "employee-levels.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export employee levels",
@@ -210,7 +210,7 @@ export function EmployeeLevelPage() {
           <p className="text-sm text-muted-foreground">Manage employee level codes and user groups.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "employee-levels.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "employee-levels.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

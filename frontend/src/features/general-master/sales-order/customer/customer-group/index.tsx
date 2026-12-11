@@ -205,7 +205,7 @@ export function CustomerGroupPage() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("customer-groups")
-      await downloadExcel(result.data, excelColumns, "customer-groups.xls")
+      await downloadExcel(result.data, excelColumns, "customer-groups.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export customer groups",
@@ -229,14 +229,14 @@ export function CustomerGroupPage() {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".xls,.xml,.csv"
+            accept=".xlsx,.xls,.xml,.csv"
             className="hidden"
             onChange={(event) => {
               const file = event.target.files?.[0]
               if (file) void importFile(file)
             }}
           />
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "customer-groups.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "customer-groups.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

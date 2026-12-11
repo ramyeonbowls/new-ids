@@ -191,7 +191,7 @@ export function RegionPage() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("regions")
-      await downloadExcel(result.data, excelColumns, "regions.xls")
+      await downloadExcel(result.data, excelColumns, "regions.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export regions",
@@ -213,14 +213,14 @@ export function RegionPage() {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".xls,.xml,.csv"
+            accept=".xlsx,.xls,.xml,.csv"
             className="hidden"
             onChange={(event) => {
               const file = event.target.files?.[0]
               if (file) void importFile(file)
             }}
           />
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "regions.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "regions.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

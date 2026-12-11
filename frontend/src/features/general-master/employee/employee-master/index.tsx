@@ -322,7 +322,7 @@ export function EmployeeMasterPage() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("employees")
-      await downloadExcel(result.data, excelColumns, "employees.xls")
+      await downloadExcel(result.data, excelColumns, "employees.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export employees",
@@ -345,7 +345,7 @@ export function EmployeeMasterPage() {
           <p className="text-sm text-muted-foreground">Manage employee records and reference information.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "employees.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "employees.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

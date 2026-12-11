@@ -153,7 +153,7 @@ export function CustomerTopPage() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("customer-tops")
-      await downloadExcel(result.data, excelColumns, "customer-tops.xls")
+      await downloadExcel(result.data, excelColumns, "customer-tops.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export TOP",
@@ -171,7 +171,7 @@ export function CustomerTopPage() {
           <p className="text-sm text-muted-foreground">Manage terms of payment.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "customer-tops.xls")}>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "customer-tops.xlsx")}>
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

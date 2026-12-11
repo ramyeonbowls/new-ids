@@ -211,7 +211,7 @@ export function CustomerTypeLevel3Page() {
   async function exportRows() {
     try {
       const result = await exportMasterData<Record<string, unknown>>("customer-type-level3")
-      await downloadExcel(result.data, excelColumns, "customer-type-level3.xls")
+      await downloadExcel(result.data, excelColumns, "customer-type-level3.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export level 3 types",
@@ -240,7 +240,7 @@ export function CustomerTypeLevel3Page() {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".xls,.xml,.csv"
+            accept=".xlsx,.xls,.xml,.csv"
             className="hidden"
             onChange={(event) => {
               const file = event.target.files?.[0]
@@ -249,7 +249,7 @@ export function CustomerTypeLevel3Page() {
           />
           <Button
             variant="outline"
-            onClick={() => void downloadExcelTemplate(excelColumns, "customer-type-level3.xls")}
+            onClick={() => void downloadExcelTemplate(excelColumns, "customer-type-level3.xlsx")}
           >
             <FileDownIcon data-icon="inline-start" />
             Template

@@ -153,7 +153,7 @@ export function VendorClassificationPage() {
   }
   async function exportRows() {
     const result = await exportMasterData<Record<string, unknown>>("vendor-classifications")
-    await downloadExcel(result.data, excelColumns, "vendor-classifications.xls")
+    await downloadExcel(result.data, excelColumns, "vendor-classifications.xlsx")
   }
 
   return (
@@ -167,7 +167,7 @@ export function VendorClassificationPage() {
         <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
-            onClick={() => void downloadExcelTemplate(excelColumns, "vendor-classifications.xls")}
+            onClick={() => void downloadExcelTemplate(excelColumns, "vendor-classifications.xlsx")}
           >
             <FileDownIcon data-icon="inline-start" />
             Template
