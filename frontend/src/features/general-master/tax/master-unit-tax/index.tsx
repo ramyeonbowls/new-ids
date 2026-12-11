@@ -141,7 +141,7 @@ export function MasterUnitTaxPage() {
                 <Field><FieldLabel htmlFor="gmut_unit_desc">Description</FieldLabel><Input id="gmut_unit_desc" value={String(values.gmut_unit_desc ?? "")} onChange={(event) => setValues((current) => ({ ...current, gmut_unit_desc: event.target.value }))} maxLength={100} /></Field>
               </FieldGroup>
             </div>
-            <DrawerFooter className="border-t"><Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>Cancel</Button><Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</Button></DrawerFooter>
+            <DrawerFooter className="border-t p-2"><Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>Cancel</Button><Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</Button></DrawerFooter>
           </form>
         </DrawerContent>
       </Drawer>

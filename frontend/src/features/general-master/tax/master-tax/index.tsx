@@ -224,7 +224,7 @@ export function MasterTaxPage() {
                 </section>
               </div>
             </div>
-            <DrawerFooter className="border-t"><Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>Cancel</Button><Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</Button></DrawerFooter>
+            <DrawerFooter className="border-t p-2"><Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>Cancel</Button><Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</Button></DrawerFooter>
           </form>
         </DrawerContent>
       </Drawer>

@@ -362,7 +362,7 @@ export function CustomerCounterTypePage() {
                 </Field>
               </FieldGroup>
             </div>
-            <DrawerFooter className="border-t">
+            <DrawerFooter className="border-t p-2">
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
                 Cancel
               </Button>

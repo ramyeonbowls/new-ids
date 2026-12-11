@@ -217,6 +217,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     defaultOpen: pathname.startsWith("/product-master"),
     children: [
       { title: "Model Product", url: "/product-master/model-products", icon: Layers3Icon },
+      { title: "Price Type", url: "/product-master/price-types", icon: BadgeDollarSignIcon },
       {
         title: "Product Hierarchy",
         defaultOpen: pathname.startsWith("/product-master/product-hierarchy"),
@@ -235,7 +236,6 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
           { title: "Level 12", url: "/product-master/product-hierarchy/level12", icon: Layers3Icon },
         ],
       },
-      { title: "Price Type", url: "/product-master/price-types", icon: BadgeDollarSignIcon },
     ],
   }
 
