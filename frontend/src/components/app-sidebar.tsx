@@ -8,6 +8,8 @@ import {
   Layers3Icon,
   MapPinIcon,
   OrbitIcon,
+  ReceiptTextIcon,
+  RulerIcon,
   StoreIcon,
   UserRoundIcon,
   UsersRoundIcon,
@@ -199,10 +201,51 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     children: [customer, employee, salesman, vendor, expedisi],
   }
 
+  const inventoryMaster: MenuBranch = {
+    title: "Inventory Master",
+    defaultOpen: pathname.startsWith("/inventory-master"),
+    children: [
+      { title: "Inventory Transaction Type", url: "/inventory-master/inventory-transaction-types", icon: Layers3Icon },
+      { title: "Inventory Transfer Type", url: "/inventory-master/inventory-transfer-types", icon: Layers3Icon },
+      { title: "Warehouse Type", url: "/inventory-master/warehouse-types", icon: StoreIcon },
+      { title: "Warehouse Master", url: "/inventory-master/warehouse-masters", icon: Building2Icon },
+    ],
+  }
+
   const productMaster: MenuBranch = {
     title: "Product Master",
     defaultOpen: pathname.startsWith("/product-master"),
-    children: [{ title: "Price Type", url: "/product-master/price-types", icon: BadgeDollarSignIcon }],
+    children: [
+      { title: "Model Product", url: "/product-master/model-products", icon: Layers3Icon },
+      {
+        title: "Product Hierarchy",
+        defaultOpen: pathname.startsWith("/product-master/product-hierarchy"),
+        children: [
+          { title: "Level 1", url: "/product-master/product-hierarchy/level1", icon: Layers3Icon },
+          { title: "Level 2", url: "/product-master/product-hierarchy/level2", icon: Layers3Icon },
+          { title: "Level 3", url: "/product-master/product-hierarchy/level3", icon: Layers3Icon },
+          { title: "Level 4", url: "/product-master/product-hierarchy/level4", icon: Layers3Icon },
+          { title: "Level 5", url: "/product-master/product-hierarchy/level5", icon: Layers3Icon },
+          { title: "Level 6", url: "/product-master/product-hierarchy/level6", icon: Layers3Icon },
+          { title: "Level 7", url: "/product-master/product-hierarchy/level7", icon: Layers3Icon },
+          { title: "Level 8", url: "/product-master/product-hierarchy/level8", icon: Layers3Icon },
+          { title: "Level 9", url: "/product-master/product-hierarchy/level9", icon: Layers3Icon },
+          { title: "Level 10", url: "/product-master/product-hierarchy/level10", icon: Layers3Icon },
+          { title: "Level 11", url: "/product-master/product-hierarchy/level11", icon: Layers3Icon },
+          { title: "Level 12", url: "/product-master/product-hierarchy/level12", icon: Layers3Icon },
+        ],
+      },
+      { title: "Price Type", url: "/product-master/price-types", icon: BadgeDollarSignIcon },
+    ],
+  }
+
+  const taxMaster: MenuBranch = {
+    title: "Tax Master",
+    defaultOpen: pathname.startsWith("/tax-master"),
+    children: [
+      { title: "Master Tax", url: "/tax-master/master-taxes", icon: ReceiptTextIcon },
+      { title: "Master Unit Tax", url: "/tax-master/master-unit-taxes", icon: RulerIcon },
+    ],
   }
 
   return (
@@ -249,7 +292,9 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
             </SidebarMenuItem>
             <NavigationBranch item={salesOrganization} pathname={pathname} />
             <NavigationBranch item={salesOrder} pathname={pathname} />
+            <NavigationBranch item={inventoryMaster} pathname={pathname} />
             <NavigationBranch item={productMaster} pathname={pathname} />
+            <NavigationBranch item={taxMaster} pathname={pathname} />
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState, type ComponentType } from "react"
 import { ChevronRightIcon } from "lucide-react"
 import { Route, Routes, useLocation } from "react-router-dom"
 
@@ -26,6 +26,71 @@ const CustomerTitlePage = lazy(() =>
 )
 const PriceTypePage = lazy(() =>
   import("@/features/general-master/product-master/price-type").then((module) => ({ default: module.PriceTypePage })),
+)
+const ModelProductPage = lazy(() =>
+  import("@/features/general-master/product-master/model-product").then((module) => ({
+    default: module.ModelProductPage,
+  })),
+)
+const ProductHierarchyLevel1Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level1").then((module) => ({
+    default: module.ProductHierarchyLevel1Page,
+  })),
+)
+const ProductHierarchyLevel2Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level2").then((module) => ({
+    default: module.ProductHierarchyLevel2Page,
+  })),
+)
+const ProductHierarchyLevel3Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level3").then((module) => ({
+    default: module.ProductHierarchyLevel3Page,
+  })),
+)
+const ProductHierarchyLevel4Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level4").then((module) => ({
+    default: module.ProductHierarchyLevel4Page,
+  })),
+)
+const ProductHierarchyLevel5Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level5").then((module) => ({
+    default: module.ProductHierarchyLevel5Page,
+  })),
+)
+const ProductHierarchyLevel6Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level6").then((module) => ({
+    default: module.ProductHierarchyLevel6Page,
+  })),
+)
+const ProductHierarchyLevel7Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level7").then((module) => ({
+    default: module.ProductHierarchyLevel7Page,
+  })),
+)
+const ProductHierarchyLevel8Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level8").then((module) => ({
+    default: module.ProductHierarchyLevel8Page,
+  })),
+)
+const ProductHierarchyLevel9Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level9").then((module) => ({
+    default: module.ProductHierarchyLevel9Page,
+  })),
+)
+const ProductHierarchyLevel10Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level10").then((module) => ({
+    default: module.ProductHierarchyLevel10Page,
+  })),
+)
+const ProductHierarchyLevel11Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level11").then((module) => ({
+    default: module.ProductHierarchyLevel11Page,
+  })),
+)
+const ProductHierarchyLevel12Page = lazy(() =>
+  import("@/features/general-master/product-master/product-hierarchy-level12").then((module) => ({
+    default: module.ProductHierarchyLevel12Page,
+  })),
 )
 const CustomerTypePage = lazy(() =>
   import("@/features/general-master/sales-order/customer/customer-type").then((module) => ({
@@ -156,6 +221,32 @@ const ExpedisiMasterPage = lazy(() =>
   import("@/features/general-master/sales-order/expedisi/expedisi-master").then((module) => ({
     default: module.ExpedisiMasterPage,
   })),
+)
+const InventoryTransactionTypePage = lazy(() =>
+  import("@/features/general-master/inventory/inventory-transaction-type").then((module) => ({
+    default: module.InventoryTransactionTypePage,
+  })),
+)
+const InventoryTransferTypePage = lazy(() =>
+  import("@/features/general-master/inventory/inventory-transfer-type").then((module) => ({
+    default: module.InventoryTransferTypePage,
+  })),
+)
+const WarehouseTypePage = lazy(() =>
+  import("@/features/general-master/inventory/warehouse-type").then((module) => ({
+    default: module.WarehouseTypePage,
+  })),
+)
+const WarehouseMasterPage = lazy(() =>
+  import("@/features/general-master/inventory/warehouse-master").then((module) => ({
+    default: module.WarehouseMasterPage,
+  })),
+)
+const MasterTaxPage = lazy(() =>
+  import("@/features/general-master/tax/master-tax").then((module) => ({ default: module.MasterTaxPage })),
+)
+const MasterUnitTaxPage = lazy(() =>
+  import("@/features/general-master/tax/master-unit-tax").then((module) => ({ default: module.MasterUnitTaxPage })),
 )
 const UserMasterGroupPage = lazy(() =>
   import("@/features/general-master/user-master-group").then((module) => ({
@@ -334,7 +425,11 @@ function App() {
                                                                   ? "Expedisi Master"
                                                                   : pathname === "/general-master/user-master-group"
                                                                     ? "User Master Group"
-                                                                    : "Home"
+                                                                    : pathname === "/tax-master/master-taxes"
+                                                                      ? "Master Tax"
+                                                                      : pathname === "/tax-master/master-unit-taxes"
+                                                                        ? "Master Unit Tax"
+                                                                        : "Home"
 
   return (
     <SidebarProvider className="text-foreground">
@@ -374,6 +469,13 @@ function App() {
                 <span className="hidden text-muted-foreground sm:inline">General Master</span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
                 <span className="hidden text-muted-foreground sm:inline">Product Master</span>
+                <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+              </>
+            ) : pathname.startsWith("/tax-master") ? (
+              <>
+                <span className="hidden text-muted-foreground sm:inline">General Master</span>
+                <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+                <span className="hidden text-muted-foreground sm:inline">Tax Master</span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
               </>
             ) : (
@@ -807,6 +909,89 @@ function App() {
                 </Suspense>
               }
             />
+            <Route
+              path="/inventory-master/inventory-transaction-types"
+              element={
+                <Suspense fallback={<p role="status">Loading Inventory Transaction Type...</p>}>
+                  <InventoryTransactionTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/inventory-master/inventory-transfer-types"
+              element={
+                <Suspense fallback={<p role="status">Loading Inventory Transfer Type...</p>}>
+                  <InventoryTransferTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/inventory-master/warehouse-types"
+              element={
+                <Suspense fallback={<p role="status">Loading Warehouse Type...</p>}>
+                  <WarehouseTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/inventory-master/warehouse-masters"
+              element={
+                <Suspense fallback={<p role="status">Loading Warehouse Master...</p>}>
+                  <WarehouseMasterPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/tax-master/master-taxes"
+              element={
+                <Suspense fallback={<p role="status">Loading Master Tax...</p>}>
+                  <MasterTaxPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/tax-master/master-unit-taxes"
+              element={
+                <Suspense fallback={<p role="status">Loading Master Unit Tax...</p>}>
+                  <MasterUnitTaxPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/product-master/model-products"
+              element={
+                <Suspense fallback={<p role="status">Loading Model Product...</p>}>
+                  <ModelProductPage />
+                </Suspense>
+              }
+            />
+            {[
+              ["level1", ProductHierarchyLevel1Page, "Product Hierarchy Level 1"],
+              ["level2", ProductHierarchyLevel2Page, "Product Hierarchy Level 2"],
+              ["level3", ProductHierarchyLevel3Page, "Product Hierarchy Level 3"],
+              ["level4", ProductHierarchyLevel4Page, "Product Hierarchy Level 4"],
+              ["level5", ProductHierarchyLevel5Page, "Product Hierarchy Level 5"],
+              ["level6", ProductHierarchyLevel6Page, "Product Hierarchy Level 6"],
+              ["level7", ProductHierarchyLevel7Page, "Product Hierarchy Level 7"],
+              ["level8", ProductHierarchyLevel8Page, "Product Hierarchy Level 8"],
+              ["level9", ProductHierarchyLevel9Page, "Product Hierarchy Level 9"],
+              ["level10", ProductHierarchyLevel10Page, "Product Hierarchy Level 10"],
+              ["level11", ProductHierarchyLevel11Page, "Product Hierarchy Level 11"],
+              ["level12", ProductHierarchyLevel12Page, "Product Hierarchy Level 12"],
+            ].map(([level, Page, label]) => (
+              <Route
+                key={String(level)}
+                path={`/product-master/product-hierarchy/${level}`}
+                element={
+                  <Suspense fallback={<p role="status">Loading {String(label)}...</p>}>
+                    {(() => {
+                      const PageComponent = Page as ComponentType
+                      return <PageComponent />
+                    })()}
+                  </Suspense>
+                }
+              />
+            ))}
             <Route
               path="/product-master/price-types"
               element={

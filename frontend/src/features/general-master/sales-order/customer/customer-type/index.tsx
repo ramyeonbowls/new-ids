@@ -321,101 +321,127 @@ export function CustomerTypePage() {
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b">
             <DrawerTitle>{editing ? "Edit Customer Type" : "Create Customer Type"}</DrawerTitle>
-            <DrawerDescription>Enter customer type fields.</DrawerDescription>
+            <DrawerDescription>
+              Configure the customer type code, display details, and default master references.
+            </DrawerDescription>
           </DrawerHeader>
           <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 overflow-y-auto px-4 py-5">
-              <FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="ct_cust_type">Customer type *</FieldLabel>
-                  <Input
-                    id="ct_cust_type"
-                    value={String(values.ct_cust_type ?? "")}
-                    onChange={(event) => setField("ct_cust_type", event.target.value)}
-                    maxLength={12}
-                    required
-                  />
-                  <FieldDescription>Unique customer type code.</FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="ct_cust_desc">Description</FieldLabel>
-                  <Input
-                    id="ct_cust_desc"
-                    value={String(values.ct_cust_desc ?? "")}
-                    onChange={(event) => setField("ct_cust_desc", event.target.value)}
-                    maxLength={40}
-                  />
-                  <FieldDescription>Customer type description.</FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="ct_cust_short">Short name</FieldLabel>
-                  <Input
-                    id="ct_cust_short"
-                    value={String(values.ct_cust_short ?? "")}
-                    onChange={(event) => setField("ct_cust_short", event.target.value)}
-                    maxLength={30}
-                  />
-                  <FieldDescription>Short display name.</FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel>Default price code</FieldLabel>
-                  <Select
-                    value={String(values.ct_def_price_code ?? "")}
-                    onValueChange={(value) => setField("ct_def_price_code", value)}
-                  >
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select price type" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {priceOptions.map((option) => (
-                        <SelectItem key={option.value} value={option.value}>
-                          {option.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FieldDescription>Default price code from Price Type.</FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="ct_def_disc_code">Default discount code</FieldLabel>
-                  <Input
-                    id="ct_def_disc_code"
-                    value={String(values.ct_def_disc_code ?? "")}
-                    onChange={(event) => setField("ct_def_disc_code", event.target.value)}
-                    maxLength={10}
-                  />
-                  <FieldDescription>Default discount code.</FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel>Customer title</FieldLabel>
-                  <Select
-                    value={String(values.ct_cust_title ?? "")}
-                    onValueChange={(value) => setField("ct_cust_title", value)}
-                  >
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select customer title" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {titleOptions.map((option) => (
-                        <SelectItem key={option.value} value={option.value}>
-                          {option.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FieldDescription>Customer title relation.</FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="ct_cust_tolerance">Tolerance</FieldLabel>
-                  <Input
-                    id="ct_cust_tolerance"
-                    type="number"
-                    value={String(values.ct_cust_tolerance ?? "")}
-                    onChange={(event) => setField("ct_cust_tolerance", event.target.value)}
-                  />
-                  <FieldDescription>Customer tolerance amount or quantity.</FieldDescription>
-                </Field>
-              </FieldGroup>
+              <div className="flex flex-col gap-6">
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Customer type information</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <Field>
+                      <FieldLabel htmlFor="ct_cust_type">Customer type *</FieldLabel>
+                      <Input
+                        id="ct_cust_type"
+                        value={String(values.ct_cust_type ?? "")}
+                        onChange={(event) => setField("ct_cust_type", event.target.value)}
+                        maxLength={12}
+                        required
+                      />
+                      <FieldDescription>Unique customer type code. Maximum 12 characters.</FieldDescription>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="ct_cust_desc">Description</FieldLabel>
+                      <Input
+                        id="ct_cust_desc"
+                        value={String(values.ct_cust_desc ?? "")}
+                        onChange={(event) => setField("ct_cust_desc", event.target.value)}
+                        maxLength={40}
+                      />
+                      <FieldDescription>Business name or description for this customer type.</FieldDescription>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="ct_cust_short">Short name</FieldLabel>
+                      <Input
+                        id="ct_cust_short"
+                        value={String(values.ct_cust_short ?? "")}
+                        onChange={(event) => setField("ct_cust_short", event.target.value)}
+                        maxLength={30}
+                      />
+                      <FieldDescription>Short display name used in lists and reports.</FieldDescription>
+                    </Field>
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Default references</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <Field>
+                      <FieldLabel>Default price code</FieldLabel>
+                      <Select
+                        value={String(values.ct_def_price_code ?? "")}
+                        onValueChange={(value) => setField("ct_def_price_code", value)}
+                      >
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select price type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {priceOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FieldDescription>Applied as the default price type for this customer type.</FieldDescription>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="ct_def_disc_code">Default discount code</FieldLabel>
+                      <Input
+                        id="ct_def_disc_code"
+                        value={String(values.ct_def_disc_code ?? "")}
+                        onChange={(event) => setField("ct_def_disc_code", event.target.value)}
+                        maxLength={10}
+                      />
+                      <FieldDescription>Discount code automatically assigned where applicable.</FieldDescription>
+                    </Field>
+                    <Field>
+                      <FieldLabel>Customer title</FieldLabel>
+                      <Select
+                        value={String(values.ct_cust_title ?? "")}
+                        onValueChange={(value) => setField("ct_cust_title", value)}
+                      >
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select customer title" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {titleOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FieldDescription>Title reference used for customers in this type.</FieldDescription>
+                    </Field>
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Tolerance</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <Field>
+                      <FieldLabel htmlFor="ct_cust_tolerance">Tolerance</FieldLabel>
+                      <Input
+                        id="ct_cust_tolerance"
+                        type="number"
+                        value={String(values.ct_cust_tolerance ?? "")}
+                        onChange={(event) => setField("ct_cust_tolerance", event.target.value)}
+                      />
+                      <FieldDescription>Allowed variance amount or quantity for this customer type.</FieldDescription>
+                    </Field>
+                  </FieldGroup>
+                </section>
+              </div>
             </div>
             <DrawerFooter className="border-t">
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>

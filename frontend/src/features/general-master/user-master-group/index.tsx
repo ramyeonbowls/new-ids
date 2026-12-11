@@ -493,7 +493,7 @@ export function UserMasterGroupPage() {
           <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
             <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]">
               <div className="border-b p-5 lg:border-r lg:border-b-0">
-                <FieldGroup>
+                <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <Field>
                     <FieldLabel htmlFor="groupid">Group ID *</FieldLabel>
                     <Input

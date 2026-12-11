@@ -5,7 +5,7 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet, FieldGroup } from "@/components/ui/field"
+import { Field, FieldDescription, FieldLabel, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -290,6 +290,51 @@ export function BranchPage() {
   function setField(name: string, value: unknown) {
     setValues((current) => ({ ...current, [name]: value }))
   }
+
+  function renderFields(names: string[]) {
+    return fields
+      .filter(([name]) => names.includes(name))
+      .map(([name, label, description, type, maxLength]) => (
+        <Field key={name}>
+          <FieldLabel htmlFor={name}>{label}</FieldLabel>
+          {type === "textarea" ? (
+            <Textarea
+              id={name}
+              value={String(values[name] ?? "")}
+              onChange={(event) => setField(name, event.target.value)}
+              maxLength={maxLength}
+            />
+          ) : type === "flag" ? (
+            <Select value={String(values[name] ?? "")} onValueChange={(value) => setField(name, value)}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Select Y or N" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Y">Yes</SelectItem>
+                <SelectItem value="N">No</SelectItem>
+              </SelectContent>
+            </Select>
+          ) : (
+            <Input
+              id={name}
+              type={
+                type === "date"
+                  ? "date"
+                  : type === "number"
+                    ? "number"
+                    : type === "email"
+                      ? "email"
+                      : "text"
+              }
+              value={String(values[name] ?? "")}
+              onChange={(event) => setField(name, event.target.value)}
+              maxLength={maxLength}
+            />
+          )}
+          <FieldDescription>{description}</FieldDescription>
+        </Field>
+      ))
+  }
   const filteredEntities = entities.filter((entity) => !values.br_region || entity.ge_region_id === values.br_region)
 
   return (
@@ -367,14 +412,17 @@ export function BranchPage() {
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b">
             <DrawerTitle>{editing ? "Edit Branch" : "Create Branch"}</DrawerTitle>
-            <DrawerDescription>Enter branch information based on the DDL fields.</DrawerDescription>
+            <DrawerDescription>Configure branch identity, location, tax, sequence, status, and banking settings.</DrawerDescription>
           </DrawerHeader>
           <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 overflow-y-auto px-4 py-5">
-              <FieldGroup>
-                <FieldSet>
-                  <FieldLegend>Branch identity</FieldLegend>
-                  <div className="grid gap-4 sm:grid-cols-2">
+              <div className="flex flex-col gap-6">
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Branch identity</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Field>
                       <FieldLabel>Region *</FieldLabel>
                       <Select
@@ -430,51 +478,55 @@ export function BranchPage() {
                       />
                       <FieldDescription>Unique branch ID within region and entity.</FieldDescription>
                     </Field>
-                    {fields.map(([name, label, description, type, maxLength]) => {
-                      return (
-                        <Field key={name}>
-                          <FieldLabel htmlFor={name}>{label}</FieldLabel>
-                          {type === "textarea" ? (
-                            <Textarea
-                              id={name}
-                              value={String(values[name] ?? "")}
-                              onChange={(event) => setField(name, event.target.value)}
-                              maxLength={maxLength}
-                            />
-                          ) : type === "flag" ? (
-                            <Select value={String(values[name] ?? "")} onValueChange={(value) => setField(name, value)}>
-                              <SelectTrigger className="w-full">
-                                <SelectValue placeholder="Select Y or N" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="Y">Yes</SelectItem>
-                                <SelectItem value="N">No</SelectItem>
-                              </SelectContent>
-                            </Select>
-                          ) : (
-                            <Input
-                              id={name}
-                              type={
-                                type === "date"
-                                  ? "date"
-                                  : type === "number"
-                                    ? "number"
-                                    : type === "email"
-                                      ? "email"
-                                      : "text"
-                              }
-                              value={String(values[name] ?? "")}
-                              onChange={(event) => setField(name, event.target.value)}
-                              maxLength={maxLength}
-                            />
-                          )}
-                          <FieldDescription>{description}</FieldDescription>
-                        </Field>
-                      )
-                    })}
+                    {renderFields(["br_branch_desc", "br_branch_short"])}
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Address and contact</h3>
+                    <div className="h-px flex-1 bg-border" />
                   </div>
-                </FieldSet>
-              </FieldGroup>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {renderFields(["br_branch_add_1", "br_branch_add_2", "br_branch_add_3", "br_city", "br_postal_code", "br_branch_phone", "br_branch_fax", "br_branch_email", "br_branch_manager", "br_branch_admin_head", "br_branch_contact_person1", "br_branch_cp1_title", "br_branch_contact_person2", "br_branch_cp2_title1"])}
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Tax and PKP</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {renderFields(["br_pkp", "br_branch_npwp", "br_branch_no_pengukuhan_pkp", "br_branch_date_pengukuhan_pkp", "br_branch_tax_invoice_no", "br_nitku"])}
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Sequence and GL settings</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {renderFields(["br_last_sequence1", "br_last_sequence2", "br_min_seq_no", "br_max_seq_no", "br_gl_entity_initial", "br_branch_initial"])}
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Status and custom fields</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {renderFields(["br_active_flag", "br_main_branch_flag", "br_depo_flag", "br_email_alert", "br_branch_txt", "br_pin", "br_lat", "br_lng", "br_remarks", "br_branch_user_define1", "br_branch_user_define2", "br_branch_user_define3", "br_branch_user_define4", "br_branch_user_define5", "br_branch_user_define6", "br_branch_xap_sp", "br_branch_xap_bp", "br_branch_xap_py", "br_branch_xap_sh"])}
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Bank accounts</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {renderFields(["br_rekening1", "br_rekening1_desc", "br_rekening2", "br_rekening2_desc", "br_rekening3", "br_rekening3_desc"])}
+                  </FieldGroup>
+                </section>
+              </div>
             </div>
             <DrawerFooter className="border-t">
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>

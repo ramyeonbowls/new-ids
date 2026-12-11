@@ -277,7 +277,7 @@ export function CustomerTitlePage() {
           </DrawerHeader>
           <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 overflow-y-auto px-4 py-5">
-              <FieldGroup>
+              <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Field>
                   <FieldLabel htmlFor="ct_cust_title_code">Title code</FieldLabel>
                   <Input

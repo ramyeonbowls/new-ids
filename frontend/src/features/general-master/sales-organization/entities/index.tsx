@@ -5,7 +5,7 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet, FieldGroup } from "@/components/ui/field"
+import { Field, FieldDescription, FieldLabel, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -263,6 +263,46 @@ export function EntityPage() {
     setValues((current) => ({ ...current, [name]: value }))
   }
 
+  function renderFields(names: string[]) {
+    return fields
+      .filter(([name]) => names.includes(name))
+      .map(([name, label, description, type, maxLength]) => {
+        const flag = type === "flag"
+        return (
+          <Field key={name}>
+            <FieldLabel htmlFor={name}>{label}</FieldLabel>
+            {type === "textarea" ? (
+              <Textarea
+                id={name}
+                value={String(values[name] ?? "")}
+                onChange={(event) => setField(name, event.target.value)}
+                maxLength={maxLength}
+              />
+            ) : flag ? (
+              <Select value={String(values[name] ?? "")} onValueChange={(value) => setField(name, value)}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select Y or N" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Y">Yes</SelectItem>
+                  <SelectItem value="N">No</SelectItem>
+                </SelectContent>
+              </Select>
+            ) : (
+              <Input
+                id={name}
+                type={type === "date" ? "date" : type === "email" ? "email" : "text"}
+                value={String(values[name] ?? "")}
+                onChange={(event) => setField(name, event.target.value)}
+                maxLength={maxLength}
+              />
+            )}
+            <FieldDescription>{description}</FieldDescription>
+          </Field>
+        )
+      })
+  }
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -338,14 +378,17 @@ export function EntityPage() {
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b">
             <DrawerTitle>{editing ? "Edit Entity" : "Create Entity"}</DrawerTitle>
-            <DrawerDescription>Enter entity information grouped by DDL section.</DrawerDescription>
+            <DrawerDescription>Configure entity identity, address, tax, contact, and system settings.</DrawerDescription>
           </DrawerHeader>
           <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 overflow-y-auto px-4 py-5">
-              <FieldGroup>
-                <FieldSet>
-                  <FieldLegend>Entity identity</FieldLegend>
-                  <div className="grid gap-4 sm:grid-cols-2">
+              <div className="flex flex-col gap-6">
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Entity identity</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Field>
                       <FieldLabel>Region *</FieldLabel>
                       <Select
@@ -376,44 +419,37 @@ export function EntityPage() {
                       />
                       <FieldDescription>Unique entity ID within the selected region.</FieldDescription>
                     </Field>
-                    {fields.map(([name, label, description, type, maxLength]) => {
-                      const flag = type === "flag"
-                      return (
-                        <Field key={name}>
-                          <FieldLabel htmlFor={name}>{label}</FieldLabel>
-                          {type === "textarea" ? (
-                            <Textarea
-                              id={name}
-                              value={String(values[name] ?? "")}
-                              onChange={(event) => setField(name, event.target.value)}
-                              maxLength={maxLength}
-                            />
-                          ) : flag ? (
-                            <Select value={String(values[name] ?? "")} onValueChange={(value) => setField(name, value)}>
-                              <SelectTrigger className="w-full">
-                                <SelectValue placeholder="Select Y or N" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="Y">Yes</SelectItem>
-                                <SelectItem value="N">No</SelectItem>
-                              </SelectContent>
-                            </Select>
-                          ) : (
-                            <Input
-                              id={name}
-                              type={type === "date" ? "date" : type === "email" ? "email" : "text"}
-                              value={String(values[name] ?? "")}
-                              onChange={(event) => setField(name, event.target.value)}
-                              maxLength={maxLength}
-                            />
-                          )}
-                          <FieldDescription>{description}</FieldDescription>
-                        </Field>
-                      )
-                    })}
+                    {renderFields(["ge_entity_desc", "ge_presdir", "ge_manager_name", "ge_pin"])}
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Address and contact</h3>
+                    <div className="h-px flex-1 bg-border" />
                   </div>
-                </FieldSet>
-              </FieldGroup>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {renderFields(["ge_address_1", "ge_address_2", "ge_address_3", "ge_city", "ge_postal_code", "ge_phone", "ge_fax", "ge_email", "ge_ptc1", "ge_title1", "ge_ptc2", "ge_title2", "ge_lat", "ge_lng"])}
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Tax and confirmation</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {renderFields(["ge_npwp", "ge_no_pengukuhan", "ge_tgl_pengukuhan", "ge_tax_invoice_no", "ge_remark"])}
+                  </FieldGroup>
+                </section>
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">System flags and custom fields</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {renderFields(["ge_branch_flag", "ge_division_flag", "ge_department_flag", "ge_filler_flag", "ge_entity_default", "ge_analisys_flag", "ge_user_defined1", "ge_user_defined2", "ge_user_defined3", "ge_user_defined4"])}
+                  </FieldGroup>
+                </section>
+              </div>
             </div>
             <DrawerFooter className="border-t">
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>

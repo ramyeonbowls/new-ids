@@ -1,7 +1,24 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransactionTypeController;
+use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransferTypeController;
+use App\Http\Controllers\GeneralMaster\Inventory\WarehouseMasterController;
+use App\Http\Controllers\GeneralMaster\Inventory\WarehouseTypeController;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ModelProductController;
 use App\Http\Controllers\GeneralMaster\ProductMaster\PriceTypeController;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel10Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel11Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel12Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel2Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel3Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel4Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel5Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel6Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel7Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel8Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel9Controller;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLineController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerBeatController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerCategoryController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerClassificationController;
@@ -32,6 +49,8 @@ use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\BranchController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\EntityController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\RegionController;
+use App\Http\Controllers\GeneralMaster\Tax\MasterTaxController;
+use App\Http\Controllers\GeneralMaster\Tax\MasterUnitTaxController;
 use App\Http\Controllers\GeneralMaster\UserMaster\UserGroupAclController;
 use App\Http\Controllers\GeneralMaster\UserMaster\UserGroupController;
 use App\Http\Controllers\GeneralMaster\UserMaster\UserMasterGroupController;
@@ -73,6 +92,19 @@ Route::middleware('auth:api')->group(function (): void {
         'customer-locations' => CustomerLocationController::class,
         'customer-tops' => CustomerTopController::class,
         'price-types' => PriceTypeController::class,
+        'product-models' => ModelProductController::class,
+        'product-hierarchy-level1' => ProductHierarchyLineController::class,
+        'product-hierarchy-level2' => ProductHierarchyLevel2Controller::class,
+        'product-hierarchy-level3' => ProductHierarchyLevel3Controller::class,
+        'product-hierarchy-level4' => ProductHierarchyLevel4Controller::class,
+        'product-hierarchy-level5' => ProductHierarchyLevel5Controller::class,
+        'product-hierarchy-level6' => ProductHierarchyLevel6Controller::class,
+        'product-hierarchy-level7' => ProductHierarchyLevel7Controller::class,
+        'product-hierarchy-level8' => ProductHierarchyLevel8Controller::class,
+        'product-hierarchy-level9' => ProductHierarchyLevel9Controller::class,
+        'product-hierarchy-level10' => ProductHierarchyLevel10Controller::class,
+        'product-hierarchy-level11' => ProductHierarchyLevel11Controller::class,
+        'product-hierarchy-level12' => ProductHierarchyLevel12Controller::class,
         'employee-levels' => EmployeeLevelController::class,
         'employees' => EmployeeController::class,
         'shipping-zones' => ShippingZoneController::class,
@@ -83,6 +115,12 @@ Route::middleware('auth:api')->group(function (): void {
         'vendor-categories' => VendorCategoryController::class,
         'vendor-classifications' => VendorClassificationController::class,
         'expedisi-masters' => ExpedisiMasterController::class,
+        'inventory-transaction-types' => InventoryTransactionTypeController::class,
+        'inventory-transfer-types' => InventoryTransferTypeController::class,
+        'warehouse-types' => WarehouseTypeController::class,
+        'warehouse-masters' => WarehouseMasterController::class,
+        'master-taxes' => MasterTaxController::class,
+        'master-unit-taxes' => MasterUnitTaxController::class,
         'user-groups' => UserGroupController::class,
         'web-menus' => WebMenuController::class,
         'user-group-acls' => UserGroupAclController::class,
@@ -113,6 +151,19 @@ Route::middleware('auth:api')->group(function (): void {
             'user-groups',
             'web-menus',
             'user-group-acls',
+            'product-models',
+            'product-hierarchy-level1',
+            'product-hierarchy-level2',
+            'product-hierarchy-level3',
+            'product-hierarchy-level4',
+            'product-hierarchy-level5',
+            'product-hierarchy-level6',
+            'product-hierarchy-level7',
+            'product-hierarchy-level8',
+            'product-hierarchy-level9',
+            'product-hierarchy-level10',
+            'product-hierarchy-level11',
+            'product-hierarchy-level12',
             'employee-levels',
             'employees',
             'shipping-zones',
@@ -123,6 +174,12 @@ Route::middleware('auth:api')->group(function (): void {
             'vendor-categories',
             'vendor-classifications',
             'expedisi-masters',
+            'inventory-transaction-types',
+            'inventory-transfer-types',
+            'warehouse-types',
+            'warehouse-masters',
+            'master-taxes',
+            'master-unit-taxes',
             'price-types' => 'id',
         };
         Route::put("/{$path}/{{$parameter}}", [$controller, 'update']);

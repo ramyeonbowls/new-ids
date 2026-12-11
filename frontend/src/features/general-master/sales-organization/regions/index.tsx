@@ -276,53 +276,61 @@ export function RegionPage() {
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b">
             <DrawerTitle>{editing ? "Edit Region" : "Create Region"}</DrawerTitle>
-            <DrawerDescription>Enter the region fields below.</DrawerDescription>
+            <DrawerDescription>Configure the region code and display information.</DrawerDescription>
           </DrawerHeader>
           <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 overflow-y-auto px-4 py-5">
-              <FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="rg_region_code">Region code *</FieldLabel>
-                  <Input
-                    id="rg_region_code"
-                    value={String(values.rg_region_code ?? "")}
-                    onChange={(event) => setValues((current) => ({ ...current, rg_region_code: event.target.value }))}
-                    maxLength={20}
-                    required
-                  />
-                  <FieldDescription>Unique region code. Maximum 20 characters.</FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="rg_region_desc">Description</FieldLabel>
-                  <Input
-                    id="rg_region_desc"
-                    value={String(values.rg_region_desc ?? "")}
-                    onChange={(event) => setValues((current) => ({ ...current, rg_region_desc: event.target.value }))}
-                    maxLength={30}
-                  />
-                  <FieldDescription>Region description. Maximum 30 characters.</FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="rg_region_short">Short name</FieldLabel>
-                  <Input
-                    id="rg_region_short"
-                    value={String(values.rg_region_short ?? "")}
-                    onChange={(event) => setValues((current) => ({ ...current, rg_region_short: event.target.value }))}
-                    maxLength={50}
-                  />
-                  <FieldDescription>Short display name. Maximum 50 characters.</FieldDescription>
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="rg_pin">PIN</FieldLabel>
-                  <Input
-                    id="rg_pin"
-                    value={String(values.rg_pin ?? "")}
-                    onChange={(event) => setValues((current) => ({ ...current, rg_pin: event.target.value }))}
-                    maxLength={25}
-                  />
-                  <FieldDescription>Optional region PIN. Maximum 25 characters.</FieldDescription>
-                </Field>
-              </FieldGroup>
+              <div className="flex flex-col gap-6">
+                <section className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Region identity</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+                  <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <Field>
+                      <FieldLabel htmlFor="rg_region_code">Region code *</FieldLabel>
+                      <Input
+                        id="rg_region_code"
+                        value={String(values.rg_region_code ?? "")}
+                        onChange={(event) => setValues((current) => ({ ...current, rg_region_code: event.target.value }))}
+                        maxLength={20}
+                        required
+                      />
+                      <FieldDescription>Unique region code used by Entity and Branch records.</FieldDescription>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="rg_region_desc">Description</FieldLabel>
+                      <Input
+                        id="rg_region_desc"
+                        value={String(values.rg_region_desc ?? "")}
+                        onChange={(event) => setValues((current) => ({ ...current, rg_region_desc: event.target.value }))}
+                        maxLength={30}
+                      />
+                      <FieldDescription>Full regional name or business description.</FieldDescription>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="rg_region_short">Short name</FieldLabel>
+                      <Input
+                        id="rg_region_short"
+                        value={String(values.rg_region_short ?? "")}
+                        onChange={(event) => setValues((current) => ({ ...current, rg_region_short: event.target.value }))}
+                        maxLength={50}
+                      />
+                      <FieldDescription>Short label used in lists and reports.</FieldDescription>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="rg_pin">PIN</FieldLabel>
+                      <Input
+                        id="rg_pin"
+                        value={String(values.rg_pin ?? "")}
+                        onChange={(event) => setValues((current) => ({ ...current, rg_pin: event.target.value }))}
+                        maxLength={25}
+                      />
+                      <FieldDescription>Optional region PIN or external reference.</FieldDescription>
+                    </Field>
+                  </FieldGroup>
+                </section>
+              </div>
             </div>
             <DrawerFooter className="border-t">
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
