@@ -45,10 +45,11 @@ function inlineStringCell(value: unknown, columnIndex: number, rowIndex: number)
 async function buildXlsx(rows: Array<Record<string, unknown>>, columns: ExcelColumn[]) {
   const sheetRows = [
     `<row r="1">${columns.map((column, index) => inlineStringCell(column.key, index, 1)).join("")}</row>`,
-    ...rows.map((row, rowIndex) =>
-      `<row r="${rowIndex + 2}">${columns
-        .map((column, columnIndex) => inlineStringCell(row[column.key] ?? "", columnIndex, rowIndex + 2))
-        .join("")}</row>`,
+    ...rows.map(
+      (row, rowIndex) =>
+        `<row r="${rowIndex + 2}">${columns
+          .map((column, columnIndex) => inlineStringCell(row[column.key] ?? "", columnIndex, rowIndex + 2))
+          .join("")}</row>`,
     ),
   ].join("")
 
@@ -77,22 +78,31 @@ async function buildXlsx(rows: Array<Record<string, unknown>>, columns: ExcelCol
   <sheets><sheet name="Data" sheetId="1" r:id="rId1"/></sheets>
 </workbook>`,
   )
-  zip.folder("xl")?.folder("_rels")?.file(
-    "workbook.xml.rels",
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+  zip
+    .folder("xl")
+    ?.folder("_rels")
+    ?.file(
+      "workbook.xml.rels",
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
 </Relationships>`,
-  )
-  zip.folder("xl")?.folder("worksheets")?.file(
-    "sheet1.xml",
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    )
+  zip
+    .folder("xl")
+    ?.folder("worksheets")
+    ?.file(
+      "sheet1.xml",
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <sheetData>${sheetRows}</sheetData>
 </worksheet>`,
-  )
+    )
 
-  return zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })
+  return zip.generateAsync({
+    type: "blob",
+    mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  })
 }
 
 export async function downloadExcelTemplate(columns: ExcelColumn[], filename: string) {
@@ -149,7 +159,11 @@ export async function readExcelFile(file: File): Promise<Record<string, unknown>
     if (sharedStringsXml) {
       const sharedDocument = new DOMParser().parseFromString(sharedStringsXml, "application/xml")
       Array.from(sharedDocument.getElementsByTagName("si")).forEach((item) => {
-        sharedStrings.push(Array.from(item.getElementsByTagName("t")).map((node) => node.textContent ?? "").join(""))
+        sharedStrings.push(
+          Array.from(item.getElementsByTagName("t"))
+            .map((node) => node.textContent ?? "")
+            .join(""),
+        )
       })
     }
 
@@ -160,7 +174,9 @@ export async function readExcelFile(file: File): Promise<Record<string, unknown>
     const getCellValue = (cell: Element) => {
       const type = cell.getAttribute("t")
       if (type === "inlineStr") {
-        return Array.from(cell.getElementsByTagName("t")).map((node) => node.textContent ?? "").join("")
+        return Array.from(cell.getElementsByTagName("t"))
+          .map((node) => node.textContent ?? "")
+          .join("")
       }
       const raw = cell.getElementsByTagName("v")[0]?.textContent?.trim() ?? ""
       if (type === "s") return sharedStrings[Number(raw)] ?? ""

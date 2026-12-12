@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 import { ServerDataTable } from "@/components/server-data-table"
@@ -120,7 +121,7 @@ export function CustomerCategoryPage() {
   }, [])
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this customer category?")) return
+      if (!(await confirmDelete("Delete this customer category?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("customer-categories", record.id)
         toast.add({ title: "Customer category deleted", type: "success" })
@@ -236,7 +237,10 @@ export function CustomerCategoryPage() {
               if (file) void importFile(file)
             }}
           />
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "customer-categories.xlsx")}>
+          <Button
+            variant="outline"
+            onClick={() => void downloadExcelTemplate(excelColumns, "customer-categories.xlsx")}
+          >
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>

@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react"
+import { useCallback, useMemo, useRef, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -20,9 +22,9 @@ import {
   deleteMasterData,
   exportMasterData,
   importMasterData,
-  listMasterData,
   updateMasterData,
 } from "@/lib/master-data"
+import { masterListKeyPrefix, masterListOptions } from "@/lib/master-queries"
 import { downloadExcel, downloadExcelTemplate, readExcelFile, type ExcelColumn } from "@/lib/excel"
 import { toast } from "@/components/ui/toast"
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
@@ -43,10 +45,6 @@ const excelColumns: ExcelColumn[] = [
 ]
 
 export function RegionPage() {
-  const [rows, setRows] = useState<RegionRecord[]>([])
-  const [total, setTotal] = useState(0)
-  const [pageCount, setPageCount] = useState(1)
-  const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchDraft, setSearchDraft] = useState("")
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
@@ -54,41 +52,45 @@ export function RegionPage() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editing, setEditing] = useState<RegionRecord | null>(null)
   const [values, setValues] = useState<Record<string, unknown>>({})
-  const [saving, setSaving] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const queryClient = useQueryClient()
+  const sort = sorting[0]
+  const regionsQuery = useQuery(
+    masterListOptions<RegionRecord>({
+      endpoint: "regions",
+      page: pagination.pageIndex + 1,
+      perPage: pagination.pageSize,
+      search,
+      sort: sort?.id,
+      direction: sort ? (sort.desc ? "desc" : "asc") : undefined,
+    }),
+  )
+  const rows = regionsQuery.data?.data ?? []
+  const total = regionsQuery.data?.total ?? 0
+  const pageCount = regionsQuery.data?.last_page ?? 1
+  const loading = regionsQuery.isLoading
 
-  const load = useCallback(async () => {
-    setLoading(true)
-    try {
-      const params = new URLSearchParams({
-        page: String(pagination.pageIndex + 1),
-        per_page: String(pagination.pageSize),
-        search,
-      })
-      const sort = sorting[0]
-      if (sort) {
-        params.set("sort", sort.id)
-        params.set("direction", sort.desc ? "desc" : "asc")
-      }
-      const result = await listMasterData<RegionRecord>("regions", params)
-      setRows(result.data)
-      setTotal(result.total)
-      setPageCount(result.last_page)
-    } catch (cause) {
-      toast.add({
-        title: "Could not load regions",
-        description: cause instanceof Error ? cause.message : "Please try again.",
-        type: "error",
-      })
-    } finally {
-      setLoading(false)
-    }
-  }, [pagination.pageIndex, pagination.pageSize, sorting, search])
+  const invalidateRegions = useCallback(
+    () => queryClient.invalidateQueries({ queryKey: masterListKeyPrefix("regions") }),
+    [queryClient],
+  )
 
-  useEffect(() => {
-    const timeout = window.setTimeout(() => void load(), 0)
-    return () => window.clearTimeout(timeout)
-  }, [load])
+  const saveMutation = useMutation({
+    mutationFn: (payload: { id?: string; values: Record<string, unknown> }) =>
+      payload.id
+        ? updateMasterData<Record<string, unknown>>("regions", payload.id, payload.values)
+        : createMasterData<Record<string, unknown>>("regions", payload.values),
+    onSuccess: async () => {
+      await invalidateRegions()
+    },
+  })
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => deleteMasterData("regions", id),
+    onSuccess: async () => {
+      await invalidateRegions()
+    },
+  })
 
   const openDrawer = useCallback((record: RegionRecord | null = null) => {
     setEditing(record)
@@ -98,11 +100,10 @@ export function RegionPage() {
 
   const removeRegion = useCallback(
     async (record: RegionRecord) => {
-      if (!window.confirm("Delete this region?")) return
+      if (!(await confirmDelete("Delete this region?", "This action cannot be undone."))) return
       try {
-        await deleteMasterData("regions", record.id)
+        await deleteMutation.mutateAsync(record.id)
         toast.add({ title: "Region deleted", type: "success" })
-        await load()
       } catch (cause) {
         toast.add({
           title: "Could not delete region",
@@ -111,7 +112,7 @@ export function RegionPage() {
         })
       }
     },
-    [load],
+    [deleteMutation],
   )
 
   const columnHelper = useMemo(() => createColumnHelper<RegionRecord>(), [])
@@ -151,21 +152,16 @@ export function RegionPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setSaving(true)
     try {
-      if (editing) await updateMasterData("regions", editing.id, values)
-      else await createMasterData("regions", values)
+      await saveMutation.mutateAsync({ id: editing?.id, values })
       toast.add({ title: editing ? "Region updated" : "Region created", type: "success" })
       setDrawerOpen(false)
-      await load()
     } catch (cause) {
       toast.add({
         title: "Could not save region",
         description: cause instanceof Error ? cause.message : "Please try again.",
         type: "error",
       })
-    } finally {
-      setSaving(false)
     }
   }
 
@@ -178,7 +174,7 @@ export function RegionPage() {
         description: `${result.imported} region(s) imported successfully.`,
         type: "success",
       })
-      await load()
+      await invalidateRegions()
     } catch (cause) {
       toast.add({
         title: "Could not import regions",
@@ -224,7 +220,7 @@ export function RegionPage() {
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>
-          <ImportExcelDialog endpoint="regions" title="Regions" onImported={load} />
+          <ImportExcelDialog endpoint="regions" title="Regions" onImported={invalidateRegions} />
           <Button variant="outline" onClick={() => void exportRows()}>
             <DownloadIcon data-icon="inline-start" />
             Export
@@ -292,7 +288,9 @@ export function RegionPage() {
                       <Input
                         id="rg_region_code"
                         value={String(values.rg_region_code ?? "")}
-                        onChange={(event) => setValues((current) => ({ ...current, rg_region_code: event.target.value }))}
+                        onChange={(event) =>
+                          setValues((current) => ({ ...current, rg_region_code: event.target.value }))
+                        }
                         maxLength={20}
                         required
                       />
@@ -303,7 +301,9 @@ export function RegionPage() {
                       <Input
                         id="rg_region_desc"
                         value={String(values.rg_region_desc ?? "")}
-                        onChange={(event) => setValues((current) => ({ ...current, rg_region_desc: event.target.value }))}
+                        onChange={(event) =>
+                          setValues((current) => ({ ...current, rg_region_desc: event.target.value }))
+                        }
                         maxLength={30}
                       />
                       <FieldDescription>Full regional name or business description.</FieldDescription>
@@ -313,7 +313,9 @@ export function RegionPage() {
                       <Input
                         id="rg_region_short"
                         value={String(values.rg_region_short ?? "")}
-                        onChange={(event) => setValues((current) => ({ ...current, rg_region_short: event.target.value }))}
+                        onChange={(event) =>
+                          setValues((current) => ({ ...current, rg_region_short: event.target.value }))
+                        }
                         maxLength={50}
                       />
                       <FieldDescription>Short label used in lists and reports.</FieldDescription>
@@ -336,8 +338,8 @@ export function RegionPage() {
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" disabled={saving}>
-                {saving ? "Saving..." : "Save"}
+              <Button type="submit" disabled={saveMutation.isPending}>
+                {saveMutation.isPending ? "Saving..." : "Save"}
               </Button>
             </DrawerFooter>
           </form>

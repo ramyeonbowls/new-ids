@@ -1,17 +1,31 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { toast } from "@/components/ui/toast"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
-import { createMasterData, deleteMasterData, exportMasterData, listMasterData, updateMasterData } from "@/lib/master-data"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = {
   id: string
@@ -51,15 +65,26 @@ export function MasterTaxPage() {
   const load = useCallback(async () => {
     setLoading(true)
     try {
-      const params = new URLSearchParams({ page: String(pagination.pageIndex + 1), per_page: String(pagination.pageSize), search })
+      const params = new URLSearchParams({
+        page: String(pagination.pageIndex + 1),
+        per_page: String(pagination.pageSize),
+        search,
+      })
       const sort = sorting[0]
-      if (sort) { params.set("sort", sort.id); params.set("direction", sort.desc ? "desc" : "asc") }
+      if (sort) {
+        params.set("sort", sort.id)
+        params.set("direction", sort.desc ? "desc" : "asc")
+      }
       const result = await listMasterData<Row>("master-taxes", params)
       setRows(result.data)
       setTotal(result.total)
       setPageCount(result.last_page)
     } catch (error) {
-      toast.add({ title: "Could not load master taxes", description: error instanceof Error ? error.message : "Please try again.", type: "error" })
+      toast.add({
+        title: "Could not load master taxes",
+        description: error instanceof Error ? error.message : "Please try again.",
+        type: "error",
+      })
     } finally {
       setLoading(false)
     }
@@ -76,37 +101,58 @@ export function MasterTaxPage() {
     setDrawerOpen(true)
   }, [])
 
-  const removeRecord = useCallback(async (record: Row) => {
-    if (!window.confirm("Delete this tax?")) return
-    try {
-      await deleteMasterData("master-taxes", record.id)
-      toast.add({ title: "Tax deleted", type: "success" })
-      await load()
-    } catch (error) {
-      toast.add({ title: "Could not delete tax", description: error instanceof Error ? error.message : "Please try again.", type: "error" })
-    }
-  }, [load])
+  const removeRecord = useCallback(
+    async (record: Row) => {
+      if (!(await confirmDelete("Delete this tax?", "This action cannot be undone."))) return
+      try {
+        await deleteMasterData("master-taxes", record.id)
+        toast.add({ title: "Tax deleted", type: "success" })
+        await load()
+      } catch (error) {
+        toast.add({
+          title: "Could not delete tax",
+          description: error instanceof Error ? error.message : "Please try again.",
+          type: "error",
+        })
+      }
+    },
+    [load],
+  )
 
   const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
-  const columns = useMemo(() => [
-    columnHelper.accessor("gt_tax_id", { header: "Tax ID", cell: (info) => <span className="font-medium">{info.getValue()}</span> }),
-    columnHelper.accessor("gt_tax_desc", { header: "Description" }),
-    columnHelper.accessor("gt_ppn_pct", { header: "PPN %" }),
-    columnHelper.accessor("gt_goverment_tax", { header: "Government Tax" }),
-    columnHelper.display({
-      id: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}><EllipsisIcon /></DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => openDrawer(row.original)}><PencilIcon />Edit</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}><Trash2Icon />Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ),
-    }),
-  ], [columnHelper, openDrawer, removeRecord])
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("gt_tax_id", {
+        header: "Tax ID",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("gt_tax_desc", { header: "Description" }),
+      columnHelper.accessor("gt_ppn_pct", { header: "PPN %" }),
+      columnHelper.accessor("gt_goverment_tax", { header: "Government Tax" }),
+      columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => openDrawer(row.original)}>
+                <PencilIcon />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}>
+                <Trash2Icon />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      }),
+    ],
+    [columnHelper, openDrawer, removeRecord],
+  )
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -118,7 +164,11 @@ export function MasterTaxPage() {
       setDrawerOpen(false)
       await load()
     } catch (error) {
-      toast.add({ title: "Could not save tax", description: error instanceof Error ? error.message : "Please try again.", type: "error" })
+      toast.add({
+        title: "Could not save tax",
+        description: error instanceof Error ? error.message : "Please try again.",
+        type: "error",
+      })
     } finally {
       setSaving(false)
     }
@@ -133,16 +183,19 @@ export function MasterTaxPage() {
     setValues((current) => ({ ...current, [name]: value }))
   }
 
-  const textField = (
-    name: string,
-    label: string,
-    maxLength: number,
-    required = false,
-    description?: string,
-  ) => (
+  const textField = (name: string, label: string, maxLength: number, required = false, description?: string) => (
     <Field>
-      <FieldLabel htmlFor={name}>{label}{required ? " *" : ""}</FieldLabel>
-      <Input id={name} value={String(values[name] ?? "")} onChange={(event) => setField(name, event.target.value)} maxLength={maxLength} required={required} />
+      <FieldLabel htmlFor={name}>
+        {label}
+        {required ? " *" : ""}
+      </FieldLabel>
+      <Input
+        id={name}
+        value={String(values[name] ?? "")}
+        onChange={(event) => setField(name, event.target.value)}
+        maxLength={maxLength}
+        required={required}
+      />
       {description ? <FieldDescription>{description}</FieldDescription> : null}
     </Field>
   )
@@ -151,8 +204,13 @@ export function MasterTaxPage() {
     <Field>
       <FieldLabel>{label}</FieldLabel>
       <Select value={String(values[name] ?? "")} onValueChange={(value) => setField(name, value)}>
-        <SelectTrigger className="w-full"><SelectValue placeholder="Select Y or N" /></SelectTrigger>
-        <SelectContent><SelectItem value="Y">Yes</SelectItem><SelectItem value="N">No</SelectItem></SelectContent>
+        <SelectTrigger className="w-full">
+          <SelectValue placeholder="Select Y or N" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="Y">Yes</SelectItem>
+          <SelectItem value="N">No</SelectItem>
+        </SelectContent>
       </Select>
       <FieldDescription>Choose Yes when this is a government tax.</FieldDescription>
     </Field>
@@ -161,19 +219,63 @@ export function MasterTaxPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div><p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / TAX MASTER</p><h1 className="text-2xl font-semibold tracking-tight">Master Tax</h1></div>
+        <div>
+          <p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / TAX MASTER</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Master Tax</h1>
+        </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "master-taxes.xlsx")}><FileDownIcon />Template</Button>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "master-taxes.xlsx")}>
+            <FileDownIcon />
+            Template
+          </Button>
           <ImportExcelDialog endpoint="master-taxes" title="Master Taxes" onImported={load} />
-          <Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button>
-          <Button onClick={() => openDrawer()}><PlusIcon />Add tax</Button>
+          <Button variant="outline" onClick={() => void exportRows()}>
+            <DownloadIcon />
+            Export
+          </Button>
+          <Button onClick={() => openDrawer()}>
+            <PlusIcon />
+            Add tax
+          </Button>
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <div className="relative flex-1"><SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { setPagination((current) => ({ ...current, pageIndex: 0 })); setSearch(searchDraft) } }} placeholder="Search taxes..." className="pl-9" /></div>
-        <Button variant="outline" onClick={() => { setPagination((current) => ({ ...current, pageIndex: 0 })); setSearch(searchDraft) }}>Search</Button>
+        <div className="relative flex-1">
+          <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={searchDraft}
+            onChange={(event) => setSearchDraft(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                setPagination((current) => ({ ...current, pageIndex: 0 }))
+                setSearch(searchDraft)
+              }
+            }}
+            placeholder="Search taxes..."
+            className="pl-9"
+          />
+        </div>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
       </div>
-      <ServerDataTable data={rows} columns={columns} loading={loading} pagination={pagination} pageCount={pageCount} sorting={sorting} total={total} onPaginationChange={setPagination} onSortingChange={setSorting} />
+      <ServerDataTable
+        data={rows}
+        columns={columns}
+        loading={loading}
+        pagination={pagination}
+        pageCount={pageCount}
+        sorting={sorting}
+        total={total}
+        onPaginationChange={setPagination}
+        onSortingChange={setSorting}
+      />
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b">
@@ -189,7 +291,13 @@ export function MasterTaxPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {textField("gt_tax_id", "Tax ID", 5, true, "A unique code used as the tax identifier. Maximum 5 characters.")}
+                    {textField(
+                      "gt_tax_id",
+                      "Tax ID",
+                      5,
+                      true,
+                      "A unique code used as the tax identifier. Maximum 5 characters.",
+                    )}
                     <Field>
                       <FieldLabel htmlFor="gt_tax_desc">Description</FieldLabel>
                       <Input
@@ -210,21 +318,48 @@ export function MasterTaxPage() {
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Field>
                       <FieldLabel htmlFor="gt_ppn_pct">PPN Percent</FieldLabel>
-                      <Input id="gt_ppn_pct" type="number" step="any" value={String(values.gt_ppn_pct ?? "")} onChange={(event) => setField("gt_ppn_pct", event.target.value)} />
-                      <FieldDescription>Enter the percentage used in PPN calculations, for example 11.</FieldDescription>
+                      <Input
+                        id="gt_ppn_pct"
+                        type="number"
+                        step="any"
+                        value={String(values.gt_ppn_pct ?? "")}
+                        onChange={(event) => setField("gt_ppn_pct", event.target.value)}
+                      />
+                      <FieldDescription>
+                        Enter the percentage used in PPN calculations, for example 11.
+                      </FieldDescription>
                     </Field>
                     {flagField("gt_goverment_tax", "Government Tax")}
-                    {textField("gt_oth_dpp", "Other DPP", 5, false, "Use the format number/number, for example 100/110.")}
+                    {textField(
+                      "gt_oth_dpp",
+                      "Other DPP",
+                      5,
+                      false,
+                      "Use the format number/number, for example 100/110.",
+                    )}
                     <Field>
                       <FieldLabel htmlFor="gt_ppn_hit">PPN Hit</FieldLabel>
-                      <Input id="gt_ppn_hit" type="number" step="1" value={String(values.gt_ppn_hit ?? "")} onChange={(event) => setField("gt_ppn_hit", event.target.value)} />
+                      <Input
+                        id="gt_ppn_hit"
+                        type="number"
+                        step="1"
+                        value={String(values.gt_ppn_hit ?? "")}
+                        onChange={(event) => setField("gt_ppn_hit", event.target.value)}
+                      />
                       <FieldDescription>Optional calculation sequence or hit number.</FieldDescription>
                     </Field>
                   </FieldGroup>
                 </section>
               </div>
             </div>
-            <DrawerFooter className="border-t p-2"><Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>Cancel</Button><Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</Button></DrawerFooter>
+            <DrawerFooter className="border-t p-2">
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving}>
+                {saving ? "Saving..." : "Save"}
+              </Button>
+            </DrawerFooter>
           </form>
         </DrawerContent>
       </Drawer>

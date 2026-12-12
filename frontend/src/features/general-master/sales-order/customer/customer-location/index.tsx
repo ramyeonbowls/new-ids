@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
@@ -91,7 +92,7 @@ export function CustomerLocationPage() {
   }, [])
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this location?")) return
+      if (!(await confirmDelete("Delete this location?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("customer-locations", record.id)
         toast.add({ title: "Location deleted", type: "success" })

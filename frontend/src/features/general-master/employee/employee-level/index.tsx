@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -117,7 +118,7 @@ export function EmployeeLevelPage() {
 
   const removeRecord = useCallback(
     async (record: EmployeeLevelRecord) => {
-      if (!window.confirm("Delete this employee level?")) return
+      if (!(await confirmDelete("Delete this employee level?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("employee-levels", record.id)
         toast.add({ title: "Employee level deleted", type: "success" })

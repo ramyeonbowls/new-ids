@@ -21,6 +21,13 @@
       "source": "shadcn-ui/ui",
       "sourceType": "github"
     },
+    "tanstack-query": {
+      "commit": "6f5521ecbdfbfa3d54d335eba6c8b4df0b804c03",
+      "computedHash": "b27696896a18acff7cb9099d753effb74bdf4b4339881f941fea4cca56abb1fa",
+      "skillPath": "plugins/tanstack-query/skills/tanstack-query/SKILL.md",
+      "source": "tanstack-skills/tanstack-skills",
+      "sourceType": "github"
+    },
     "tanstack-table": {
       "commit": "6f5521ecbdfbfa3d54d335eba6c8b4df0b804c03",
       "computedHash": "235873fdbb88facf6b7df204a71b822e575e72cf3ce2c0628a0405b0d0db2620",

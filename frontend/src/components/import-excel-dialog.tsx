@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent } from "react"
+import { useMutation } from "@tanstack/react-query"
 import { FileSpreadsheetIcon, UploadIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -26,8 +27,10 @@ export function ImportExcelDialog({ endpoint, title, onImported }: ImportExcelDi
   const [open, setOpen] = useState(false)
   const [fileName, setFileName] = useState("")
   const [rows, setRows] = useState<Record<string, unknown>[]>([])
-  const [importing, setImporting] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const importMutation = useMutation({
+    mutationFn: () => importMasterData(endpoint, { rows }),
+  })
 
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
@@ -55,9 +58,8 @@ export function ImportExcelDialog({ endpoint, title, onImported }: ImportExcelDi
       })
       return
     }
-    setImporting(true)
     try {
-      const result = await importMasterData(endpoint, { rows })
+      const result = await importMutation.mutateAsync()
       toast.add({
         title: "Import completed",
         description: `${result.imported} record(s) imported successfully.`,
@@ -73,8 +75,6 @@ export function ImportExcelDialog({ endpoint, title, onImported }: ImportExcelDi
         description: cause instanceof Error ? cause.message : "Please try again.",
         type: "error",
       })
-    } finally {
-      setImporting(false)
     }
   }
 
@@ -92,7 +92,13 @@ export function ImportExcelDialog({ endpoint, title, onImported }: ImportExcelDi
           <DialogDescription>Select an Excel/CSV file and preview the rows before importing.</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4">
-          <input ref={fileInputRef} type="file" accept=".xlsx,.xls,.xml,.csv" className="sr-only" onChange={handleFile} />
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".xlsx,.xls,.xml,.csv"
+            className="sr-only"
+            onChange={handleFile}
+          />
           <Button variant="outline" onClick={() => fileInputRef.current?.click()} className="h-9 w-full justify-start">
             <FileSpreadsheetIcon data-icon="inline-start" />
             {fileName || "Choose Excel file"}
@@ -128,8 +134,8 @@ export function ImportExcelDialog({ endpoint, title, onImported }: ImportExcelDi
           <Button variant="outline" onClick={() => setOpen(false)}>
             Cancel
           </Button>
-          <Button onClick={() => void handleImport()} disabled={importing || !rows.length}>
-            {importing ? "Importing..." : `Import ${rows.length} row(s)`}
+          <Button onClick={() => void handleImport()} disabled={importMutation.isPending || !rows.length}>
+            {importMutation.isPending ? "Importing..." : `Import ${rows.length} row(s)`}
           </Button>
         </DialogFooter>
       </DialogContent>

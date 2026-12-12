@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -158,7 +159,7 @@ export function EntityPage() {
   }, [])
   const removeEntity = useCallback(
     async (record: EntityRecord) => {
-      if (!window.confirm("Delete this entity?")) return
+      if (!(await confirmDelete("Delete this entity?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("entities", record.id)
         toast.add({ title: "Entity deleted", type: "success" })
@@ -378,7 +379,9 @@ export function EntityPage() {
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b">
             <DrawerTitle>{editing ? "Edit Entity" : "Create Entity"}</DrawerTitle>
-            <DrawerDescription>Configure entity identity, address, tax, contact, and system settings.</DrawerDescription>
+            <DrawerDescription>
+              Configure entity identity, address, tax, contact, and system settings.
+            </DrawerDescription>
           </DrawerHeader>
           <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 overflow-y-auto px-4 py-5">
@@ -428,7 +431,22 @@ export function EntityPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {renderFields(["ge_address_1", "ge_address_2", "ge_address_3", "ge_city", "ge_postal_code", "ge_phone", "ge_fax", "ge_email", "ge_ptc1", "ge_title1", "ge_ptc2", "ge_title2", "ge_lat", "ge_lng"])}
+                    {renderFields([
+                      "ge_address_1",
+                      "ge_address_2",
+                      "ge_address_3",
+                      "ge_city",
+                      "ge_postal_code",
+                      "ge_phone",
+                      "ge_fax",
+                      "ge_email",
+                      "ge_ptc1",
+                      "ge_title1",
+                      "ge_ptc2",
+                      "ge_title2",
+                      "ge_lat",
+                      "ge_lng",
+                    ])}
                   </FieldGroup>
                 </section>
                 <section className="flex flex-col gap-4">
@@ -437,7 +455,13 @@ export function EntityPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {renderFields(["ge_npwp", "ge_no_pengukuhan", "ge_tgl_pengukuhan", "ge_tax_invoice_no", "ge_remark"])}
+                    {renderFields([
+                      "ge_npwp",
+                      "ge_no_pengukuhan",
+                      "ge_tgl_pengukuhan",
+                      "ge_tax_invoice_no",
+                      "ge_remark",
+                    ])}
                   </FieldGroup>
                 </section>
                 <section className="flex flex-col gap-4">
@@ -446,7 +470,18 @@ export function EntityPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {renderFields(["ge_branch_flag", "ge_division_flag", "ge_department_flag", "ge_filler_flag", "ge_entity_default", "ge_analisys_flag", "ge_user_defined1", "ge_user_defined2", "ge_user_defined3", "ge_user_defined4"])}
+                    {renderFields([
+                      "ge_branch_flag",
+                      "ge_division_flag",
+                      "ge_department_flag",
+                      "ge_filler_flag",
+                      "ge_entity_default",
+                      "ge_analisys_flag",
+                      "ge_user_defined1",
+                      "ge_user_defined2",
+                      "ge_user_defined3",
+                      "ge_user_defined4",
+                    ])}
                   </FieldGroup>
                 </section>
               </div>

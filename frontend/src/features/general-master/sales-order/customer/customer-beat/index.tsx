@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -115,7 +116,7 @@ export function CustomerBeatPage() {
   }, [])
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this beat?")) return
+      if (!(await confirmDelete("Delete this beat?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("customer-beats", record.id)
         toast.add({ title: "Beat deleted", type: "success" })

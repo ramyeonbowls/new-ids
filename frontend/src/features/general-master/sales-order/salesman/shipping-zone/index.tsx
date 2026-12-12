@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -138,7 +139,7 @@ export function ShippingZonePage() {
 
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this shipping zone?")) return
+      if (!(await confirmDelete("Delete this shipping zone?", "This action cannot be undone."))) return
       await deleteMasterData("shipping-zones", record.id)
       toast.add({ title: "Shipping zone deleted", type: "success" })
       await load()

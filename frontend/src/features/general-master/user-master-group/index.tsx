@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { useCallback, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import {
   ChevronDownIcon,
@@ -29,6 +31,13 @@ import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet 
 import { Input } from "@/components/ui/input"
 import { toast } from "@/components/ui/toast"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = {
   id: string
@@ -88,10 +97,6 @@ const excelColumns: ExcelColumn[] = [
 ]
 
 export function UserMasterGroupPage() {
-  const [rows, setRows] = useState<Row[]>([])
-  const [total, setTotal] = useState(0)
-  const [pageCount, setPageCount] = useState(1)
-  const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchDraft, setSearchDraft] = useState("")
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
@@ -102,89 +107,60 @@ export function UserMasterGroupPage() {
   const [groupName, setGroupName] = useState("")
   const [selectedMenuIds, setSelectedMenuIds] = useState<number[]>([])
   const [menuSearch, setMenuSearch] = useState("")
-  const [menus, setMenus] = useState<WebMenu[]>([])
-  const [loadingMenus, setLoadingMenus] = useState(true)
-  const [saving, setSaving] = useState(false)
   const [expandedMenuIds, setExpandedMenuIds] = useState<Set<number>>(new Set())
 
-  const loadMenus = useCallback(async () => {
-    setLoadingMenus(true)
-    try {
-      const token = sessionStorage.getItem("ids.auth.token")
-      const response = await fetch("/api/user-master-groups/menus", {
-        headers: {
-          Accept: "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      })
-      const data = await response.json().catch(() => null)
-      if (!response.ok) throw new Error(data?.message ?? "Could not load menus.")
-      const nextMenus = Array.isArray(data?.data) ? data.data : []
-      setMenus(nextMenus)
-      setExpandedMenuIds((current) => {
-        if (current.size > 0) return current
-        return new Set(
-          nextMenus
-            .filter((menu: WebMenu) => menu.previd === null || menu.previd === 0)
-            .map((menu: WebMenu) => menu.menuid),
-        )
-      })
-    } catch (cause) {
-      toast.add({
-        title: "Could not load menu master",
-        description: cause instanceof Error ? cause.message : "Please try again.",
-        type: "error",
-      })
-    } finally {
-      setLoadingMenus(false)
-    }
-  }, [])
-
-  const load = useCallback(async () => {
-    setLoading(true)
-    try {
-      const token = sessionStorage.getItem("ids.auth.token")
+  const queryClient = useQueryClient()
+  const sort = sorting[0]
+  const groupsQuery = useQuery({
+    queryKey: [
+      "master",
+      "user-master-groups",
+      {
+        page: pagination.pageIndex + 1,
+        perPage: pagination.pageSize,
+        search,
+        sort: sort?.id,
+        direction: sort ? (sort.desc ? "desc" : "asc") : undefined,
+      },
+    ] as const,
+    queryFn: async () => {
       const params = new URLSearchParams({
         page: String(pagination.pageIndex + 1),
         per_page: String(pagination.pageSize),
         search,
       })
-      const sort = sorting[0]
       if (sort) {
         params.set("sort", sort.id)
         params.set("direction", sort.desc ? "desc" : "asc")
       }
-      const response = await fetch(`/api/user-master-groups?${params.toString()}`, {
-        headers: {
-          Accept: "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      })
-      const data = await response.json().catch(() => null)
-      if (!response.ok) throw new Error(data?.message ?? "Could not load user groups.")
-      setRows(Array.isArray(data?.data) ? data.data : [])
-      setTotal(Number(data?.total ?? 0))
-      setPageCount(Number(data?.last_page ?? 1))
-    } catch (cause) {
-      toast.add({
-        title: "Could not load user groups",
-        description: cause instanceof Error ? cause.message : "Please try again.",
-        type: "error",
-      })
-    } finally {
-      setLoading(false)
-    }
-  }, [pagination.pageIndex, pagination.pageSize, search, sorting])
+      return listMasterData<Row>("user-master-groups", params)
+    },
+  })
 
-  useEffect(() => {
-    const timeout = window.setTimeout(() => void load(), 0)
-    return () => window.clearTimeout(timeout)
-  }, [load])
+  const menusQuery = useQuery({
+    queryKey: ["master", "relation", "user-master-groups-menus"] as const,
+    queryFn: async () =>
+      listMasterData<WebMenu>("user-master-groups/menus", new URLSearchParams({ per_page: "100" })).then(
+        (result) => result.data,
+      ),
+  })
 
-  useEffect(() => {
-    const timeout = window.setTimeout(() => void loadMenus(), 0)
-    return () => window.clearTimeout(timeout)
-  }, [loadMenus])
+  const rows = groupsQuery.data?.data ?? []
+  const total = groupsQuery.data?.total ?? 0
+  const pageCount = groupsQuery.data?.last_page ?? 1
+  const loading = groupsQuery.isLoading
+  const menus = useMemo(() => menusQuery.data ?? [], [menusQuery.data])
+  const loadingMenus = menusQuery.isLoading
+
+  const invalidateGroups = useCallback(
+    () => queryClient.invalidateQueries({ queryKey: ["master", "user-master-groups"] }),
+    [queryClient],
+  )
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => deleteMasterData("user-master-groups", id),
+    onSuccess: invalidateGroups,
+  })
 
   const openDrawer = useCallback((record: Row | null = null) => {
     setEditing(record)
@@ -197,20 +173,16 @@ export function UserMasterGroupPage() {
 
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm(`Delete user group ${record.groupid}? This also removes its menu ACL.`)) return
+      if (
+        !(await confirmDelete(
+          `Delete user group ${record.groupid}? This also removes its menu ACL.`,
+          "This action cannot be undone.",
+        ))
+      )
+        return
       try {
-        const token = sessionStorage.getItem("ids.auth.token")
-        const response = await fetch(`/api/user-master-groups/${record.id}`, {
-          method: "DELETE",
-          headers: {
-            Accept: "application/json",
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-        })
-        const data = await response.json().catch(() => null)
-        if (!response.ok) throw new Error(data?.message ?? "Could not delete user group.")
+        await deleteMutation.mutateAsync(record.id)
         toast.add({ title: "User master group deleted", type: "success" })
-        await load()
       } catch (cause) {
         toast.add({
           title: "Could not delete user master group",
@@ -219,7 +191,7 @@ export function UserMasterGroupPage() {
         })
       }
     },
-    [load],
+    [deleteMutation],
   )
 
   const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
@@ -351,6 +323,22 @@ export function UserMasterGroupPage() {
     })
   }
 
+  const saveMutation = useMutation({
+    mutationFn: (payload: { editingId?: string; groupid: string; groupname: string; menuids: number[] }) =>
+      payload.editingId
+        ? updateMasterData<Record<string, unknown>>("user-master-groups", payload.editingId, {
+            groupid: payload.groupid,
+            groupname: payload.groupname,
+            menuids: payload.menuids,
+          })
+        : createMasterData<Record<string, unknown>>("user-master-groups", {
+            groupid: payload.groupid,
+            groupname: payload.groupname,
+            menuids: payload.menuids,
+          }),
+    onSuccess: invalidateGroups,
+  })
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!selectedMenuIds.length) {
@@ -362,55 +350,32 @@ export function UserMasterGroupPage() {
       return
     }
 
-    setSaving(true)
     try {
-      const token = sessionStorage.getItem("ids.auth.token")
-      const url = editing ? `/api/user-master-groups/${editing.id}` : "/api/user-master-groups"
-      const response = await fetch(url, {
-        method: editing ? "PUT" : "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({
-          groupid: groupId,
-          groupname: groupName,
-          menuids: selectedMenuIds,
-        }),
+      await saveMutation.mutateAsync({
+        editingId: editing?.id,
+        groupid: groupId,
+        groupname: groupName,
+        menuids: selectedMenuIds,
       })
-      const data = await response.json().catch(() => null)
-      if (!response.ok) throw new Error(data?.message ?? "Could not save user master group.")
       toast.add({
         title: editing ? "User master group updated" : "User master group created",
         description: `${selectedMenuIds.length} menu(s) assigned to ${groupId}.`,
         type: "success",
       })
       setDrawerOpen(false)
-      await load()
     } catch (cause) {
       toast.add({
         title: "Could not save user master group",
         description: cause instanceof Error ? cause.message : "Please try again.",
         type: "error",
       })
-    } finally {
-      setSaving(false)
     }
   }
 
   async function exportRows() {
     try {
-      const token = sessionStorage.getItem("ids.auth.token")
-      const response = await fetch("/api/user-master-groups/export", {
-        headers: {
-          Accept: "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      })
-      const data = await response.json().catch(() => null)
-      if (!response.ok) throw new Error(data?.message ?? "Could not export user groups.")
-      await downloadExcel(data?.data ?? [], excelColumns, "user-master-groups.xlsx")
+      const result = await exportMasterData<Record<string, unknown>>("user-master-groups")
+      await downloadExcel(result.data, excelColumns, "user-master-groups.xlsx")
     } catch (cause) {
       toast.add({
         title: "Could not export user groups",
@@ -433,7 +398,7 @@ export function UserMasterGroupPage() {
             <FileDownIcon data-icon="inline-start" />
             Template
           </Button>
-          <ImportExcelDialog endpoint="user-master-groups" title="User Master Groups" onImported={load} />
+          <ImportExcelDialog endpoint="user-master-groups" title="User Master Groups" onImported={invalidateGroups} />
           <Button variant="outline" onClick={() => void exportRows()}>
             <DownloadIcon data-icon="inline-start" />
             Export
@@ -605,8 +570,8 @@ export function UserMasterGroupPage() {
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" disabled={saving}>
-                {saving ? "Saving..." : "Save group"}
+              <Button type="submit" disabled={saveMutation.isPending}>
+                {saveMutation.isPending ? "Saving..." : "Save group"}
               </Button>
             </DrawerFooter>
           </form>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -94,7 +95,7 @@ export function PriceTypePage() {
 
   const removeRecord = useCallback(
     async (record: PriceTypeRecord) => {
-      if (!window.confirm("Delete this price type?")) return
+      if (!(await confirmDelete("Delete this price type?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("price-types", record.id)
         toast.add({ title: "Price type deleted", type: "success" })

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
@@ -160,7 +161,7 @@ export function ProductHierarchyLevel4Page() {
   }, [])
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this hierarchy record?")) return
+      if (!(await confirmDelete("Delete this hierarchy record?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("product-hierarchy-level4", record.id)
         toast.add({ title: "Hierarchy record deleted", type: "success" })

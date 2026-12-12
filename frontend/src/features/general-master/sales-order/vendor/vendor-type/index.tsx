@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
@@ -84,7 +85,7 @@ export function VendorTypePage() {
   }, [])
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this vendor type?")) return
+      if (!(await confirmDelete("Delete this vendor type?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("vendor-types", record.id)
         toast.add({ title: "Vendor type deleted", type: "success" })

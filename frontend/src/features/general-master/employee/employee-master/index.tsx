@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -248,7 +249,7 @@ export function EmployeeMasterPage() {
 
   const removeRecord = useCallback(
     async (record: EmployeeRecord) => {
-      if (!window.confirm("Delete this employee?")) return
+      if (!(await confirmDelete("Delete this employee?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("employees", record.id)
         toast.add({ title: "Employee deleted", type: "success" })

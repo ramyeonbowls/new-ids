@@ -359,6 +359,7 @@ function App() {
     return <LoginForm onLogin={handleLogin} />
   }
 
+  const productHierarchyLevel = pathname.match(/\/product-hierarchy\/level(\d+)$/)?.[1]
   const pageTitle =
     pathname === "/sales-organizations/regions"
       ? "Region"
@@ -370,66 +371,71 @@ function App() {
             ? "Customer Title"
             : pathname === "/product-master/price-types"
               ? "Price Type"
-              : pathname.includes("/customer-types")
-                ? "Customer Type"
-                : pathname.includes("/customer-type-level2")
-                  ? "Customer Type Level 2"
-                  : pathname.includes("/customer-type-level3")
-                    ? "Customer Type Level 3"
-                    : pathname.includes("/customer-type-level4")
-                      ? "Customer Type Level 4"
-                      : pathname.includes("/customer-type-level5")
-                        ? "Customer Type Level 5"
-                        : pathname.includes("/customer-groups")
-                          ? "Customer Group"
-                          : pathname.includes("/customer-classifications")
-                            ? "Customer Classification"
-                            : pathname.includes("/customer-categories")
-                              ? "Customer Category"
-                              : pathname.includes("/customer-counter-types")
-                                ? "Customer Counter Type"
-                                : pathname.includes("/customer-districts")
-                                  ? "Customer District"
-                                  : pathname.includes("/customer-beats")
-                                    ? "Customer Beat"
-                                    : pathname.includes("/customer-sub-beats")
-                                      ? "Customer Sub-Beat"
-                                      : pathname.includes("/customer-industries")
-                                        ? "Customer Industry"
-                                        : pathname.includes("/customer-markets")
-                                          ? "Customer Market"
-                                          : pathname.includes("/customer-locations")
-                                            ? "Customer Location"
-                                            : pathname.includes("/customer-tops")
-                                              ? "Customer TOP"
-                                              : pathname === "/sales-order/employee/employee-levels"
-                                                ? "Employee Level"
-                                                : pathname === "/sales-order/employee/employees"
-                                                  ? "Employee Master"
-                                                  : pathname === "/sales-order/salesman/shipping-zones"
-                                                    ? "Shipping Zone"
-                                                    : pathname === "/sales-order/salesman/salesman-categories"
-                                                      ? "Salesman Category"
-                                                      : pathname === "/sales-order/salesman/salesman-groups"
-                                                        ? "Salesman Group"
-                                                        : pathname === "/sales-order/salesman/sim-types"
-                                                          ? "SIM Type"
-                                                          : pathname === "/sales-order/vendor/vendor-types"
-                                                            ? "Vendor Type"
-                                                            : pathname === "/sales-order/vendor/vendor-categories"
-                                                              ? "Vendor Category"
-                                                              : pathname ===
-                                                                  "/sales-order/vendor/vendor-classifications"
-                                                                ? "Vendor Classification"
-                                                                : pathname === "/sales-order/expedisi/expedisi-masters"
-                                                                  ? "Expedisi Master"
-                                                                  : pathname === "/general-master/user-master-group"
-                                                                    ? "User Master Group"
-                                                                    : pathname === "/tax-master/master-taxes"
-                                                                      ? "Master Tax"
-                                                                      : pathname === "/tax-master/master-unit-taxes"
-                                                                        ? "Master Unit Tax"
-                                                                        : "Home"
+              : pathname === "/product-master/model-products"
+                ? "Model Product"
+                : productHierarchyLevel
+                  ? `Product Hierarchy Level ${productHierarchyLevel}`
+                  : pathname.includes("/customer-types")
+                    ? "Customer Type"
+                    : pathname.includes("/customer-type-level2")
+                      ? "Customer Type Level 2"
+                      : pathname.includes("/customer-type-level3")
+                        ? "Customer Type Level 3"
+                        : pathname.includes("/customer-type-level4")
+                          ? "Customer Type Level 4"
+                          : pathname.includes("/customer-type-level5")
+                            ? "Customer Type Level 5"
+                            : pathname.includes("/customer-groups")
+                              ? "Customer Group"
+                              : pathname.includes("/customer-classifications")
+                                ? "Customer Classification"
+                                : pathname.includes("/customer-categories")
+                                  ? "Customer Category"
+                                  : pathname.includes("/customer-counter-types")
+                                    ? "Customer Counter Type"
+                                    : pathname.includes("/customer-districts")
+                                      ? "Customer District"
+                                      : pathname.includes("/customer-beats")
+                                        ? "Customer Beat"
+                                        : pathname.includes("/customer-sub-beats")
+                                          ? "Customer Sub-Beat"
+                                          : pathname.includes("/customer-industries")
+                                            ? "Customer Industry"
+                                            : pathname.includes("/customer-markets")
+                                              ? "Customer Market"
+                                              : pathname.includes("/customer-locations")
+                                                ? "Customer Location"
+                                                : pathname.includes("/customer-tops")
+                                                  ? "Customer TOP"
+                                                  : pathname === "/sales-order/employee/employee-levels"
+                                                    ? "Employee Level"
+                                                    : pathname === "/sales-order/employee/employees"
+                                                      ? "Employee Master"
+                                                      : pathname === "/sales-order/salesman/shipping-zones"
+                                                        ? "Shipping Zone"
+                                                        : pathname === "/sales-order/salesman/salesman-categories"
+                                                          ? "Salesman Category"
+                                                          : pathname === "/sales-order/salesman/salesman-groups"
+                                                            ? "Salesman Group"
+                                                            : pathname === "/sales-order/salesman/sim-types"
+                                                              ? "SIM Type"
+                                                              : pathname === "/sales-order/vendor/vendor-types"
+                                                                ? "Vendor Type"
+                                                                : pathname === "/sales-order/vendor/vendor-categories"
+                                                                  ? "Vendor Category"
+                                                                  : pathname ===
+                                                                      "/sales-order/vendor/vendor-classifications"
+                                                                    ? "Vendor Classification"
+                                                                    : pathname ===
+                                                                        "/sales-order/expedisi/expedisi-masters"
+                                                                      ? "Expedisi Master"
+                                                                      : pathname === "/general-master/user-master-group"
+                                                                        ? "User Master Group"
+                                                                        : pathname === "/tax-master/master-taxes"
+                                                                          ? "Master Tax"
+                                                                          : pathname === "/tax-master/master-unit-taxes"
+                                                                            ? "Master Unit Tax"
+                                                                            : "Home"
 
   return (
     <SidebarProvider className="text-foreground">
@@ -470,6 +476,12 @@ function App() {
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
                 <span className="hidden text-muted-foreground sm:inline">Product Master</span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+                {pathname.includes("/product-hierarchy/level") ? (
+                  <>
+                    <span className="hidden text-muted-foreground sm:inline">Product Hierarchy</span>
+                    <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+                  </>
+                ) : null}
               </>
             ) : pathname.startsWith("/tax-master") ? (
               <>

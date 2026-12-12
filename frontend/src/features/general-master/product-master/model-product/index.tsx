@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -92,7 +93,7 @@ export function ModelProductPage() {
   }, [])
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this model product?")) return
+      if (!(await confirmDelete("Delete this model product?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("product-models", record.id)
         toast.add({ title: "Model product deleted", type: "success" })

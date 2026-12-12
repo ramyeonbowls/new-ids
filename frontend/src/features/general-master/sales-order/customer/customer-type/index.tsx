@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -142,7 +143,7 @@ export function CustomerTypePage() {
   }, [])
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this customer type?")) return
+      if (!(await confirmDelete("Delete this customer type?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("customer-types", record.id)
         toast.add({ title: "Customer type deleted", type: "success" })

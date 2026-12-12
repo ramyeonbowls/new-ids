@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -112,7 +113,7 @@ export function ExpedisiMasterPage() {
 
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this expedisi master?")) return
+      if (!(await confirmDelete("Delete this expedisi master?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("expedisi-masters", record.id)
         toast.add({ title: "Expedisi master deleted", type: "success" })

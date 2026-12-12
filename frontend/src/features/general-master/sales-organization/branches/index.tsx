@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 
@@ -186,7 +187,7 @@ export function BranchPage() {
   }, [])
   const removeBranch = useCallback(
     async (record: BranchRecord) => {
-      if (!window.confirm("Delete this branch?")) return
+      if (!(await confirmDelete("Delete this branch?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("branches", record.id)
         toast.add({ title: "Branch deleted", type: "success" })
@@ -317,15 +318,7 @@ export function BranchPage() {
           ) : (
             <Input
               id={name}
-              type={
-                type === "date"
-                  ? "date"
-                  : type === "number"
-                    ? "number"
-                    : type === "email"
-                      ? "email"
-                      : "text"
-              }
+              type={type === "date" ? "date" : type === "number" ? "number" : type === "email" ? "email" : "text"}
               value={String(values[name] ?? "")}
               onChange={(event) => setField(name, event.target.value)}
               maxLength={maxLength}
@@ -412,7 +405,9 @@ export function BranchPage() {
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b">
             <DrawerTitle>{editing ? "Edit Branch" : "Create Branch"}</DrawerTitle>
-            <DrawerDescription>Configure branch identity, location, tax, sequence, status, and banking settings.</DrawerDescription>
+            <DrawerDescription>
+              Configure branch identity, location, tax, sequence, status, and banking settings.
+            </DrawerDescription>
           </DrawerHeader>
           <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 overflow-y-auto px-4 py-5">
@@ -487,7 +482,22 @@ export function BranchPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {renderFields(["br_branch_add_1", "br_branch_add_2", "br_branch_add_3", "br_city", "br_postal_code", "br_branch_phone", "br_branch_fax", "br_branch_email", "br_branch_manager", "br_branch_admin_head", "br_branch_contact_person1", "br_branch_cp1_title", "br_branch_contact_person2", "br_branch_cp2_title1"])}
+                    {renderFields([
+                      "br_branch_add_1",
+                      "br_branch_add_2",
+                      "br_branch_add_3",
+                      "br_city",
+                      "br_postal_code",
+                      "br_branch_phone",
+                      "br_branch_fax",
+                      "br_branch_email",
+                      "br_branch_manager",
+                      "br_branch_admin_head",
+                      "br_branch_contact_person1",
+                      "br_branch_cp1_title",
+                      "br_branch_contact_person2",
+                      "br_branch_cp2_title1",
+                    ])}
                   </FieldGroup>
                 </section>
                 <section className="flex flex-col gap-4">
@@ -496,7 +506,14 @@ export function BranchPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {renderFields(["br_pkp", "br_branch_npwp", "br_branch_no_pengukuhan_pkp", "br_branch_date_pengukuhan_pkp", "br_branch_tax_invoice_no", "br_nitku"])}
+                    {renderFields([
+                      "br_pkp",
+                      "br_branch_npwp",
+                      "br_branch_no_pengukuhan_pkp",
+                      "br_branch_date_pengukuhan_pkp",
+                      "br_branch_tax_invoice_no",
+                      "br_nitku",
+                    ])}
                   </FieldGroup>
                 </section>
                 <section className="flex flex-col gap-4">
@@ -505,7 +522,14 @@ export function BranchPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {renderFields(["br_last_sequence1", "br_last_sequence2", "br_min_seq_no", "br_max_seq_no", "br_gl_entity_initial", "br_branch_initial"])}
+                    {renderFields([
+                      "br_last_sequence1",
+                      "br_last_sequence2",
+                      "br_min_seq_no",
+                      "br_max_seq_no",
+                      "br_gl_entity_initial",
+                      "br_branch_initial",
+                    ])}
                   </FieldGroup>
                 </section>
                 <section className="flex flex-col gap-4">
@@ -514,7 +538,27 @@ export function BranchPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {renderFields(["br_active_flag", "br_main_branch_flag", "br_depo_flag", "br_email_alert", "br_branch_txt", "br_pin", "br_lat", "br_lng", "br_remarks", "br_branch_user_define1", "br_branch_user_define2", "br_branch_user_define3", "br_branch_user_define4", "br_branch_user_define5", "br_branch_user_define6", "br_branch_xap_sp", "br_branch_xap_bp", "br_branch_xap_py", "br_branch_xap_sh"])}
+                    {renderFields([
+                      "br_active_flag",
+                      "br_main_branch_flag",
+                      "br_depo_flag",
+                      "br_email_alert",
+                      "br_branch_txt",
+                      "br_pin",
+                      "br_lat",
+                      "br_lng",
+                      "br_remarks",
+                      "br_branch_user_define1",
+                      "br_branch_user_define2",
+                      "br_branch_user_define3",
+                      "br_branch_user_define4",
+                      "br_branch_user_define5",
+                      "br_branch_user_define6",
+                      "br_branch_xap_sp",
+                      "br_branch_xap_bp",
+                      "br_branch_xap_py",
+                      "br_branch_xap_sh",
+                    ])}
                   </FieldGroup>
                 </section>
                 <section className="flex flex-col gap-4">
@@ -523,7 +567,14 @@ export function BranchPage() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {renderFields(["br_rekening1", "br_rekening1_desc", "br_rekening2", "br_rekening2_desc", "br_rekening3", "br_rekening3_desc"])}
+                    {renderFields([
+                      "br_rekening1",
+                      "br_rekening1_desc",
+                      "br_rekening2",
+                      "br_rekening2_desc",
+                      "br_rekening3",
+                      "br_rekening3_desc",
+                    ])}
                   </FieldGroup>
                 </section>
               </div>

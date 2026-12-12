@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react"
+import { confirmDelete } from "@/lib/confirm-delete"
 import { createColumnHelper, type PaginationState, type SortingState } from "@tanstack/react-table"
 import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
@@ -136,7 +137,7 @@ export function WarehouseMasterPage() {
   }, [])
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!window.confirm("Delete this warehouse?")) return
+      if (!(await confirmDelete("Delete this warehouse?", "This action cannot be undone."))) return
       try {
         await deleteMasterData("warehouse-masters", record.id)
         toast.add({ title: "Warehouse deleted", type: "success" })
