@@ -248,6 +248,18 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     ],
   }
 
+  const glMaster: MenuBranch = {
+    title: "GL Master",
+    defaultOpen: pathname.startsWith("/gl-master"),
+    children: [
+      { title: "Account Type", url: "/gl-master/account-types", icon: Layers3Icon },
+      { title: "System Usage", url: "/gl-master/system-usages", icon: RulerIcon },
+      { title: "Master COA", url: "/gl-master/master-coa", icon: Building2Icon },
+      { title: "Address Book Type", url: "/gl-master/address-book-types", icon: Layers3Icon },
+      { title: "Address Book", url: "/gl-master/address-books", icon: Building2Icon },
+    ],
+  }
+
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="h-14 justify-center border-b border-sidebar-border px-2">
@@ -295,6 +307,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
             <NavigationBranch item={inventoryMaster} pathname={pathname} />
             <NavigationBranch item={productMaster} pathname={pathname} />
             <NavigationBranch item={taxMaster} pathname={pathname} />
+            <NavigationBranch item={glMaster} pathname={pathname} />
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>

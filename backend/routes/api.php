@@ -1,6 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GeneralMaster\GL\AccountTypeController;
+use App\Http\Controllers\GeneralMaster\GL\AddressBookController;
+use App\Http\Controllers\GeneralMaster\GL\AddressBookTypeController;
+use App\Http\Controllers\GeneralMaster\GL\MasterCOAController;
+use App\Http\Controllers\GeneralMaster\GL\SystemUsageController;
 use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransactionTypeController;
 use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransferTypeController;
 use App\Http\Controllers\GeneralMaster\Inventory\WarehouseMasterController;
@@ -119,6 +124,11 @@ Route::middleware('auth:api')->group(function (): void {
         'inventory-transfer-types' => InventoryTransferTypeController::class,
         'warehouse-types' => WarehouseTypeController::class,
         'warehouse-masters' => WarehouseMasterController::class,
+        'gl-account-types' => AccountTypeController::class,
+        'gl-system-usages' => SystemUsageController::class,
+        'gl-master-coa' => MasterCOAController::class,
+        'gl-address-book-types' => AddressBookTypeController::class,
+        'gl-address-books' => AddressBookController::class,
         'master-taxes' => MasterTaxController::class,
         'master-unit-taxes' => MasterUnitTaxController::class,
         'user-groups' => UserGroupController::class,
@@ -178,6 +188,11 @@ Route::middleware('auth:api')->group(function (): void {
             'inventory-transfer-types',
             'warehouse-types',
             'warehouse-masters',
+            'gl-account-types',
+            'gl-system-usages',
+            'gl-master-coa',
+            'gl-address-book-types',
+            'gl-address-books',
             'master-taxes',
             'master-unit-taxes',
             'price-types' => 'id',

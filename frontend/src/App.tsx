@@ -248,6 +248,21 @@ const MasterTaxPage = lazy(() =>
 const MasterUnitTaxPage = lazy(() =>
   import("@/features/general-master/tax/master-unit-tax").then((module) => ({ default: module.MasterUnitTaxPage })),
 )
+const AccountTypePage = lazy(() =>
+  import("@/features/general-master/gl/account-type").then((module) => ({ default: module.AccountTypePage })),
+)
+const SystemUsagePage = lazy(() =>
+  import("@/features/general-master/gl/system-usage").then((module) => ({ default: module.SystemUsagePage })),
+)
+const MasterCOAPage = lazy(() =>
+  import("@/features/general-master/gl/master-coa").then((module) => ({ default: module.MasterCOAPage })),
+)
+const AddressBookTypePage = lazy(() =>
+  import("@/features/general-master/gl/address-book-type").then((module) => ({ default: module.AddressBookTypePage })),
+)
+const AddressBookPage = lazy(() =>
+  import("@/features/general-master/gl/address-book").then((module) => ({ default: module.AddressBookPage })),
+)
 const UserMasterGroupPage = lazy(() =>
   import("@/features/general-master/user-master-group").then((module) => ({
     default: module.UserMasterGroupPage,
@@ -435,7 +450,17 @@ function App() {
                                                                           ? "Master Tax"
                                                                           : pathname === "/tax-master/master-unit-taxes"
                                                                             ? "Master Unit Tax"
-                                                                            : "Home"
+                                                                            : pathname === "/gl-master/account-types"
+                                                                              ? "Account Type"
+                                                                              : pathname === "/gl-master/system-usages"
+                                                                                ? "System Usage"
+                                                                                : pathname === "/gl-master/master-coa"
+                                                                                  ? "Master COA"
+                                                                                   : pathname === "/gl-master/address-book-types"
+                                                                                     ? "Address Book Type"
+                                                                                     : pathname === "/gl-master/address-books"
+                                                                                       ? "Address Book"
+                                                                                       : "Home"
 
   return (
     <SidebarProvider className="text-foreground">
@@ -488,6 +513,13 @@ function App() {
                 <span className="hidden text-muted-foreground sm:inline">General Master</span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
                 <span className="hidden text-muted-foreground sm:inline">Tax Master</span>
+                <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+              </>
+            ) : pathname.startsWith("/gl-master") ? (
+              <>
+                <span className="hidden text-muted-foreground sm:inline">General Master</span>
+                <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+                <span className="hidden text-muted-foreground sm:inline">GL Master</span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
               </>
             ) : (
@@ -966,6 +998,46 @@ function App() {
               element={
                 <Suspense fallback={<p role="status">Loading Master Unit Tax...</p>}>
                   <MasterUnitTaxPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/gl-master/account-types"
+              element={
+                <Suspense fallback={<p role="status">Loading Account Type...</p>}>
+                  <AccountTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/gl-master/system-usages"
+              element={
+                <Suspense fallback={<p role="status">Loading System Usage...</p>}>
+                  <SystemUsagePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/gl-master/master-coa"
+              element={
+                <Suspense fallback={<p role="status">Loading Master COA...</p>}>
+                  <MasterCOAPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/gl-master/address-book-types"
+              element={
+                <Suspense fallback={<p role="status">Loading Address Book Type...</p>}>
+                  <AddressBookTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/gl-master/address-books"
+              element={
+                <Suspense fallback={<p role="status">Loading Address Book...</p>}>
+                  <AddressBookPage />
                 </Suspense>
               }
             />
