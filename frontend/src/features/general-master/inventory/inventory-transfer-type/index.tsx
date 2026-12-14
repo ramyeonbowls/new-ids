@@ -289,7 +289,7 @@ export function InventoryTransferTypePage() {
       />
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
-          <DrawerHeader className="border-b">
+          <DrawerHeader className="border-b px-4 py-2">
             <DrawerTitle>{editing ? "Edit Transfer Type" : "Create Transfer Type"}</DrawerTitle>
             <DrawerDescription>Enter transfer type settings and related types.</DrawerDescription>
           </DrawerHeader>
@@ -368,7 +368,7 @@ export function InventoryTransferTypePage() {
                 </Field>
               </FieldGroup>
             </div>
-            <DrawerFooter className="border-t p-2">
+            <DrawerFooter className="border-t px-4 py-2">
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
                 Cancel
               </Button>

@@ -191,7 +191,7 @@ export function AddressBookTypePage() {
       <ServerDataTable data={rows} columns={columns} loading={loading} pagination={pagination} pageCount={pageCount} sorting={sorting} total={total} onPaginationChange={setPagination} onSortingChange={setSorting} />
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
-          <DrawerHeader className="border-b">
+          <DrawerHeader className="border-b px-4 py-2">
             <DrawerTitle>{editing ? "Edit Address Book Type" : "Create Address Book Type"}</DrawerTitle>
             <DrawerDescription>Enter address book type fields.</DrawerDescription>
           </DrawerHeader>
@@ -210,7 +210,7 @@ export function AddressBookTypePage() {
                 </Field>
               </FieldGroup>
             </div>
-            <DrawerFooter className="border-t">
+            <DrawerFooter className="border-t px-4 py-2">
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>Cancel</Button>
               <Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</Button>
             </DrawerFooter>

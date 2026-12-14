@@ -258,7 +258,7 @@ export function AccountTypePage() {
 
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
-          <DrawerHeader className="border-b">
+          <DrawerHeader className="border-b px-4 py-2">
             <DrawerTitle>{editing ? "Edit Account Type" : "Create Account Type"}</DrawerTitle>
             <DrawerDescription>Enter account type code and flags.</DrawerDescription>
           </DrawerHeader>
@@ -305,7 +305,7 @@ export function AccountTypePage() {
                 ))}
               </FieldGroup>
             </div>
-            <DrawerFooter className="border-t">
+            <DrawerFooter className="border-t px-4 py-2">
               <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
                 Cancel
               </Button>
