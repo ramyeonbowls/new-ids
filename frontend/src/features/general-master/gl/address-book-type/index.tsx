@@ -5,14 +5,27 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
-import { createMasterData, deleteMasterData, exportMasterData, listMasterData, updateMasterData } from "@/lib/master-data"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = { id: string; adb_type_id: string; adb_type_description: string | null }
 
@@ -76,7 +89,13 @@ export function AddressBookTypePage() {
 
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!(await confirmDelete("Delete address book type?", `${record.adb_type_id} will be permanently deleted. This action cannot be undone.`))) return
+      if (
+        !(await confirmDelete(
+          "Delete address book type?",
+          `${record.adb_type_id} will be permanently deleted. This action cannot be undone.`,
+        ))
+      )
+        return
       try {
         await deleteMasterData("gl-address-book-types", record.id)
         toast.add({ title: "Address book type deleted", type: "success" })
@@ -167,7 +186,10 @@ export function AddressBookTypePage() {
           <p className="text-sm text-muted-foreground">Manage address book type codes.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "gl-address-book-types.xlsx")}>
+          <Button
+            variant="outline"
+            onClick={() => void downloadExcelTemplate(excelColumns, "gl-address-book-types.xlsx")}
+          >
             <FileDownIcon data-icon="inline-start" /> Template
           </Button>
           <ImportExcelDialog endpoint="gl-address-book-types" title="Address Book Types" onImported={load} />
@@ -182,13 +204,40 @@ export function AddressBookTypePage() {
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
           <SearchIcon className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground size-4" />
-          <Input value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} onKeyDown={(event) => {
-            if (event.key === "Enter") { setPagination((current) => ({ ...current, pageIndex: 0 })); setSearch(searchDraft) }
-          }} placeholder="Search address book types..." className="pl-9" />
+          <Input
+            value={searchDraft}
+            onChange={(event) => setSearchDraft(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                setPagination((current) => ({ ...current, pageIndex: 0 }))
+                setSearch(searchDraft)
+              }
+            }}
+            placeholder="Search address book types..."
+            className="pl-9"
+          />
         </div>
-        <Button variant="outline" onClick={() => { setPagination((current) => ({ ...current, pageIndex: 0 })); setSearch(searchDraft) }}>Search</Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
       </div>
-      <ServerDataTable data={rows} columns={columns} loading={loading} pagination={pagination} pageCount={pageCount} sorting={sorting} total={total} onPaginationChange={setPagination} onSortingChange={setSorting} />
+      <ServerDataTable
+        data={rows}
+        columns={columns}
+        loading={loading}
+        pagination={pagination}
+        pageCount={pageCount}
+        sorting={sorting}
+        total={total}
+        onPaginationChange={setPagination}
+        onSortingChange={setSorting}
+      />
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
           <DrawerHeader className="border-b px-4 py-2">
@@ -200,19 +249,36 @@ export function AddressBookTypePage() {
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="adb_type_id">Type ID *</FieldLabel>
-                  <Input id="adb_type_id" value={String(values.adb_type_id ?? "")} onChange={(event) => setValues((current) => ({ ...current, adb_type_id: event.target.value }))} maxLength={2} required />
+                  <Input
+                    id="adb_type_id"
+                    value={String(values.adb_type_id ?? "")}
+                    onChange={(event) => setValues((current) => ({ ...current, adb_type_id: event.target.value }))}
+                    maxLength={2}
+                    required
+                  />
                   <FieldDescription>Maximum 2 characters.</FieldDescription>
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="adb_type_description">Description</FieldLabel>
-                  <Input id="adb_type_description" value={String(values.adb_type_description ?? "")} onChange={(event) => setValues((current) => ({ ...current, adb_type_description: event.target.value }))} maxLength={150} />
+                  <Input
+                    id="adb_type_description"
+                    value={String(values.adb_type_description ?? "")}
+                    onChange={(event) =>
+                      setValues((current) => ({ ...current, adb_type_description: event.target.value }))
+                    }
+                    maxLength={150}
+                  />
                   <FieldDescription>Maximum 150 characters.</FieldDescription>
                 </Field>
               </FieldGroup>
             </div>
-            <DrawerFooter className="border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>Cancel</Button>
-              <Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</Button>
+            <DrawerFooter className="flex-row border-t px-4 py-2">
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving} className="flex-auto">
+                {saving ? "Saving..." : "Save"}
+              </Button>
             </DrawerFooter>
           </form>
         </DrawerContent>

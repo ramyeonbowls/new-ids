@@ -566,11 +566,11 @@ export function UserMasterGroupPage() {
                 )}
               </div>
             </div>
-            <DrawerFooter className="border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
+            <DrawerFooter className="flex-row border-t px-4 py-2">
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
                 Cancel
               </Button>
-              <Button type="submit" disabled={saveMutation.isPending}>
+              <Button type="submit" disabled={saveMutation.isPending} className="flex-auto">
                 {saveMutation.isPending ? "Saving..." : "Save group"}
               </Button>
             </DrawerFooter>

@@ -444,11 +444,11 @@ export function CustomerTypePage() {
                 </section>
               </div>
             </div>
-            <DrawerFooter className="border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
+            <DrawerFooter className="flex-row border-t px-4 py-2">
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
                 Cancel
               </Button>
-              <Button type="submit" disabled={saving}>
+              <Button type="submit" disabled={saving} className="flex-auto">
                 {saving ? "Saving..." : "Save"}
               </Button>
             </DrawerFooter>

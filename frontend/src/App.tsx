@@ -456,11 +456,13 @@ function App() {
                                                                                 ? "System Usage"
                                                                                 : pathname === "/gl-master/master-coa"
                                                                                   ? "Master COA"
-                                                                                   : pathname === "/gl-master/address-book-types"
-                                                                                     ? "Address Book Type"
-                                                                                     : pathname === "/gl-master/address-books"
-                                                                                       ? "Address Book"
-                                                                                       : "Home"
+                                                                                  : pathname ===
+                                                                                      "/gl-master/address-book-types"
+                                                                                    ? "Address Book Type"
+                                                                                    : pathname ===
+                                                                                        "/gl-master/address-books"
+                                                                                      ? "Address Book"
+                                                                                      : "Home"
 
   return (
     <SidebarProvider className="text-foreground">
