@@ -1,10 +1,15 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GeneralMaster\CB\BankGroupController;
+use App\Http\Controllers\GeneralMaster\CB\BankTypeController;
+use App\Http\Controllers\GeneralMaster\CB\CurrencyController;
+use App\Http\Controllers\GeneralMaster\CB\VoucherTypeController;
 use App\Http\Controllers\GeneralMaster\GL\AccountTypeController;
 use App\Http\Controllers\GeneralMaster\GL\AddressBookController;
 use App\Http\Controllers\GeneralMaster\GL\AddressBookTypeController;
 use App\Http\Controllers\GeneralMaster\GL\MasterCOAController;
+use App\Http\Controllers\GeneralMaster\GL\ReportSetupController;
 use App\Http\Controllers\GeneralMaster\GL\SystemUsageController;
 use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransactionTypeController;
 use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransferTypeController;
@@ -129,6 +134,11 @@ Route::middleware('auth:api')->group(function (): void {
         'gl-master-coa' => MasterCOAController::class,
         'gl-address-book-types' => AddressBookTypeController::class,
         'gl-address-books' => AddressBookController::class,
+        'gl-report-setups' => ReportSetupController::class,
+        'cb-bank-groups' => BankGroupController::class,
+        'cb-bank-types' => BankTypeController::class,
+        'cb-voucher-types' => VoucherTypeController::class,
+        'cb-currencies' => CurrencyController::class,
         'master-taxes' => MasterTaxController::class,
         'master-unit-taxes' => MasterUnitTaxController::class,
         'user-groups' => UserGroupController::class,
@@ -193,6 +203,11 @@ Route::middleware('auth:api')->group(function (): void {
             'gl-master-coa',
             'gl-address-book-types',
             'gl-address-books',
+            'gl-report-setups',
+            'cb-bank-groups',
+            'cb-bank-types',
+            'cb-voucher-types',
+            'cb-currencies',
             'master-taxes',
             'master-unit-taxes',
             'price-types' => 'id',

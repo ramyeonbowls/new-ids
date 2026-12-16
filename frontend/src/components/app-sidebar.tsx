@@ -2,6 +2,8 @@ import type { ComponentType } from "react"
 import {
   BadgeDollarSignIcon,
   Building2Icon,
+  BanknoteIcon,
+  LandmarkIcon,
   ChevronRightIcon,
   CircleUserRoundIcon,
   HouseIcon,
@@ -10,7 +12,9 @@ import {
   OrbitIcon,
   ReceiptTextIcon,
   RulerIcon,
+  SlidersHorizontalIcon,
   StoreIcon,
+  TicketIcon,
   UserRoundIcon,
   UsersRoundIcon,
 } from "lucide-react"
@@ -257,6 +261,18 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
       { title: "Master COA", url: "/gl-master/master-coa", icon: Building2Icon },
       { title: "Address Book Type", url: "/gl-master/address-book-types", icon: Layers3Icon },
       { title: "Address Book", url: "/gl-master/address-books", icon: Building2Icon },
+      { title: "Setup Parameter Report", url: "/gl-master/report-setups", icon: SlidersHorizontalIcon },
+    ],
+  }
+
+  const cbMaster: MenuBranch = {
+    title: "CB Master",
+    defaultOpen: pathname.startsWith("/cb-master"),
+    children: [
+      { title: "Bank Group", url: "/cb-master/bank-groups", icon: LandmarkIcon },
+      { title: "Bank Type", url: "/cb-master/bank-types", icon: Building2Icon },
+      { title: "Voucher Type", url: "/cb-master/voucher-types", icon: TicketIcon },
+      { title: "Currency Master", url: "/cb-master/currencies", icon: BanknoteIcon },
     ],
   }
 
@@ -308,6 +324,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
             <NavigationBranch item={productMaster} pathname={pathname} />
             <NavigationBranch item={taxMaster} pathname={pathname} />
             <NavigationBranch item={glMaster} pathname={pathname} />
+            <NavigationBranch item={cbMaster} pathname={pathname} />
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>

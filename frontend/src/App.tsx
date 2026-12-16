@@ -263,6 +263,21 @@ const AddressBookTypePage = lazy(() =>
 const AddressBookPage = lazy(() =>
   import("@/features/general-master/gl/address-book").then((module) => ({ default: module.AddressBookPage })),
 )
+const ReportSetupPage = lazy(() =>
+  import("@/features/general-master/gl/report-setup").then((module) => ({ default: module.ReportSetupPage })),
+)
+const BankGroupPage = lazy(() =>
+  import("@/features/general-master/cb/bank-group").then((module) => ({ default: module.BankGroupPage })),
+)
+const BankTypePage = lazy(() =>
+  import("@/features/general-master/cb/bank-type").then((module) => ({ default: module.BankTypePage })),
+)
+const VoucherTypePage = lazy(() =>
+  import("@/features/general-master/cb/voucher-type").then((module) => ({ default: module.VoucherTypePage })),
+)
+const CurrencyMasterPage = lazy(() =>
+  import("@/features/general-master/cb/currency-master").then((module) => ({ default: module.CurrencyMasterPage })),
+)
 const UserMasterGroupPage = lazy(() =>
   import("@/features/general-master/user-master-group").then((module) => ({
     default: module.UserMasterGroupPage,
@@ -462,7 +477,17 @@ function App() {
                                                                                     : pathname ===
                                                                                         "/gl-master/address-books"
                                                                                       ? "Address Book"
-                                                                                      : "Home"
+                                                                                      : pathname === "/gl-master/report-setups"
+                                                                                        ? "Setup Parameter Report"
+                                                                                         : pathname === "/cb-master/bank-groups"
+                                                                                           ? "Bank Group"
+                                                                                           : pathname === "/cb-master/bank-types"
+                                                                                             ? "Bank Type"
+                                                                                             : pathname === "/cb-master/voucher-types"
+                                                                                               ? "Voucher Type"
+                                                                                               : pathname === "/cb-master/currencies"
+                                                                                                 ? "Currency Master"
+                                                                                                 : "Home"
 
   return (
     <SidebarProvider className="text-foreground">
@@ -522,6 +547,13 @@ function App() {
                 <span className="hidden text-muted-foreground sm:inline">General Master</span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
                 <span className="hidden text-muted-foreground sm:inline">GL Master</span>
+                <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+              </>
+            ) : pathname.startsWith("/cb-master") ? (
+              <>
+                <span className="hidden text-muted-foreground sm:inline">General Master</span>
+                <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+                <span className="hidden text-muted-foreground sm:inline">CB Master</span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
               </>
             ) : (
@@ -1040,6 +1072,46 @@ function App() {
               element={
                 <Suspense fallback={<p role="status">Loading Address Book...</p>}>
                   <AddressBookPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/gl-master/report-setups"
+              element={
+                <Suspense fallback={<p role="status">Loading Setup Parameter Report...</p>}>
+                  <ReportSetupPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/cb-master/bank-groups"
+              element={
+                <Suspense fallback={<p role="status">Loading Bank Group...</p>}>
+                  <BankGroupPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/cb-master/bank-types"
+              element={
+                <Suspense fallback={<p role="status">Loading Bank Type...</p>}>
+                  <BankTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/cb-master/voucher-types"
+              element={
+                <Suspense fallback={<p role="status">Loading Voucher Type...</p>}>
+                  <VoucherTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/cb-master/currencies"
+              element={
+                <Suspense fallback={<p role="status">Loading Currency Master...</p>}>
+                  <CurrencyMasterPage />
                 </Suspense>
               }
             />
