@@ -180,6 +180,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
       { title: "Salesman Category", url: "/sales-order/salesman/salesman-categories", icon: Layers3Icon },
       { title: "Salesman Group", url: "/sales-order/salesman/salesman-groups", icon: UsersRoundIcon },
       { title: "SIM Type", url: "/sales-order/salesman/sim-types", icon: CircleUserRoundIcon },
+      { title: "Saleman Operation Type", url: "/sales-order/salesman/salesman-operation-types", icon: Layers3Icon },
     ],
   }
 
@@ -252,6 +253,16 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     ],
   }
 
+  const soMaster: MenuBranch = {
+    title: "SO Master",
+    defaultOpen: pathname.startsWith("/so-master"),
+    children: [
+      { title: "Invoice Type", url: "/so-master/invoice-types", icon: ReceiptTextIcon },
+      { title: "Sales Order Type", url: "/so-master/sales-order-types", icon: ReceiptTextIcon },
+      { title: "Reason Of Cancellation", url: "/so-master/reason-cancellations", icon: ReceiptTextIcon },
+    ],
+  }
+
   const glMaster: MenuBranch = {
     title: "GL Master",
     defaultOpen: pathname.startsWith("/gl-master"),
@@ -261,7 +272,17 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
       { title: "Master COA", url: "/gl-master/master-coa", icon: Building2Icon },
       { title: "Address Book Type", url: "/gl-master/address-book-types", icon: Layers3Icon },
       { title: "Address Book", url: "/gl-master/address-books", icon: Building2Icon },
+      { title: "Cost Center", url: "/gl-master/cost-centers", icon: Building2Icon },
       { title: "Setup Parameter Report", url: "/gl-master/report-setups", icon: SlidersHorizontalIcon },
+    ],
+  }
+
+  const apMaster: MenuBranch = {
+    title: "AP Master",
+    defaultOpen: pathname.startsWith("/ap-master"),
+    children: [
+      { title: "AP Type", url: "/ap-master/ap-types", icon: ReceiptTextIcon },
+      { title: "AP Invoice Type", url: "/ap-master/ap-invoice-types", icon: ReceiptTextIcon },
     ],
   }
 
@@ -324,6 +345,8 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
             <NavigationBranch item={productMaster} pathname={pathname} />
             <NavigationBranch item={taxMaster} pathname={pathname} />
             <NavigationBranch item={glMaster} pathname={pathname} />
+            <NavigationBranch item={soMaster} pathname={pathname} />
+            <NavigationBranch item={apMaster} pathname={pathname} />
             <NavigationBranch item={cbMaster} pathname={pathname} />
           </SidebarMenu>
         </SidebarGroup>

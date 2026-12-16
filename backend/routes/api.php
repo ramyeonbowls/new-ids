@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GeneralMaster\AP\APInvoiceTypeController;
+use App\Http\Controllers\GeneralMaster\AP\APTypeController;
 use App\Http\Controllers\GeneralMaster\CB\BankGroupController;
 use App\Http\Controllers\GeneralMaster\CB\BankTypeController;
 use App\Http\Controllers\GeneralMaster\CB\CurrencyController;
@@ -8,6 +10,7 @@ use App\Http\Controllers\GeneralMaster\CB\VoucherTypeController;
 use App\Http\Controllers\GeneralMaster\GL\AccountTypeController;
 use App\Http\Controllers\GeneralMaster\GL\AddressBookController;
 use App\Http\Controllers\GeneralMaster\GL\AddressBookTypeController;
+use App\Http\Controllers\GeneralMaster\GL\CostCenterController;
 use App\Http\Controllers\GeneralMaster\GL\MasterCOAController;
 use App\Http\Controllers\GeneralMaster\GL\ReportSetupController;
 use App\Http\Controllers\GeneralMaster\GL\SystemUsageController;
@@ -51,6 +54,7 @@ use App\Http\Controllers\GeneralMaster\SalesOrder\Employee\EmployeeLevelControll
 use App\Http\Controllers\GeneralMaster\SalesOrder\Expedisi\ExpedisiMasterController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanCategoryController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanGroupController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanOperationTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\ShippingZoneController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SIMTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorCategoryController;
@@ -59,6 +63,9 @@ use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\BranchController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\EntityController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\RegionController;
+use App\Http\Controllers\GeneralMaster\SO\InvoiceTypeController;
+use App\Http\Controllers\GeneralMaster\SO\OrderTypeController;
+use App\Http\Controllers\GeneralMaster\SO\ReasonOfCancellationController;
 use App\Http\Controllers\GeneralMaster\Tax\MasterTaxController;
 use App\Http\Controllers\GeneralMaster\Tax\MasterUnitTaxController;
 use App\Http\Controllers\GeneralMaster\UserMaster\UserGroupAclController;
@@ -121,6 +128,7 @@ Route::middleware('auth:api')->group(function (): void {
         'salesman-categories' => SalesmanCategoryController::class,
         'salesman-groups' => SalesmanGroupController::class,
         'sim-types' => SIMTypeController::class,
+        'salesman-operation-types' => SalesmanOperationTypeController::class,
         'vendor-types' => VendorTypeController::class,
         'vendor-categories' => VendorCategoryController::class,
         'vendor-classifications' => VendorClassificationController::class,
@@ -134,7 +142,13 @@ Route::middleware('auth:api')->group(function (): void {
         'gl-master-coa' => MasterCOAController::class,
         'gl-address-book-types' => AddressBookTypeController::class,
         'gl-address-books' => AddressBookController::class,
+        'gl-cost-centers' => CostCenterController::class,
         'gl-report-setups' => ReportSetupController::class,
+        'so-invoice-types' => InvoiceTypeController::class,
+        'so-order-types' => OrderTypeController::class,
+        'so-reasons' => ReasonOfCancellationController::class,
+        'ap-types' => APTypeController::class,
+        'ap-invoice-types' => APInvoiceTypeController::class,
         'cb-bank-groups' => BankGroupController::class,
         'cb-bank-types' => BankTypeController::class,
         'cb-voucher-types' => VoucherTypeController::class,
@@ -190,6 +204,7 @@ Route::middleware('auth:api')->group(function (): void {
             'salesman-categories',
             'salesman-groups',
             'sim-types',
+            'salesman-operation-types',
             'vendor-types',
             'vendor-categories',
             'vendor-classifications',
@@ -203,7 +218,13 @@ Route::middleware('auth:api')->group(function (): void {
             'gl-master-coa',
             'gl-address-book-types',
             'gl-address-books',
+            'gl-cost-centers',
             'gl-report-setups',
+            'so-invoice-types',
+            'so-order-types',
+            'so-reasons',
+            'ap-types',
+            'ap-invoice-types',
             'cb-bank-groups',
             'cb-bank-types',
             'cb-voucher-types',
@@ -217,4 +238,6 @@ Route::middleware('auth:api')->group(function (): void {
         Route::post("/{$path}/import", [$controller, 'import']);
         Route::get("/{$path}/export", [$controller, 'export']);
     }
+
+    Route::get('/so-order-types/{id}/customer-types', [OrderTypeController::class, 'customerTypes']);
 });

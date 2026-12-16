@@ -202,6 +202,11 @@ const SIMTypePage = lazy(() =>
     default: module.SIMTypePage,
   })),
 )
+const SalesmanOperationTypePage = lazy(() =>
+  import("@/features/general-master/sales-order/salesman/salesman-operation-type").then((module) => ({
+    default: module.SalesmanOperationTypePage,
+  })),
+)
 const VendorTypePage = lazy(() =>
   import("@/features/general-master/sales-order/vendor/vendor-type").then((module) => ({
     default: module.VendorTypePage,
@@ -263,8 +268,26 @@ const AddressBookTypePage = lazy(() =>
 const AddressBookPage = lazy(() =>
   import("@/features/general-master/gl/address-book").then((module) => ({ default: module.AddressBookPage })),
 )
+const CostCenterPage = lazy(() =>
+  import("@/features/general-master/gl/cost-center").then((module) => ({ default: module.CostCenterPage })),
+)
 const ReportSetupPage = lazy(() =>
   import("@/features/general-master/gl/report-setup").then((module) => ({ default: module.ReportSetupPage })),
+)
+const InvoiceTypePage = lazy(() =>
+  import("@/features/general-master/so/invoice-type").then((module) => ({ default: module.InvoiceTypePage })),
+)
+const SalesOrderTypePage = lazy(() =>
+  import("@/features/general-master/so/sales-order-type").then((module) => ({ default: module.SalesOrderTypePage })),
+)
+const ReasonOfCancellationPage = lazy(() =>
+  import("@/features/general-master/so/reason-of-cancellation").then((module) => ({ default: module.ReasonOfCancellationPage })),
+)
+const APTypePage = lazy(() =>
+  import("@/features/general-master/ap/ap-type").then((module) => ({ default: module.APTypePage })),
+)
+const APInvoiceTypePage = lazy(() =>
+  import("@/features/general-master/ap/ap-invoice-type").then((module) => ({ default: module.APInvoiceTypePage })),
 )
 const BankGroupPage = lazy(() =>
   import("@/features/general-master/cb/bank-group").then((module) => ({ default: module.BankGroupPage })),
@@ -449,8 +472,10 @@ function App() {
                                                             ? "Salesman Group"
                                                             : pathname === "/sales-order/salesman/sim-types"
                                                               ? "SIM Type"
-                                                              : pathname === "/sales-order/vendor/vendor-types"
-                                                                ? "Vendor Type"
+                                                              : pathname === "/sales-order/salesman/salesman-operation-types"
+                                                                ? "Saleman Operation Type"
+                                                                : pathname === "/sales-order/vendor/vendor-types"
+                                                                  ? "Vendor Type"
                                                                 : pathname === "/sales-order/vendor/vendor-categories"
                                                                   ? "Vendor Category"
                                                                   : pathname ===
@@ -477,10 +502,22 @@ function App() {
                                                                                     : pathname ===
                                                                                         "/gl-master/address-books"
                                                                                       ? "Address Book"
-                                                                                      : pathname === "/gl-master/report-setups"
-                                                                                        ? "Setup Parameter Report"
-                                                                                         : pathname === "/cb-master/bank-groups"
-                                                                                           ? "Bank Group"
+                                                                                      : pathname === "/gl-master/cost-centers"
+                                                                                        ? "Cost Center"
+                                                                                        : pathname === "/gl-master/report-setups"
+                                                                                          ? "Setup Parameter Report"
+                                                                                           : pathname === "/so-master/invoice-types"
+                                                                                             ? "Invoice Type"
+                                                                                             : pathname === "/so-master/sales-order-types"
+                                                                                               ? "Sales Order Type"
+                                                                                                : pathname === "/so-master/reason-cancellations"
+                                                                                               ? "Reason Of Cancellation"
+                                                                                                : pathname === "/ap-master/ap-types"
+                                                                                                  ? "AP Type"
+                                                                                                  : pathname === "/ap-master/ap-invoice-types"
+                                                                                                    ? "AP Invoice Type"
+                                                                                                    : pathname === "/cb-master/bank-groups"
+                                                                                                      ? "Bank Group"
                                                                                            : pathname === "/cb-master/bank-types"
                                                                                              ? "Bank Type"
                                                                                              : pathname === "/cb-master/voucher-types"
@@ -932,6 +969,14 @@ function App() {
               }
             />
             <Route
+              path="/sales-order/salesman/salesman-operation-types"
+              element={
+                <Suspense fallback={<p role="status" className="text-sm text-muted-foreground">Loading Saleman Operation Type...</p>}>
+                  <SalesmanOperationTypePage />
+                </Suspense>
+              }
+            />
+            <Route
               path="/sales-order/vendor/vendor-types"
               element={
                 <Suspense
@@ -1076,10 +1121,58 @@ function App() {
               }
             />
             <Route
+              path="/gl-master/cost-centers"
+              element={
+                <Suspense fallback={<p role="status">Loading Cost Center...</p>}>
+                  <CostCenterPage />
+                </Suspense>
+              }
+            />
+            <Route
               path="/gl-master/report-setups"
               element={
                 <Suspense fallback={<p role="status">Loading Setup Parameter Report...</p>}>
                   <ReportSetupPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/so-master/invoice-types"
+              element={
+                <Suspense fallback={<p role="status">Loading Invoice Type...</p>}>
+                  <InvoiceTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/so-master/sales-order-types"
+              element={
+                <Suspense fallback={<p role="status">Loading Sales Order Type...</p>}>
+                  <SalesOrderTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/so-master/reason-cancellations"
+              element={
+                <Suspense fallback={<p role="status">Loading Reason Of Cancellation...</p>}>
+                  <ReasonOfCancellationPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/ap-master/ap-types"
+              element={
+                <Suspense fallback={<p role="status">Loading AP Type...</p>}>
+                  <APTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/ap-master/ap-invoice-types"
+              element={
+                <Suspense fallback={<p role="status">Loading AP Invoice Type...</p>}>
+                  <APInvoiceTypePage />
                 </Suspense>
               }
             />
