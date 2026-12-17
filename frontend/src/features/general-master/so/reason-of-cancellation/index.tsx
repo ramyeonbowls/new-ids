@@ -9,7 +9,7 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, D
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { YnSwitch } from "@/components/ui/yn-switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
@@ -224,17 +224,7 @@ export function ReasonOfCancellationPage() {
                   <Input id="ket" value={String(values.ket ?? "")} onChange={(event) => setField("ket", event.target.value)} maxLength={50} />
                   <FieldDescription>Maximum 50 characters.</FieldDescription>
                 </Field>
-                <Field>
-                  <FieldLabel>Remark Required</FieldLabel>
-                  <Select value={String(values.remark_flag ?? "N")} onValueChange={(value) => setField("remark_flag", value ?? "")}>
-                    <SelectTrigger className="w-full"><SelectValue placeholder="Select remark flag" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Y">Y - Required</SelectItem>
-                      <SelectItem value="N">N - Not Required</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FieldDescription>Controls whether a remark is required for this reason.</FieldDescription>
-                </Field>
+                <YnSwitch label="Remark Required" value={values.remark_flag} onChange={(value) => setField("remark_flag", value)} />
               </FieldGroup>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2">

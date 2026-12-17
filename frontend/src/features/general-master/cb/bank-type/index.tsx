@@ -8,7 +8,7 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, D
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { YnSwitch } from "@/components/ui/yn-switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
@@ -39,7 +39,7 @@ export function BankTypePage() {
   async function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); setSaving(true); try { if (editing) await updateMasterData("cb-bank-types", editing.id, values); else await createMasterData("cb-bank-types", values); toast.add({ title: editing ? "Bank type updated" : "Bank type created", type: "success" }); setDrawerOpen(false); await load() } catch (cause) { toast.add({ title: "Could not save bank type", description: cause instanceof Error ? cause.message : "Please try again.", type: "error" }) } finally { setSaving(false) } }
   async function exportRows() { try { const result = await exportMasterData<Record<string, unknown>>("cb-bank-types"); await downloadExcel(result.data, excelColumns, "cb-bank-types.xlsx") } catch (cause) { toast.add({ title: "Could not export bank types", description: cause instanceof Error ? cause.message : "Please try again.", type: "error" }) } }
   function setField(name: string, value: unknown) { setValues((current) => ({ ...current, [name]: value })) }
-  const yesNoField = (name: string, label: string, description: string) => (<Field><FieldLabel>{label}</FieldLabel><Select value={String(values[name] ?? "")} onValueChange={(value) => setField(name, value)}><SelectTrigger className="w-full"><SelectValue placeholder="Select Y or N" /></SelectTrigger><SelectContent><SelectItem value="Y">Yes</SelectItem><SelectItem value="N">No</SelectItem></SelectContent></Select><FieldDescription>{description}</FieldDescription></Field>)
+  const yesNoField = (name: string, label: string, description: string) => (<><YnSwitch label={label} value={values[name]} onChange={(value) => setField(name, value)} /><FieldDescription>{description}</FieldDescription></>)
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / CB MASTER</p><h1 className="text-2xl font-semibold tracking-tight">Bank Type</h1><p className="text-sm text-muted-foreground">Manage bank transaction types and account capabilities.</p></div><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "cb-bank-types.xlsx")}><FileDownIcon />Template</Button><ImportExcelDialog endpoint="cb-bank-types" title="Bank Types" onImported={load} /><Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button><Button onClick={() => openDrawer()}><PlusIcon />Add bank type</Button></div></div>

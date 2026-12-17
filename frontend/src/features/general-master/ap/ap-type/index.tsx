@@ -9,7 +9,7 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, D
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { YnSwitch } from "@/components/ui/yn-switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
@@ -140,7 +140,7 @@ export function APTypePage() {
               <FieldGroup>
                 <Field><FieldLabel htmlFor="aty_type">AP Type *</FieldLabel><Input id="aty_type" value={String(values.aty_type ?? "")} onChange={(event) => setField("aty_type", event.target.value)} maxLength={5} required /><FieldDescription>Unique code. Maximum 5 characters.</FieldDescription></Field>
                 <Field><FieldLabel htmlFor="aty_description">Description</FieldLabel><Input id="aty_description" value={String(values.aty_description ?? "")} onChange={(event) => setField("aty_description", event.target.value)} maxLength={150} /></Field>
-                <Field><FieldLabel>Flag</FieldLabel><Select value={String(values.aty_flag ?? "N")} onValueChange={(value) => setField("aty_flag", value ?? "")}><SelectTrigger className="w-full"><SelectValue placeholder="Select flag" /></SelectTrigger><SelectContent><SelectItem value="Y">Y - Yes</SelectItem><SelectItem value="N">N - No</SelectItem></SelectContent></Select></Field>
+                <YnSwitch label="Flag" value={values.aty_flag} onChange={(value) => setField("aty_flag", value)} />
               </FieldGroup>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2"><Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">Cancel</Button><Button type="submit" disabled={saving} className="flex-auto">{saving ? "Saving..." : "Save"}</Button></DrawerFooter>

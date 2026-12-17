@@ -18,6 +18,9 @@ import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet 
 import { Input } from "@/components/ui/input"
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { YnSwitch } from "@/components/ui/yn-switch"
+import { DcSwitch } from "@/components/ui/dc-switch"
+import { OptionCombobox } from "@/components/ui/option-combobox"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
@@ -518,36 +521,22 @@ export function MasterCOAPage() {
                 <FieldSet>
                   <FieldLegend>Balance & reporting</FieldLegend>
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <Field>
-                      <FieldLabel>Saldo Normal *</FieldLabel>
-                      <Select
-                        value={String(values.ad_saldo_normal ?? "D")}
-                        onValueChange={(value) => setField("ad_saldo_normal", value)}
-                      >
-                        <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select saldo normal" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="D">D - Debit</SelectItem>
-                          <SelectItem value="C">C - Credit</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FieldDescription>Controls the default balance position.</FieldDescription>
-                    </Field>
+                    <DcSwitch
+                      label="Saldo Normal"
+                      value={values.ad_saldo_normal}
+                      onChange={(value) => setField("ad_saldo_normal", value)}
+                    />
                     <Field>
                       <FieldLabel>Report Group</FieldLabel>
-                      <Select
+                      <OptionCombobox
                         value={String(values.ad_grp_rpt ?? "")}
-                        onValueChange={(value) => setField("ad_grp_rpt", value)}
-                      >
-                        <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select report group" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="BS">BS - Balance Sheet</SelectItem>
-                          <SelectItem value="IS">IS - Income Statement</SelectItem>
-                        </SelectContent>
-                      </Select>
+                        options={[
+                          { value: "BS", label: "BS - Balance Sheet" },
+                          { value: "IS", label: "IS - Income Statement" },
+                        ]}
+                        placeholder="Select report group"
+                        onChange={(value) => setField("ad_grp_rpt", value)}
+                      />
                       <FieldDescription>Report statement classification.</FieldDescription>
                     </Field>
                   </div>
@@ -556,22 +545,11 @@ export function MasterCOAPage() {
                 <FieldSet>
                   <FieldLegend>Behavior & control flags</FieldLegend>
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <Field>
-                      <FieldLabel>Manual Entry</FieldLabel>
-                      <Select
-                        value={String(values.ad_manual_entry ?? "N")}
-                        onValueChange={(value) => setField("ad_manual_entry", value)}
-                      >
-                        <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select manual entry" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Y">Yes</SelectItem>
-                          <SelectItem value="N">No</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FieldDescription>Allow manual posting to this account.</FieldDescription>
-                    </Field>
+                    <YnSwitch
+                      label="Manual Entry"
+                      value={values.ad_manual_entry}
+                      onChange={(value) => setField("ad_manual_entry", value)}
+                    />
                     {[
                       ["coa_cct", "Cost Center"],
                       ["coa_dtl", "Status Detail"],
@@ -579,19 +557,12 @@ export function MasterCOAPage() {
                       ["coa_gli", "GL Interface"],
                       ["coa_manualtxn", "Allow Manual Txn Entry"],
                     ].map(([name, label]) => (
-                      <Field key={name}>
-                        <FieldLabel>{label}</FieldLabel>
-                        <Select value={String(values[name] ?? "N")} onValueChange={(value) => setField(name, value)}>
-                          <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Select Y or N" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="Y">Yes</SelectItem>
-                            <SelectItem value="N">No</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FieldDescription>Y enables the behavior; N disables it.</FieldDescription>
-                      </Field>
+                      <YnSwitch
+                        key={name}
+                        label={label}
+                        value={values[name]}
+                        onChange={(value) => setField(name, value)}
+                      />
                     ))}
                   </div>
                 </FieldSet>

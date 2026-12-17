@@ -10,6 +10,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { YnSwitch } from "@/components/ui/yn-switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
@@ -322,17 +323,7 @@ export function CostCenterPage() {
                       <Input id="msc_profit_center" value={String(values.msc_profit_center ?? "")} onChange={(event) => setField("msc_profit_center", event.target.value)} maxLength={10} />
                       <FieldDescription>Optional profit center code.</FieldDescription>
                     </Field>
-                    <Field>
-                      <FieldLabel>Status</FieldLabel>
-                      <Select value={String(values.msc_status ?? "")} onValueChange={(value) => setField("msc_status", value)}>
-                        <SelectTrigger className="w-full"><SelectValue placeholder="Select status" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Y">Y - Active</SelectItem>
-                          <SelectItem value="N">N - Inactive</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FieldDescription>Controls whether the cost center is active.</FieldDescription>
-                    </Field>
+                    <YnSwitch label="Active Status" value={values.msc_status} onChange={(value) => setField("msc_status", value)} />
                   </FieldGroup>
                 </section>
               </div>

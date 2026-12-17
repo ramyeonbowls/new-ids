@@ -16,7 +16,7 @@ import {
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { YnSwitch } from "@/components/ui/yn-switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
@@ -290,18 +290,12 @@ export function AccountTypePage() {
                   ["at_retained_earning_flag", "Retained Earning Flag"],
                   ["at_balance_forward_flag", "Balance Forward Flag"],
                 ].map(([name, label]) => (
-                  <Field key={name}>
-                    <FieldLabel>{label}</FieldLabel>
-                    <Select value={String(values[name] ?? "")} onValueChange={(value) => setField(name, value)}>
-                      <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select Y or N" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Y">Yes</SelectItem>
-                        <SelectItem value="N">No</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </Field>
+                  <YnSwitch
+                    key={name}
+                    label={label}
+                    value={values[name]}
+                    onChange={(value) => setField(name, value)}
+                  />
                 ))}
               </FieldGroup>
             </div>

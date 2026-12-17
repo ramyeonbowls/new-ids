@@ -18,6 +18,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
+import { DatePicker } from "@/components/ui/date-picker"
 import { toast } from "@/components/ui/toast"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
 import {
@@ -416,44 +418,49 @@ export function EmployeeMasterPage() {
                       {field.label}
                       {field.required ? " *" : ""}
                     </FieldLabel>
-                    {field.type === "flag" || field.type === "select" ? (
+                    {field.type === "flag" ? (
+                      <div className="flex h-9 items-center gap-3">
+                        <Switch
+                          checked={String(values[field.name] ?? "N") === "Y"}
+                          onCheckedChange={(checked) => setField(field.name, checked ? "Y" : "N")}
+                        />
+                        <span className="text-sm text-muted-foreground">
+                          {String(values[field.name] ?? "N") === "Y" ? "Yes" : "No"}
+                        </span>
+                      </div>
+                    ) : field.type === "select" ? (
                       <Select
                         value={String(values[field.name] ?? "")}
                         onValueChange={(value) => setField(field.name, value)}
                       >
                         <SelectTrigger className="w-full">
                           <SelectValue
-                            placeholder={
-                              field.type === "flag" ? "Select Y or N" : `Select ${field.label.toLowerCase()}`
-                            }
+                            placeholder={`Select ${field.label.toLowerCase()}`}
                           />
                         </SelectTrigger>
                         <SelectContent>
-                          {field.type === "flag" ? (
-                            <>
-                              <SelectItem value="Y">Yes</SelectItem>
-                              <SelectItem value="N">No</SelectItem>
-                            </>
-                          ) : (
-                            field.options?.map((option) => (
-                              <SelectItem key={option.value} value={option.value}>
-                                {option.label}
-                              </SelectItem>
-                            ))
-                          )}
+                          {field.options?.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
+                    ) : field.type === "date" ? (
+                      <DatePicker
+                        id={field.name}
+                        value={values[field.name] as string | undefined}
+                        onChange={(value) => setField(field.name, value)}
+                      />
                     ) : (
                       <Input
                         id={field.name}
                         type={
-                          field.type === "date"
-                            ? "date"
-                            : field.type === "email"
-                              ? "email"
-                              : field.type === "number"
-                                ? "number"
-                                : "text"
+                          field.type === "email"
+                            ? "email"
+                            : field.type === "number"
+                              ? "number"
+                              : "text"
                         }
                         value={String(values[field.name] ?? "")}
                         onChange={(event) => setField(field.name, event.target.value)}

@@ -10,6 +10,8 @@ import { Field, FieldDescription, FieldLabel, FieldGroup } from "@/components/ui
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
+import { DatePicker } from "@/components/ui/date-picker"
 import {
   Drawer,
   DrawerContent,
@@ -306,19 +308,25 @@ export function BranchPage() {
               maxLength={maxLength}
             />
           ) : type === "flag" ? (
-            <Select value={String(values[name] ?? "")} onValueChange={(value) => setField(name, value)}>
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select Y or N" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Y">Yes</SelectItem>
-                <SelectItem value="N">No</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="flex h-9 items-center gap-3">
+              <Switch
+                checked={String(values[name] ?? "N") === "Y"}
+                onCheckedChange={(checked) => setField(name, checked ? "Y" : "N")}
+              />
+              <span className="text-sm text-muted-foreground">
+                {String(values[name] ?? "N") === "Y" ? "Yes" : "No"}
+              </span>
+            </div>
+          ) : type === "date" ? (
+            <DatePicker
+              id={name}
+              value={values[name] as string | undefined}
+              onChange={(value) => setField(name, value)}
+            />
           ) : (
             <Input
               id={name}
-              type={type === "date" ? "date" : type === "number" ? "number" : type === "email" ? "email" : "text"}
+              type={type === "number" ? "number" : type === "email" ? "email" : "text"}
               value={String(values[name] ?? "")}
               onChange={(event) => setField(name, event.target.value)}
               maxLength={maxLength}

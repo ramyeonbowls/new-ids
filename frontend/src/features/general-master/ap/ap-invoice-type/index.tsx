@@ -9,7 +9,9 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, D
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { YnSwitch } from "@/components/ui/yn-switch"
+import { DcSwitch } from "@/components/ui/dc-switch"
+import { OptionCombobox } from "@/components/ui/option-combobox"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
@@ -35,17 +37,6 @@ const accountSections = [
   { key: "var", title: "Variance Account", prefix: "ait_var_acc" },
 ]
 
-function YnSelect({ label, field, value, onChange }: { label: string; field: string; value: unknown; onChange: (field: string, value: string) => void }) {
-  return (
-    <Field>
-      <FieldLabel>{label}</FieldLabel>
-      <Select value={String(value ?? "N")} onValueChange={(nextValue) => onChange(field, nextValue ?? "")}>
-        <SelectTrigger className="w-full"><SelectValue placeholder="Select value" /></SelectTrigger>
-        <SelectContent><SelectItem value="Y">Y - Yes</SelectItem><SelectItem value="N">N - No</SelectItem></SelectContent>
-      </Select>
-    </Field>
-  )
-}
 
 export function APInvoiceTypePage() {
   const [rows, setRows] = useState<Row[]>([])
@@ -190,7 +181,7 @@ export function APInvoiceTypePage() {
                 <section className="flex flex-col gap-4">
                   <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Invoice identity</h3><div className="h-px flex-1 bg-border" /></div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <Field><FieldLabel>AP Type *</FieldLabel><Select value={String(values.ait_type ?? "")} onValueChange={(value) => setField("ait_type", value ?? "")}><SelectTrigger className="w-full"><SelectValue placeholder="Select AP type" /></SelectTrigger><SelectContent>{apTypes.map((type) => <SelectItem key={type.aty_type} value={type.aty_type}>{type.aty_type}{type.aty_description ? ` - ${type.aty_description}` : ""}</SelectItem>)}</SelectContent></Select></Field>
+                    <Field><FieldLabel>AP Type *</FieldLabel><OptionCombobox value={String(values.ait_type ?? "")} options={apTypes.map((type) => ({ value: type.aty_type, label: type.aty_description ? `${type.aty_type} - ${type.aty_description}` : type.aty_type }))} placeholder="Select AP type" onChange={(value) => setField("ait_type", value)} /></Field>
                     <Field><FieldLabel htmlFor="ait_invoice_type">Invoice Type *</FieldLabel><Input id="ait_invoice_type" value={String(values.ait_invoice_type ?? "")} onChange={(event) => setField("ait_invoice_type", event.target.value)} maxLength={5} required /></Field>
                     <Field><FieldLabel htmlFor="ait_description">Description</FieldLabel><Input id="ait_description" value={String(values.ait_description ?? "")} onChange={(event) => setField("ait_description", event.target.value)} maxLength={50} /></Field>
                   </FieldGroup>
@@ -199,12 +190,12 @@ export function APInvoiceTypePage() {
                 <section className="flex flex-col gap-4">
                   <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Behavior and controls</h3><div className="h-px flex-1 bg-border" /></div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <YnSelect label="Interface to GL" field="ait_interface_to_gl" value={values.ait_interface_to_gl} onChange={setField} />
-                    <YnSelect label="Edit Header Allowed" field="ait_edit_header_allowed" value={values.ait_edit_header_allowed} onChange={setField} />
-                    <YnSelect label="Edit Detail Allowed" field="ait_edit_detail_allowed" value={values.ait_edit_detail_allowed} onChange={setField} />
-                    <YnSelect label="Manual Entry Allowed" field="ait_manual_entry_allow" value={values.ait_manual_entry_allow} onChange={setField} />
-                    <YnSelect label="Allow Receipt Greater" field="ait_allow_receipt_greater" value={values.ait_allow_receipt_greater} onChange={setField} />
-                    <YnSelect label="Allow Receipt Less" field="ait_allow_receipt_less" value={values.ait_allow_receipt_less} onChange={setField} />
+                    <YnSwitch label="Interface to GL" value={values.ait_interface_to_gl} onChange={(value) => setField("ait_interface_to_gl", value)} />
+                    <YnSwitch label="Edit Header Allowed" value={values.ait_edit_header_allowed} onChange={(value) => setField("ait_edit_header_allowed", value)} />
+                    <YnSwitch label="Edit Detail Allowed" value={values.ait_edit_detail_allowed} onChange={(value) => setField("ait_edit_detail_allowed", value)} />
+                    <YnSwitch label="Manual Entry Allowed" value={values.ait_manual_entry_allow} onChange={(value) => setField("ait_manual_entry_allow", value)} />
+                    <YnSwitch label="Allow Receipt Greater" value={values.ait_allow_receipt_greater} onChange={(value) => setField("ait_allow_receipt_greater", value)} />
+                    <YnSwitch label="Allow Receipt Less" value={values.ait_allow_receipt_less} onChange={(value) => setField("ait_allow_receipt_less", value)} />
                   </FieldGroup>
                 </section>
 
@@ -219,7 +210,10 @@ export function APInvoiceTypePage() {
                     <section key={section.key} className="flex flex-col gap-4">
                       <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">{section.title}</h3><div className="h-px flex-1 bg-border" /></div>
                       <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                        <Field><FieldLabel>Chart of Account</FieldLabel><Select value={bundleValue} onValueChange={(code) => {
+                        <Field><FieldLabel>Chart of Account</FieldLabel><OptionCombobox value={bundleValue} options={coaAccounts.map((account) => {
+                          const code = [account.ad_major1, account.ad_major2, account.ad_minor, account.ad_analisys].join("-")
+                          return { value: code, label: account.ad_description ? `${code} - ${account.ad_description}` : code }
+                        })} placeholder="Select Chart of Account" onChange={(code) => {
                           const account = coaAccounts.find((item) => [item.ad_major1, item.ad_major2, item.ad_minor, item.ad_analisys].join("-") === code)
                           if (account) setValues((current) => ({
                             ...current,
@@ -228,12 +222,9 @@ export function APInvoiceTypePage() {
                             [`${section.prefix}_minor`]: account.ad_minor,
                             [`${section.prefix}_analisys`]: account.ad_analisys,
                           }))
-                        }}><SelectTrigger className="w-full"><SelectValue placeholder="Select Chart of Account" /></SelectTrigger><SelectContent>{coaAccounts.map((account) => {
-                          const code = [account.ad_major1, account.ad_major2, account.ad_minor, account.ad_analisys].join("-")
-                          return <SelectItem key={code} value={code}>{code}{account.ad_description ? ` - ${account.ad_description}` : ""}</SelectItem>
-                        })}</SelectContent></Select></Field>
+                        }} /></Field>
                         {section.lineField ? (
-                          <Field><FieldLabel>Line Type</FieldLabel><Select value={String(values[section.lineField] ?? "")} onValueChange={(value) => setField(section.lineField!, value ?? "")}><SelectTrigger className="w-full"><SelectValue placeholder="Select line type" /></SelectTrigger><SelectContent><SelectItem value="D">D - Debit</SelectItem><SelectItem value="C">C - Credit</SelectItem></SelectContent></Select></Field>
+                          <DcSwitch label="Line Type" value={values[section.lineField]} onChange={(value) => setField(section.lineField!, value)} />
                         ) : null}
                       </FieldGroup>
                     </section>

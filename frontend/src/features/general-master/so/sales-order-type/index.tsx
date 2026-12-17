@@ -10,7 +10,10 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, D
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { YnSwitch } from "@/components/ui/yn-switch"
+import { DcSwitch } from "@/components/ui/dc-switch"
+import { OptionCombobox } from "@/components/ui/option-combobox"
+import { Switch } from "@/components/ui/switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
@@ -54,20 +57,6 @@ const excelColumns: ExcelColumn[] = [
   { key: "ot_req_delivery_day", header: "ot_req_delivery_day" },
 ]
 
-function YnSelect({ label, value, onChange }: { label: string; value: unknown; onChange: (value: string) => void }) {
-  return (
-    <Field>
-      <FieldLabel>{label}</FieldLabel>
-      <Select value={String(value ?? "")} onValueChange={(nextValue) => onChange(nextValue ?? "")}>
-        <SelectTrigger className="w-full"><SelectValue placeholder="Select value" /></SelectTrigger>
-        <SelectContent>
-          <SelectItem value="Y">Y - Yes</SelectItem>
-          <SelectItem value="N">N - No</SelectItem>
-        </SelectContent>
-      </Select>
-    </Field>
-  )
-}
 
 function RelationSelect({
   label,
@@ -83,14 +72,12 @@ function RelationSelect({
   return (
     <Field>
       <FieldLabel>{label}</FieldLabel>
-      <Select value={String(value ?? "")} onValueChange={(nextValue) => onChange(nextValue ?? "")}>
-        <SelectTrigger className="w-full"><SelectValue placeholder={`Select ${label.toLowerCase()}`} /></SelectTrigger>
-        <SelectContent>
-          {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <OptionCombobox
+        value={String(value ?? "")}
+        options={options}
+        placeholder={`Select ${label.toLowerCase()}`}
+        onChange={onChange}
+      />
     </Field>
   )
 }
@@ -350,7 +337,7 @@ export function SalesOrderTypePage() {
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Field><FieldLabel htmlFor="ot_order_type">Order Type *</FieldLabel><Input id="ot_order_type" value={String(values.ot_order_type ?? "")} onChange={(event) => setField("ot_order_type", event.target.value)} maxLength={5} required /><FieldDescription>Unique order type code.</FieldDescription></Field>
                     <Field><FieldLabel htmlFor="ot_desc">Description</FieldLabel><Input id="ot_desc" value={String(values.ot_desc ?? "")} onChange={(event) => setField("ot_desc", event.target.value)} maxLength={15} /></Field>
-                    <Field><FieldLabel>Transaction Type</FieldLabel><Select value={String(values.ot_transaction_type ?? "")} onValueChange={(value) => setField("ot_transaction_type", value ?? "")}><SelectTrigger className="w-full"><SelectValue placeholder="Select transaction type" /></SelectTrigger><SelectContent><SelectItem value="D">D - Debit</SelectItem><SelectItem value="C">C - Credit</SelectItem></SelectContent></Select></Field>
+                    <DcSwitch label="Transaction Type" value={values.ot_transaction_type} onChange={(value) => setField("ot_transaction_type", value)} />
                     <RelationSelect label="Default Price List" value={values.ot_default_price_list} options={priceOptions} onChange={(value) => setField("ot_default_price_list", value)} />
                   </FieldGroup>
                 </section>
@@ -358,20 +345,20 @@ export function SalesOrderTypePage() {
                 <section className="flex flex-col gap-4">
                   <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Editing and processing flags</h3><div className="h-px flex-1 bg-border" /></div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <YnSelect label="Edit Price Allowed" value={values.ot_edit_price_allowed} onChange={(value) => setField("ot_edit_price_allowed", value)} />
-                    <YnSelect label="Edit Date Allowed" value={values.ot_edit_date_allowed} onChange={(value) => setField("ot_edit_date_allowed", value)} />
-                    <YnSelect label="Order Allowed" value={values.ot_order_allowed} onChange={(value) => setField("ot_order_allowed", value)} />
-                    <YnSelect label="Sales Flag" value={values.ot_sales_flaq} onChange={(value) => setField("ot_sales_flaq", value)} />
-                    <YnSelect label="Edit After Release Allowed" value={values.ot_edit_after_release_allowed} onChange={(value) => setField("ot_edit_after_release_allowed", value)} />
-                    <YnSelect label="Process Request" value={values.ot_process_req} onChange={(value) => setField("ot_process_req", value)} />
-                    <YnSelect label="Summary Order" value={values.ot_sumordr_flag} onChange={(value) => setField("ot_sumordr_flag", value)} />
-                    <YnSelect label="Shipment" value={values.ot_ship_flag} onChange={(value) => setField("ot_ship_flag", value)} />
-                    <YnSelect label="POD" value={values.ot_pod_flag} onChange={(value) => setField("ot_pod_flag", value)} />
-                    <YnSelect label="Invoice" value={values.ot_inv_flag} onChange={(value) => setField("ot_inv_flag", value)} />
-                    <YnSelect label="Partial Shipment Allowed" value={values.ot_partial_shipment_allowed} onChange={(value) => setField("ot_partial_shipment_allowed", value)} />
-                    <YnSelect label="Approval" value={values.ot_appr_flag} onChange={(value) => setField("ot_appr_flag", value)} />
-                    <YnSelect label="With Invoice Reference" value={values.ot_with_inv_ref} onChange={(value) => setField("ot_with_inv_ref", value)} />
-                    <YnSelect label="Collect All Invoice" value={values.ot_coll_all_inv} onChange={(value) => setField("ot_coll_all_inv", value)} />
+                    <YnSwitch label="Edit Price Allowed" value={values.ot_edit_price_allowed} onChange={(value) => setField("ot_edit_price_allowed", value)} />
+                    <YnSwitch label="Edit Date Allowed" value={values.ot_edit_date_allowed} onChange={(value) => setField("ot_edit_date_allowed", value)} />
+                    <YnSwitch label="Order Allowed" value={values.ot_order_allowed} onChange={(value) => setField("ot_order_allowed", value)} />
+                    <YnSwitch label="Sales Flag" value={values.ot_sales_flaq} onChange={(value) => setField("ot_sales_flaq", value)} />
+                    <YnSwitch label="Edit After Release Allowed" value={values.ot_edit_after_release_allowed} onChange={(value) => setField("ot_edit_after_release_allowed", value)} />
+                    <YnSwitch label="Process Request" value={values.ot_process_req} onChange={(value) => setField("ot_process_req", value)} />
+                    <YnSwitch label="Summary Order" value={values.ot_sumordr_flag} onChange={(value) => setField("ot_sumordr_flag", value)} />
+                    <YnSwitch label="Shipment" value={values.ot_ship_flag} onChange={(value) => setField("ot_ship_flag", value)} />
+                    <YnSwitch label="POD" value={values.ot_pod_flag} onChange={(value) => setField("ot_pod_flag", value)} />
+                    <YnSwitch label="Invoice" value={values.ot_inv_flag} onChange={(value) => setField("ot_inv_flag", value)} />
+                    <YnSwitch label="Partial Shipment Allowed" value={values.ot_partial_shipment_allowed} onChange={(value) => setField("ot_partial_shipment_allowed", value)} />
+                    <YnSwitch label="Approval" value={values.ot_appr_flag} onChange={(value) => setField("ot_appr_flag", value)} />
+                    <YnSwitch label="With Invoice Reference" value={values.ot_with_inv_ref} onChange={(value) => setField("ot_with_inv_ref", value)} />
+                    <YnSwitch label="Collect All Invoice" value={values.ot_coll_all_inv} onChange={(value) => setField("ot_coll_all_inv", value)} />
                   </FieldGroup>
                 </section>
 
@@ -396,17 +383,18 @@ export function SalesOrderTypePage() {
                   <FieldGroup>
                     <Field>
                       <FieldLabel>Applicability</FieldLabel>
-                      <Select value={customerMode} onValueChange={(value) => {
-                        const nextMode = value as "CUSTOMER" | "CUSTOMER_LEVEL"
-                        setCustomerMode(nextMode)
-                        if (nextMode === "CUSTOMER") setSelectedCustomerTypes([])
-                      }}>
-                        <SelectTrigger className="w-full"><SelectValue placeholder="Select customer applicability" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="CUSTOMER">Customer</SelectItem>
-                          <SelectItem value="CUSTOMER_LEVEL">Customer Level</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <div className="flex h-9 items-center gap-3">
+                        <Switch
+                          checked={customerMode === "CUSTOMER_LEVEL"}
+                          onCheckedChange={(checked) => {
+                            setCustomerMode(checked ? "CUSTOMER_LEVEL" : "CUSTOMER")
+                            if (!checked) setSelectedCustomerTypes([])
+                          }}
+                        />
+                        <span className="text-sm text-muted-foreground">
+                          {customerMode === "CUSTOMER_LEVEL" ? "Customer Level" : "Customer"}
+                        </span>
+                      </div>
                       <FieldDescription>Customer applies directly; Customer Level stores selected customer types in order-type configuration.</FieldDescription>
                     </Field>
                     {customerMode === "CUSTOMER_LEVEL" ? (
@@ -458,17 +446,19 @@ export function SalesOrderTypePage() {
                 <section className="flex flex-col gap-4">
                   <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Delivery and cancellation</h3><div className="h-px flex-1 bg-border" /></div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <YnSelect label="RN/FNFP" value={values.ot_rn_fnfp} onChange={(value) => setField("ot_rn_fnfp", value)} />
+                    <YnSwitch label="RN/FNFP" value={values.ot_rn_fnfp} onChange={(value) => setField("ot_rn_fnfp", value)} />
                     <Field>
                       <FieldLabel>POD Date Type</FieldLabel>
-                      <Select value={String(values.ot_pod_date_type ?? "")} onValueChange={(value) => setField("ot_pod_date_type", value ?? "")}>
-                        <SelectTrigger className="w-full"><SelectValue placeholder="Select POD date type" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="0">0 - Shipment Date</SelectItem>
-                          <SelectItem value="1">1 - Current Date</SelectItem>
-                          <SelectItem value="2">2 - Request Delivery Date</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <OptionCombobox
+                        value={String(values.ot_pod_date_type ?? "")}
+                        options={[
+                          { value: "0", label: "0 - Shipment Date" },
+                          { value: "1", label: "1 - Current Date" },
+                          { value: "2", label: "2 - Request Delivery Date" },
+                        ]}
+                        placeholder="Select POD date type"
+                        onChange={(value) => setField("ot_pod_date_type", value)}
+                      />
                     </Field>
                     {values.ot_rn_fnfp === "Y" ? (
                       <Field>
@@ -477,9 +467,9 @@ export function SalesOrderTypePage() {
                         <FieldDescription>Shown only when RN/FNFP is Y.</FieldDescription>
                       </Field>
                     ) : null}
-                    <YnSelect label="Shipment Cancel" value={values.ot_ship_cancel_flag} onChange={(value) => setField("ot_ship_cancel_flag", value)} />
-                    <YnSelect label="POD Cancel" value={values.ot_pod_cancel_flag} onChange={(value) => setField("ot_pod_cancel_flag", value)} />
-                    <YnSelect label="Invoice Cancel" value={values.ot_inv_cancel_flag} onChange={(value) => setField("ot_inv_cancel_flag", value)} />
+                    <YnSwitch label="Shipment Cancel" value={values.ot_ship_cancel_flag} onChange={(value) => setField("ot_ship_cancel_flag", value)} />
+                    <YnSwitch label="POD Cancel" value={values.ot_pod_cancel_flag} onChange={(value) => setField("ot_pod_cancel_flag", value)} />
+                    <YnSwitch label="Invoice Cancel" value={values.ot_inv_cancel_flag} onChange={(value) => setField("ot_inv_cancel_flag", value)} />
                   </FieldGroup>
                 </section>
               </div>

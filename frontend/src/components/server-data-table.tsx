@@ -10,6 +10,8 @@ import {
 
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { OptionCombobox } from "@/components/ui/option-combobox"
+import { ChevronLeftIcon, ChevronRightIcon, ChevronsLeftIcon, ChevronsRightIcon } from "lucide-react"
 
 type ServerDataTableProps<T extends { id: string }> = {
   data: T[]
@@ -45,6 +47,25 @@ export function ServerDataTable<T extends { id: string }>({
     onSortingChange,
     getCoreRowModel: getCoreRowModel(),
   })
+
+  const currentPage = pagination.pageIndex + 1
+  const safePageCount = Math.max(pageCount, 1)
+  const visiblePages = (() => {
+    if (safePageCount <= 7) {
+      return Array.from({ length: safePageCount }, (_, index) => index + 1)
+    }
+
+    const pages = new Set([1, safePageCount, currentPage - 1, currentPage, currentPage + 1])
+    return [...pages]
+      .filter((page) => page >= 1 && page <= safePageCount)
+      .sort((left, right) => left - right)
+      .flatMap((page, index, pagesInRange) => {
+        const previous = pagesInRange[index - 1]
+        return previous && page - previous > 1 ? [-1, page] : [page]
+      })
+  })()
+
+  const rangeEnd = Math.min((pagination.pageIndex + 1) * pagination.pageSize, total)
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border bg-card p-3">
@@ -91,23 +112,94 @@ export function ServerDataTable<T extends { id: string }>({
           )}
         </TableBody>
       </Table>
-      <div className="flex items-center justify-between gap-3 px-2 py-1">
-        <p className="text-xs text-muted-foreground">{total} record(s)</p>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!table.getCanPreviousPage()}
-            onClick={() => table.previousPage()}
-          >
-            Previous
-          </Button>
-          <span className="text-xs text-muted-foreground">
-            Page {pagination.pageIndex + 1} of {Math.max(pageCount, 1)}
-          </span>
-          <Button variant="outline" size="sm" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
-            Next
-          </Button>
+      <div className="flex flex-col gap-3 px-1 py-1 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs whitespace-nowrap text-muted-foreground">
+          Showing {rangeEnd} of {total}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+          <div className="flex items-center gap-2">
+            <span className="text-xs whitespace-nowrap text-muted-foreground">Rows per page</span>
+            <div className="w-18 [&_[data-slot=input-group]]:w-18">
+              <OptionCombobox
+                value={String(pagination.pageSize)}
+                options={[10, 25, 50, 100].map((pageSize) => ({
+                  value: String(pageSize),
+                  label: String(pageSize),
+                }))}
+                placeholder="Rows"
+                onChange={(value) => {
+                  if (!value) return
+                  const nextPageSize = Number(value)
+                  if (![10, 25, 50, 100].includes(nextPageSize)) return
+                  table.setPageIndex(0)
+                  table.setPageSize(nextPageSize)
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="First page"
+              className="hidden sm:inline-flex"
+              disabled={pagination.pageIndex === 0}
+              onClick={() => table.setPageIndex(0)}
+            >
+              <ChevronsLeftIcon />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Previous page"
+              disabled={!table.getCanPreviousPage()}
+              onClick={() => table.previousPage()}
+            >
+              <ChevronLeftIcon />
+            </Button>
+
+            {visiblePages.map((page, index) =>
+              page === -1 ? (
+                <span key={`ellipsis-${index}`} className="px-1 text-xs text-muted-foreground">
+                  ...
+                </span>
+              ) : (
+                <Button
+                  key={page}
+                  variant={page === currentPage ? "default" : "outline"}
+                  size="icon-sm"
+                  aria-label={`Page ${page}`}
+                  aria-current={page === currentPage ? "page" : undefined}
+                  onClick={() => table.setPageIndex(page - 1)}
+                  className={page === currentPage ? undefined : "border-none"}
+                >
+                  {page}
+                </Button>
+              ),
+            )}
+
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Next page"
+              disabled={!table.getCanNextPage()}
+              onClick={() => table.nextPage()}
+            >
+              <ChevronRightIcon />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Last page"
+              className="hidden sm:inline-flex"
+              disabled={pagination.pageIndex >= safePageCount - 1}
+              onClick={() => table.setPageIndex(safePageCount - 1)}
+            >
+              <ChevronsRightIcon />
+            </Button>
+          </div>
         </div>
       </div>
     </div>
