@@ -5,7 +5,14 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -13,7 +20,13 @@ import { YnSwitch } from "@/components/ui/yn-switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
-import { createMasterData, deleteMasterData, exportMasterData, listMasterData, updateMasterData } from "@/lib/master-data"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = {
   id: string
@@ -35,7 +48,7 @@ export function ReasonOfCancellationPage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchDraft, setSearchDraft] = useState("")
-  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 })
   const [sorting, setSorting] = useState<SortingState>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editing, setEditing] = useState<Row | null>(null)
@@ -81,45 +94,63 @@ export function ReasonOfCancellationPage() {
     setDrawerOpen(true)
   }, [])
 
-  const removeRecord = useCallback(async (record: Row) => {
-    if (!(await confirmDelete("Delete cancellation reason?", `${record.kode} will be permanently deleted. This action cannot be undone.`))) return
-    try {
-      await deleteMasterData("so-reasons", record.id)
-      toast.add({ title: "Cancellation reason deleted", type: "success" })
-      await load()
-    } catch (cause) {
-      toast.add({
-        title: "Could not delete cancellation reason",
-        description: cause instanceof Error ? cause.message : "Please try again.",
-        type: "error",
-      })
-    }
-  }, [load])
+  const removeRecord = useCallback(
+    async (record: Row) => {
+      if (
+        !(await confirmDelete(
+          "Delete cancellation reason?",
+          `${record.kode} will be permanently deleted. This action cannot be undone.`,
+        ))
+      )
+        return
+      try {
+        await deleteMasterData("so-reasons", record.id)
+        toast.add({ title: "Cancellation reason deleted", type: "success" })
+        await load()
+      } catch (cause) {
+        toast.add({
+          title: "Could not delete cancellation reason",
+          description: cause instanceof Error ? cause.message : "Please try again.",
+          type: "error",
+        })
+      }
+    },
+    [load],
+  )
 
   const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
-  const columns = useMemo(() => [
-    columnHelper.accessor("kode", {
-      header: "Reason Code",
-      cell: (info) => <span className="font-medium">{info.getValue()}</span>,
-    }),
-    columnHelper.accessor("ket", { header: "Description" }),
-    columnHelper.accessor("remark_flag", { header: "Remark Flag" }),
-    columnHelper.display({
-      id: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
-            <EllipsisIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => openDrawer(row.original)}><PencilIcon />Edit</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}><Trash2Icon />Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ),
-    }),
-  ], [columnHelper, openDrawer, removeRecord])
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("kode", {
+        header: "Reason Code",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("ket", { header: "Description" }),
+      columnHelper.accessor("remark_flag", { header: "Remark Flag" }),
+      columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => openDrawer(row.original)}>
+                <PencilIcon />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}>
+                <Trash2Icon />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      }),
+    ],
+    [columnHelper, openDrawer, removeRecord],
+  )
 
   function setField(name: string, value: unknown) {
     setValues((current) => ({ ...current, [name]: value }))
@@ -167,10 +198,19 @@ export function ReasonOfCancellationPage() {
           <p className="text-sm text-muted-foreground">Manage cancellation reason codes and remark requirements.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "so-reasons.xlsx")}><FileDownIcon />Template</Button>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "so-reasons.xlsx")}>
+            <FileDownIcon />
+            Template
+          </Button>
           <ImportExcelDialog endpoint="so-reasons" title="Cancellation Reasons" onImported={load} />
-          <Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button>
-          <Button onClick={() => openDrawer()}><PlusIcon />Add reason</Button>
+          <Button variant="outline" onClick={() => void exportRows()}>
+            <DownloadIcon />
+            Export
+          </Button>
+          <Button onClick={() => openDrawer()}>
+            <PlusIcon />
+            Add reason
+          </Button>
         </div>
       </div>
 
@@ -190,7 +230,15 @@ export function ReasonOfCancellationPage() {
             className="pl-9"
           />
         </div>
-        <Button variant="outline" onClick={() => { setPagination((current) => ({ ...current, pageIndex: 0 })); setSearch(searchDraft) }}>Search</Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
       </div>
 
       <ServerDataTable
@@ -216,20 +264,39 @@ export function ReasonOfCancellationPage() {
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="kode">Reason Code *</FieldLabel>
-                  <Input id="kode" value={String(values.kode ?? "")} onChange={(event) => setField("kode", event.target.value)} maxLength={5} required />
+                  <Input
+                    id="kode"
+                    value={String(values.kode ?? "")}
+                    onChange={(event) => setField("kode", event.target.value)}
+                    maxLength={5}
+                    required
+                  />
                   <FieldDescription>Unique code. Maximum 5 characters.</FieldDescription>
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="ket">Description</FieldLabel>
-                  <Input id="ket" value={String(values.ket ?? "")} onChange={(event) => setField("ket", event.target.value)} maxLength={50} />
+                  <Input
+                    id="ket"
+                    value={String(values.ket ?? "")}
+                    onChange={(event) => setField("ket", event.target.value)}
+                    maxLength={50}
+                  />
                   <FieldDescription>Maximum 50 characters.</FieldDescription>
                 </Field>
-                <YnSwitch label="Remark Required" value={values.remark_flag} onChange={(value) => setField("remark_flag", value)} />
+                <YnSwitch
+                  label="Remark Required"
+                  value={values.remark_flag}
+                  onChange={(value) => setField("remark_flag", value)}
+                />
               </FieldGroup>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">Cancel</Button>
-              <Button type="submit" disabled={saving} className="flex-auto">{saving ? "Saving..." : "Save"}</Button>
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving} className="flex-auto">
+                {saving ? "Saving..." : "Save"}
+              </Button>
             </DrawerFooter>
           </form>
         </DrawerContent>

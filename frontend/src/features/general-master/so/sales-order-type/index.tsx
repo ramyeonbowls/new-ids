@@ -6,7 +6,14 @@ import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -17,7 +24,13 @@ import { Switch } from "@/components/ui/switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
-import { createMasterData, deleteMasterData, exportMasterData, listMasterData, updateMasterData } from "@/lib/master-data"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = {
   id: string
@@ -57,7 +70,6 @@ const excelColumns: ExcelColumn[] = [
   { key: "ot_req_delivery_day", header: "ot_req_delivery_day" },
 ]
 
-
 function RelationSelect({
   label,
   value,
@@ -89,7 +101,7 @@ export function SalesOrderTypePage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchDraft, setSearchDraft] = useState("")
-  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 })
   const [sorting, setSorting] = useState<SortingState>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editing, setEditing] = useState<Row | null>(null)
@@ -124,7 +136,11 @@ export function SalesOrderTypePage() {
       setTotal(result.total)
       setPageCount(result.last_page)
     } catch (cause) {
-      toast.add({ title: "Could not load sales order types", description: cause instanceof Error ? cause.message : "Please try again.", type: "error" })
+      toast.add({
+        title: "Could not load sales order types",
+        description: cause instanceof Error ? cause.message : "Please try again.",
+        type: "error",
+      })
     } finally {
       setLoading(false)
     }
@@ -138,20 +154,74 @@ export function SalesOrderTypePage() {
   useEffect(() => {
     const timeout = window.setTimeout(() => {
       void Promise.all([
-        listMasterData<{ ipc_code: string; ipc_desc: string | null }>("price-types", new URLSearchParams({ per_page: "100" })),
-        listMasterData<{ cct_cust_counter_type: string; cct_cust_counter_type_desc: string | null }>("customer-counter-types", new URLSearchParams({ per_page: "100" })),
-        listMasterData<{ sopt_code: string; sopt_desc: string | null }>("salesman-operation-types", new URLSearchParams({ per_page: "100" })),
-        listMasterData<{ tt_txn_type_code: string; tt_txn_type_description: string | null }>("inventory-transaction-types", new URLSearchParams({ per_page: "100" })),
-        listMasterData<{ sit_invoice_type: string; sit_invoice_type_description: string | null }>("so-invoice-types", new URLSearchParams({ per_page: "100" })),
-        listMasterData<{ ct_cust_type: string; ct_cust_desc: string | null }>("customer-types", new URLSearchParams({ per_page: "100" })),
+        listMasterData<{ ipc_code: string; ipc_desc: string | null }>(
+          "price-types",
+          new URLSearchParams({ per_page: "100" }),
+        ),
+        listMasterData<{ cct_cust_counter_type: string; cct_cust_counter_type_desc: string | null }>(
+          "customer-counter-types",
+          new URLSearchParams({ per_page: "100" }),
+        ),
+        listMasterData<{ sopt_code: string; sopt_desc: string | null }>(
+          "salesman-operation-types",
+          new URLSearchParams({ per_page: "100" }),
+        ),
+        listMasterData<{ tt_txn_type_code: string; tt_txn_type_description: string | null }>(
+          "inventory-transaction-types",
+          new URLSearchParams({ per_page: "100" }),
+        ),
+        listMasterData<{ sit_invoice_type: string; sit_invoice_type_description: string | null }>(
+          "so-invoice-types",
+          new URLSearchParams({ per_page: "100" }),
+        ),
+        listMasterData<{ ct_cust_type: string; ct_cust_desc: string | null }>(
+          "customer-types",
+          new URLSearchParams({ per_page: "100" }),
+        ),
       ])
         .then(([prices, counters, operations, transactions, invoices, customers]) => {
-          setPriceOptions(prices.data.map((item) => ({ value: item.ipc_code, label: item.ipc_desc ? `${item.ipc_code} - ${item.ipc_desc}` : item.ipc_code })))
-          setCounterOptions(counters.data.map((item) => ({ value: item.cct_cust_counter_type, label: item.cct_cust_counter_type_desc ? `${item.cct_cust_counter_type} - ${item.cct_cust_counter_type_desc}` : item.cct_cust_counter_type })))
-          setOperationOptions(operations.data.map((item) => ({ value: item.sopt_code, label: item.sopt_desc ? `${item.sopt_code} - ${item.sopt_desc}` : item.sopt_code })))
-          setTransactionOptions(transactions.data.map((item) => ({ value: item.tt_txn_type_code, label: item.tt_txn_type_description ? `${item.tt_txn_type_code} - ${item.tt_txn_type_description}` : item.tt_txn_type_code })))
-          setInvoiceOptions(invoices.data.map((item) => ({ value: item.sit_invoice_type, label: item.sit_invoice_type_description ? `${item.sit_invoice_type} - ${item.sit_invoice_type_description}` : item.sit_invoice_type })))
-          setCustomerOptions(customers.data.map((item) => ({ value: item.ct_cust_type, label: item.ct_cust_desc ? `${item.ct_cust_type} - ${item.ct_cust_desc}` : item.ct_cust_type })))
+          setPriceOptions(
+            prices.data.map((item) => ({
+              value: item.ipc_code,
+              label: item.ipc_desc ? `${item.ipc_code} - ${item.ipc_desc}` : item.ipc_code,
+            })),
+          )
+          setCounterOptions(
+            counters.data.map((item) => ({
+              value: item.cct_cust_counter_type,
+              label: item.cct_cust_counter_type_desc
+                ? `${item.cct_cust_counter_type} - ${item.cct_cust_counter_type_desc}`
+                : item.cct_cust_counter_type,
+            })),
+          )
+          setOperationOptions(
+            operations.data.map((item) => ({
+              value: item.sopt_code,
+              label: item.sopt_desc ? `${item.sopt_code} - ${item.sopt_desc}` : item.sopt_code,
+            })),
+          )
+          setTransactionOptions(
+            transactions.data.map((item) => ({
+              value: item.tt_txn_type_code,
+              label: item.tt_txn_type_description
+                ? `${item.tt_txn_type_code} - ${item.tt_txn_type_description}`
+                : item.tt_txn_type_code,
+            })),
+          )
+          setInvoiceOptions(
+            invoices.data.map((item) => ({
+              value: item.sit_invoice_type,
+              label: item.sit_invoice_type_description
+                ? `${item.sit_invoice_type} - ${item.sit_invoice_type_description}`
+                : item.sit_invoice_type,
+            })),
+          )
+          setCustomerOptions(
+            customers.data.map((item) => ({
+              value: item.ct_cust_type,
+              label: item.ct_cust_desc ? `${item.ct_cust_type} - ${item.ct_cust_desc}` : item.ct_cust_type,
+            })),
+          )
         })
         .catch(() => {
           toast.add({ title: "Could not load sales order type references", type: "error" })
@@ -162,14 +232,18 @@ export function SalesOrderTypePage() {
 
   const openDrawer = useCallback(async (record: Row | null = null) => {
     setEditing(record)
-    setValues(record ? { ...record } : {
-      ot_partial_shipment_allowed: "Y",
-      ot_with_inv_ref: "N",
-      ot_ship_cancel_flag: "N",
-      ot_pod_cancel_flag: "N",
-      ot_inv_cancel_flag: "N",
-      ot_rn_fnfp: "N",
-    })
+    setValues(
+      record
+        ? { ...record }
+        : {
+            ot_partial_shipment_allowed: "Y",
+            ot_with_inv_ref: "N",
+            ot_ship_cancel_flag: "N",
+            ot_pod_cancel_flag: "N",
+            ot_inv_cancel_flag: "N",
+            ot_rn_fnfp: "N",
+          },
+    )
     setCustomerMode("CUSTOMER")
     setSelectedCustomerTypes([])
     setCustomerFlags({})
@@ -182,18 +256,25 @@ export function SalesOrderTypePage() {
           headers: { Accept: "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         })
         if (response.ok) {
-          const result = await response.json() as { data: CustomerConfiguration[]; mode: "CUSTOMER" | "CUSTOMER_LEVEL" }
+          const result = (await response.json()) as {
+            data: CustomerConfiguration[]
+            mode: "CUSTOMER" | "CUSTOMER_LEVEL"
+          }
           setCustomerMode(result.mode)
           setSelectedCustomerTypes(result.data.map((item) => item.otc_cust_type))
-          setCustomerFlags(Object.fromEntries(result.data.map((item) => [
-            item.otc_cust_type,
-            {
-              appr: item.otc_flag_appr ?? "N",
-              ship: item.otc_flag_ship ?? "N",
-              pod: item.otc_flag_pod ?? "N",
-              invoice: item.otc_flag_invoice ?? "N",
-            },
-          ])))
+          setCustomerFlags(
+            Object.fromEntries(
+              result.data.map((item) => [
+                item.otc_cust_type,
+                {
+                  appr: item.otc_flag_appr ?? "N",
+                  ship: item.otc_flag_ship ?? "N",
+                  pod: item.otc_flag_pod ?? "N",
+                  invoice: item.otc_flag_invoice ?? "N",
+                },
+              ]),
+            ),
+          )
         }
       } catch {
         setCustomerMode("CUSTOMER")
@@ -202,53 +283,84 @@ export function SalesOrderTypePage() {
     }
   }, [])
 
-  const removeRecord = useCallback(async (record: Row) => {
-    if (!(await confirmDelete("Delete sales order type?", `${record.ot_order_type} will be permanently deleted. This action cannot be undone.`))) return
-    try {
-      await deleteMasterData("so-order-types", record.id)
-      toast.add({ title: "Sales order type deleted", type: "success" })
-      await load()
-    } catch (cause) {
-      toast.add({ title: "Could not delete sales order type", description: cause instanceof Error ? cause.message : "Please try again.", type: "error" })
-    }
-  }, [load])
+  const removeRecord = useCallback(
+    async (record: Row) => {
+      if (
+        !(await confirmDelete(
+          "Delete sales order type?",
+          `${record.ot_order_type} will be permanently deleted. This action cannot be undone.`,
+        ))
+      )
+        return
+      try {
+        await deleteMasterData("so-order-types", record.id)
+        toast.add({ title: "Sales order type deleted", type: "success" })
+        await load()
+      } catch (cause) {
+        toast.add({
+          title: "Could not delete sales order type",
+          description: cause instanceof Error ? cause.message : "Please try again.",
+          type: "error",
+        })
+      }
+    },
+    [load],
+  )
 
   const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
-  const columns = useMemo(() => [
-    columnHelper.accessor("ot_order_type", { header: "Order Type", cell: (info) => <span className="font-medium">{info.getValue()}</span> }),
-    columnHelper.accessor("ot_desc", { header: "Description" }),
-    columnHelper.accessor("ot_transaction_type", { header: "Transaction" }),
-    columnHelper.accessor("ot_default_price_list", { header: "Price List" }),
-    columnHelper.accessor("ot_invoice_type", { header: "Invoice Type" }),
-    columnHelper.accessor("ot_rn_fnfp", { header: "RN/FNFP" }),
-    columnHelper.display({
-      id: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}><EllipsisIcon /></DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => void openDrawer(row.original)}><PencilIcon />Edit</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}><Trash2Icon />Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ),
-    }),
-  ], [columnHelper, openDrawer, removeRecord])
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("ot_order_type", {
+        header: "Order Type",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("ot_desc", { header: "Description" }),
+      columnHelper.accessor("ot_transaction_type", { header: "Transaction" }),
+      columnHelper.accessor("ot_default_price_list", { header: "Price List" }),
+      columnHelper.accessor("ot_invoice_type", { header: "Invoice Type" }),
+      columnHelper.accessor("ot_rn_fnfp", { header: "RN/FNFP" }),
+      columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => void openDrawer(row.original)}>
+                <PencilIcon />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}>
+                <Trash2Icon />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      }),
+    ],
+    [columnHelper, openDrawer, removeRecord],
+  )
 
   function setField(name: string, value: unknown) {
     setValues((current) => ({ ...current, [name]: value }))
   }
 
   function toggleCustomerType(code: string, checked: boolean) {
-    setSelectedCustomerTypes((current) => checked
-      ? [...new Set([...current, code])]
-      : current.filter((item) => item !== code))
+    setSelectedCustomerTypes((current) =>
+      checked ? [...new Set([...current, code])] : current.filter((item) => item !== code),
+    )
     if (checked) {
-      setCustomerFlags((current) => current[code] ? current : {
-        ...current,
-        [code]: { appr: "N", ship: "N", pod: "N", invoice: "N" },
-      })
+      setCustomerFlags((current) =>
+        current[code]
+          ? current
+          : {
+              ...current,
+              [code]: { appr: "N", ship: "N", pod: "N", invoice: "N" },
+            },
+      )
     }
   }
 
@@ -282,7 +394,11 @@ export function SalesOrderTypePage() {
       setDrawerOpen(false)
       await load()
     } catch (cause) {
-      toast.add({ title: "Could not save sales order type", description: cause instanceof Error ? cause.message : "Please try again.", type: "error" })
+      toast.add({
+        title: "Could not save sales order type",
+        description: cause instanceof Error ? cause.message : "Please try again.",
+        type: "error",
+      })
     } finally {
       setSaving(false)
     }
@@ -293,7 +409,11 @@ export function SalesOrderTypePage() {
       const result = await exportMasterData<Record<string, unknown>>("so-order-types")
       await downloadExcel(result.data, excelColumns, "so-order-types.xlsx")
     } catch (cause) {
-      toast.add({ title: "Could not export sales order types", description: cause instanceof Error ? cause.message : "Please try again.", type: "error" })
+      toast.add({
+        title: "Could not export sales order types",
+        description: cause instanceof Error ? cause.message : "Please try again.",
+        type: "error",
+      })
     }
   }
 
@@ -303,25 +423,65 @@ export function SalesOrderTypePage() {
         <div>
           <p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / SO MASTER</p>
           <h1 className="text-2xl font-semibold tracking-tight">Sales Order Type</h1>
-          <p className="text-sm text-muted-foreground">Configure sales order behavior, references, and customer-level rules.</p>
+          <p className="text-sm text-muted-foreground">
+            Configure sales order behavior, references, and customer-level rules.
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "so-order-types.xlsx")}><FileDownIcon />Template</Button>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "so-order-types.xlsx")}>
+            <FileDownIcon />
+            Template
+          </Button>
           <ImportExcelDialog endpoint="so-order-types" title="Sales Order Types" onImported={load} />
-          <Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button>
-          <Button onClick={() => void openDrawer()}><PlusIcon />Add sales order type</Button>
+          <Button variant="outline" onClick={() => void exportRows()}>
+            <DownloadIcon />
+            Export
+          </Button>
+          <Button onClick={() => void openDrawer()}>
+            <PlusIcon />
+            Add sales order type
+          </Button>
         </div>
       </div>
 
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
           <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { setPagination((current) => ({ ...current, pageIndex: 0 })); setSearch(searchDraft) } }} placeholder="Search sales order types..." className="pl-9" />
+          <Input
+            value={searchDraft}
+            onChange={(event) => setSearchDraft(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                setPagination((current) => ({ ...current, pageIndex: 0 }))
+                setSearch(searchDraft)
+              }
+            }}
+            placeholder="Search sales order types..."
+            className="pl-9"
+          />
         </div>
-        <Button variant="outline" onClick={() => { setPagination((current) => ({ ...current, pageIndex: 0 })); setSearch(searchDraft) }}>Search</Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
       </div>
 
-      <ServerDataTable data={rows} columns={columns} loading={loading} pagination={pagination} pageCount={pageCount} sorting={sorting} total={total} onPaginationChange={setPagination} onSortingChange={setSorting} />
+      <ServerDataTable
+        data={rows}
+        columns={columns}
+        loading={loading}
+        pagination={pagination}
+        pageCount={pageCount}
+        sorting={sorting}
+        total={total}
+        onPaginationChange={setPagination}
+        onSortingChange={setSorting}
+      />
 
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
         <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
@@ -333,53 +493,198 @@ export function SalesOrderTypePage() {
             <div className="flex-1 overflow-y-auto px-4 py-5">
               <div className="flex flex-col gap-6">
                 <section className="flex flex-col gap-4">
-                  <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Identity and transaction</h3><div className="h-px flex-1 bg-border" /></div>
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Identity and transaction</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <Field><FieldLabel htmlFor="ot_order_type">Order Type *</FieldLabel><Input id="ot_order_type" value={String(values.ot_order_type ?? "")} onChange={(event) => setField("ot_order_type", event.target.value)} maxLength={5} required /><FieldDescription>Unique order type code.</FieldDescription></Field>
-                    <Field><FieldLabel htmlFor="ot_desc">Description</FieldLabel><Input id="ot_desc" value={String(values.ot_desc ?? "")} onChange={(event) => setField("ot_desc", event.target.value)} maxLength={15} /></Field>
-                    <DcSwitch label="Transaction Type" value={values.ot_transaction_type} onChange={(value) => setField("ot_transaction_type", value)} />
-                    <RelationSelect label="Default Price List" value={values.ot_default_price_list} options={priceOptions} onChange={(value) => setField("ot_default_price_list", value)} />
+                    <Field>
+                      <FieldLabel htmlFor="ot_order_type">Order Type *</FieldLabel>
+                      <Input
+                        id="ot_order_type"
+                        value={String(values.ot_order_type ?? "")}
+                        onChange={(event) => setField("ot_order_type", event.target.value)}
+                        maxLength={5}
+                        required
+                      />
+                      <FieldDescription>Unique order type code.</FieldDescription>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="ot_desc">Description</FieldLabel>
+                      <Input
+                        id="ot_desc"
+                        value={String(values.ot_desc ?? "")}
+                        onChange={(event) => setField("ot_desc", event.target.value)}
+                        maxLength={15}
+                      />
+                    </Field>
+                    <DcSwitch
+                      label="Transaction Type"
+                      value={values.ot_transaction_type}
+                      onChange={(value) => setField("ot_transaction_type", value)}
+                    />
+                    <RelationSelect
+                      label="Default Price List"
+                      value={values.ot_default_price_list}
+                      options={priceOptions}
+                      onChange={(value) => setField("ot_default_price_list", value)}
+                    />
                   </FieldGroup>
                 </section>
 
                 <section className="flex flex-col gap-4">
-                  <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Editing and processing flags</h3><div className="h-px flex-1 bg-border" /></div>
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Editing and processing flags</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <YnSwitch label="Edit Price Allowed" value={values.ot_edit_price_allowed} onChange={(value) => setField("ot_edit_price_allowed", value)} />
-                    <YnSwitch label="Edit Date Allowed" value={values.ot_edit_date_allowed} onChange={(value) => setField("ot_edit_date_allowed", value)} />
-                    <YnSwitch label="Order Allowed" value={values.ot_order_allowed} onChange={(value) => setField("ot_order_allowed", value)} />
-                    <YnSwitch label="Sales Flag" value={values.ot_sales_flaq} onChange={(value) => setField("ot_sales_flaq", value)} />
-                    <YnSwitch label="Edit After Release Allowed" value={values.ot_edit_after_release_allowed} onChange={(value) => setField("ot_edit_after_release_allowed", value)} />
-                    <YnSwitch label="Process Request" value={values.ot_process_req} onChange={(value) => setField("ot_process_req", value)} />
-                    <YnSwitch label="Summary Order" value={values.ot_sumordr_flag} onChange={(value) => setField("ot_sumordr_flag", value)} />
-                    <YnSwitch label="Shipment" value={values.ot_ship_flag} onChange={(value) => setField("ot_ship_flag", value)} />
-                    <YnSwitch label="POD" value={values.ot_pod_flag} onChange={(value) => setField("ot_pod_flag", value)} />
-                    <YnSwitch label="Invoice" value={values.ot_inv_flag} onChange={(value) => setField("ot_inv_flag", value)} />
-                    <YnSwitch label="Partial Shipment Allowed" value={values.ot_partial_shipment_allowed} onChange={(value) => setField("ot_partial_shipment_allowed", value)} />
-                    <YnSwitch label="Approval" value={values.ot_appr_flag} onChange={(value) => setField("ot_appr_flag", value)} />
-                    <YnSwitch label="With Invoice Reference" value={values.ot_with_inv_ref} onChange={(value) => setField("ot_with_inv_ref", value)} />
-                    <YnSwitch label="Collect All Invoice" value={values.ot_coll_all_inv} onChange={(value) => setField("ot_coll_all_inv", value)} />
+                    <YnSwitch
+                      label="Edit Price Allowed"
+                      value={values.ot_edit_price_allowed}
+                      onChange={(value) => setField("ot_edit_price_allowed", value)}
+                    />
+                    <YnSwitch
+                      label="Edit Date Allowed"
+                      value={values.ot_edit_date_allowed}
+                      onChange={(value) => setField("ot_edit_date_allowed", value)}
+                    />
+                    <YnSwitch
+                      label="Order Allowed"
+                      value={values.ot_order_allowed}
+                      onChange={(value) => setField("ot_order_allowed", value)}
+                    />
+                    <YnSwitch
+                      label="Sales Flag"
+                      value={values.ot_sales_flaq}
+                      onChange={(value) => setField("ot_sales_flaq", value)}
+                    />
+                    <YnSwitch
+                      label="Edit After Release Allowed"
+                      value={values.ot_edit_after_release_allowed}
+                      onChange={(value) => setField("ot_edit_after_release_allowed", value)}
+                    />
+                    <YnSwitch
+                      label="Process Request"
+                      value={values.ot_process_req}
+                      onChange={(value) => setField("ot_process_req", value)}
+                    />
+                    <YnSwitch
+                      label="Summary Order"
+                      value={values.ot_sumordr_flag}
+                      onChange={(value) => setField("ot_sumordr_flag", value)}
+                    />
+                    <YnSwitch
+                      label="Shipment"
+                      value={values.ot_ship_flag}
+                      onChange={(value) => setField("ot_ship_flag", value)}
+                    />
+                    <YnSwitch
+                      label="POD"
+                      value={values.ot_pod_flag}
+                      onChange={(value) => setField("ot_pod_flag", value)}
+                    />
+                    <YnSwitch
+                      label="Invoice"
+                      value={values.ot_inv_flag}
+                      onChange={(value) => setField("ot_inv_flag", value)}
+                    />
+                    <YnSwitch
+                      label="Partial Shipment Allowed"
+                      value={values.ot_partial_shipment_allowed}
+                      onChange={(value) => setField("ot_partial_shipment_allowed", value)}
+                    />
+                    <YnSwitch
+                      label="Approval"
+                      value={values.ot_appr_flag}
+                      onChange={(value) => setField("ot_appr_flag", value)}
+                    />
+                    <YnSwitch
+                      label="With Invoice Reference"
+                      value={values.ot_with_inv_ref}
+                      onChange={(value) => setField("ot_with_inv_ref", value)}
+                    />
+                    <YnSwitch
+                      label="Collect All Invoice"
+                      value={values.ot_coll_all_inv}
+                      onChange={(value) => setField("ot_coll_all_inv", value)}
+                    />
                   </FieldGroup>
                 </section>
 
                 <section className="flex flex-col gap-4">
-                  <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Transaction references</h3><div className="h-px flex-1 bg-border" /></div>
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Transaction references</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <RelationSelect label="Non-Inventory Transaction" value={values.ot_non_inventory_txn_type} options={transactionOptions} onChange={(value) => setField("ot_non_inventory_txn_type", value)} />
-                    <RelationSelect label="Inventory Sales Transaction" value={values.ot_inventory_txn_sls_type} options={transactionOptions} onChange={(value) => setField("ot_inventory_txn_sls_type", value)} />
-                    <RelationSelect label="Inventory Sales Cancel" value={values.ot_inventory_txn_sls_cancel_type} options={transactionOptions} onChange={(value) => setField("ot_inventory_txn_sls_cancel_type", value)} />
-                    <RelationSelect label="Inventory POD Transaction" value={values.ot_inventory_txn_pod_type} options={transactionOptions} onChange={(value) => setField("ot_inventory_txn_pod_type", value)} />
-                    <RelationSelect label="Bonus Transaction" value={values.ot_bonus_txn_type} options={transactionOptions} onChange={(value) => setField("ot_bonus_txn_type", value)} />
-                    <RelationSelect label="Return Transaction" value={values.ot_return_type} options={transactionOptions} onChange={(value) => setField("ot_return_type", value)} />
-                    <RelationSelect label="Invoice Type" value={values.ot_invoice_type} options={invoiceOptions} onChange={(value) => setField("ot_invoice_type", value)} />
-                    <RelationSelect label="Primary Operation Type" value={values.ot_type_opr_sld} options={operationOptions} onChange={(value) => setField("ot_type_opr_sld", value)} />
-                    <RelationSelect label="Other Operation Type" value={values.ot_oth_type_opr_sld} options={operationOptions} onChange={(value) => setField("ot_oth_type_opr_sld", value)} />
-                    <RelationSelect label="Counter Customer" value={values.ot_counter_cust} options={counterOptions} onChange={(value) => setField("ot_counter_cust", value)} />
+                    <RelationSelect
+                      label="Non-Inventory Transaction"
+                      value={values.ot_non_inventory_txn_type}
+                      options={transactionOptions}
+                      onChange={(value) => setField("ot_non_inventory_txn_type", value)}
+                    />
+                    <RelationSelect
+                      label="Inventory Sales Transaction"
+                      value={values.ot_inventory_txn_sls_type}
+                      options={transactionOptions}
+                      onChange={(value) => setField("ot_inventory_txn_sls_type", value)}
+                    />
+                    <RelationSelect
+                      label="Inventory Sales Cancel"
+                      value={values.ot_inventory_txn_sls_cancel_type}
+                      options={transactionOptions}
+                      onChange={(value) => setField("ot_inventory_txn_sls_cancel_type", value)}
+                    />
+                    <RelationSelect
+                      label="Inventory POD Transaction"
+                      value={values.ot_inventory_txn_pod_type}
+                      options={transactionOptions}
+                      onChange={(value) => setField("ot_inventory_txn_pod_type", value)}
+                    />
+                    <RelationSelect
+                      label="Bonus Transaction"
+                      value={values.ot_bonus_txn_type}
+                      options={transactionOptions}
+                      onChange={(value) => setField("ot_bonus_txn_type", value)}
+                    />
+                    <RelationSelect
+                      label="Return Transaction"
+                      value={values.ot_return_type}
+                      options={transactionOptions}
+                      onChange={(value) => setField("ot_return_type", value)}
+                    />
+                    <RelationSelect
+                      label="Invoice Type"
+                      value={values.ot_invoice_type}
+                      options={invoiceOptions}
+                      onChange={(value) => setField("ot_invoice_type", value)}
+                    />
+                    <RelationSelect
+                      label="Primary Operation Type"
+                      value={values.ot_type_opr_sld}
+                      options={operationOptions}
+                      onChange={(value) => setField("ot_type_opr_sld", value)}
+                    />
+                    <RelationSelect
+                      label="Other Operation Type"
+                      value={values.ot_oth_type_opr_sld}
+                      options={operationOptions}
+                      onChange={(value) => setField("ot_oth_type_opr_sld", value)}
+                    />
+                    <RelationSelect
+                      label="Counter Customer"
+                      value={values.ot_counter_cust}
+                      options={counterOptions}
+                      onChange={(value) => setField("ot_counter_cust", value)}
+                    />
                   </FieldGroup>
                 </section>
 
                 <section className="flex flex-col gap-4">
-                  <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Customer applicability</h3><div className="h-px flex-1 bg-border" /></div>
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Customer applicability</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
                   <FieldGroup>
                     <Field>
                       <FieldLabel>Applicability</FieldLabel>
@@ -395,7 +700,10 @@ export function SalesOrderTypePage() {
                           {customerMode === "CUSTOMER_LEVEL" ? "Customer Level" : "Customer"}
                         </span>
                       </div>
-                      <FieldDescription>Customer applies directly; Customer Level stores selected customer types in order-type configuration.</FieldDescription>
+                      <FieldDescription>
+                        Customer applies directly; Customer Level stores selected customer types in order-type
+                        configuration.
+                      </FieldDescription>
                     </Field>
                     {customerMode === "CUSTOMER_LEVEL" ? (
                       <Field>
@@ -404,10 +712,18 @@ export function SalesOrderTypePage() {
                         <div className="flex max-h-64 flex-col gap-3 overflow-y-auto rounded-md border p-3">
                           {customerOptions.map((customer) => {
                             const selected = selectedCustomerTypes.includes(customer.value)
-                            const flags = customerFlags[customer.value] ?? { appr: "N", ship: "N", pod: "N", invoice: "N" }
+                            const flags = customerFlags[customer.value] ?? {
+                              appr: "N",
+                              ship: "N",
+                              pod: "N",
+                              invoice: "N",
+                            }
                             return (
                               <div key={customer.value} className="flex flex-col gap-2 rounded-md border p-3">
-                                <label htmlFor={`customer-type-${customer.value}`} className="flex items-center gap-2 text-sm font-medium">
+                                <label
+                                  htmlFor={`customer-type-${customer.value}`}
+                                  className="flex items-center gap-2 text-sm font-medium"
+                                >
                                   <Checkbox
                                     id={`customer-type-${customer.value}`}
                                     checked={selected}
@@ -417,17 +733,25 @@ export function SalesOrderTypePage() {
                                 </label>
                                 {selected ? (
                                   <div className="grid grid-cols-2 gap-2 pl-6 md:grid-cols-4">
-                                    {([
-                                      ["appr", "Approval"],
-                                      ["ship", "Shipment"],
-                                      ["pod", "POD"],
-                                      ["invoice", "Invoice"],
-                                    ] as const).map(([field, label]) => (
-                                      <label key={field} htmlFor={`customer-${customer.value}-${field}`} className="flex items-center gap-2 text-xs">
+                                    {(
+                                      [
+                                        ["appr", "Approval"],
+                                        ["ship", "Shipment"],
+                                        ["pod", "POD"],
+                                        ["invoice", "Invoice"],
+                                      ] as const
+                                    ).map(([field, label]) => (
+                                      <label
+                                        key={field}
+                                        htmlFor={`customer-${customer.value}-${field}`}
+                                        className="flex items-center gap-2 text-xs"
+                                      >
                                         <Checkbox
                                           id={`customer-${customer.value}-${field}`}
                                           checked={flags[field] === "Y"}
-                                          onCheckedChange={(checked) => setCustomerFlag(customer.value, field, checked === true)}
+                                          onCheckedChange={(checked) =>
+                                            setCustomerFlag(customer.value, field, checked === true)
+                                          }
                                         />
                                         <span>{label}</span>
                                       </label>
@@ -444,9 +768,16 @@ export function SalesOrderTypePage() {
                 </section>
 
                 <section className="flex flex-col gap-4">
-                  <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Delivery and cancellation</h3><div className="h-px flex-1 bg-border" /></div>
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Delivery and cancellation</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <YnSwitch label="RN/FNFP" value={values.ot_rn_fnfp} onChange={(value) => setField("ot_rn_fnfp", value)} />
+                    <YnSwitch
+                      label="RN/FNFP"
+                      value={values.ot_rn_fnfp}
+                      onChange={(value) => setField("ot_rn_fnfp", value)}
+                    />
                     <Field>
                       <FieldLabel>POD Date Type</FieldLabel>
                       <OptionCombobox
@@ -463,20 +794,42 @@ export function SalesOrderTypePage() {
                     {values.ot_rn_fnfp === "Y" ? (
                       <Field>
                         <FieldLabel htmlFor="ot_req_delivery_day">Required Delivery Day</FieldLabel>
-                        <Input id="ot_req_delivery_day" type="number" min={0} value={String(values.ot_req_delivery_day ?? "")} onChange={(event) => setField("ot_req_delivery_day", event.target.value)} />
+                        <Input
+                          id="ot_req_delivery_day"
+                          type="number"
+                          min={0}
+                          value={String(values.ot_req_delivery_day ?? "")}
+                          onChange={(event) => setField("ot_req_delivery_day", event.target.value)}
+                        />
                         <FieldDescription>Shown only when RN/FNFP is Y.</FieldDescription>
                       </Field>
                     ) : null}
-                    <YnSwitch label="Shipment Cancel" value={values.ot_ship_cancel_flag} onChange={(value) => setField("ot_ship_cancel_flag", value)} />
-                    <YnSwitch label="POD Cancel" value={values.ot_pod_cancel_flag} onChange={(value) => setField("ot_pod_cancel_flag", value)} />
-                    <YnSwitch label="Invoice Cancel" value={values.ot_inv_cancel_flag} onChange={(value) => setField("ot_inv_cancel_flag", value)} />
+                    <YnSwitch
+                      label="Shipment Cancel"
+                      value={values.ot_ship_cancel_flag}
+                      onChange={(value) => setField("ot_ship_cancel_flag", value)}
+                    />
+                    <YnSwitch
+                      label="POD Cancel"
+                      value={values.ot_pod_cancel_flag}
+                      onChange={(value) => setField("ot_pod_cancel_flag", value)}
+                    />
+                    <YnSwitch
+                      label="Invoice Cancel"
+                      value={values.ot_inv_cancel_flag}
+                      onChange={(value) => setField("ot_inv_cancel_flag", value)}
+                    />
                   </FieldGroup>
                 </section>
               </div>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">Cancel</Button>
-              <Button type="submit" disabled={saving} className="flex-auto">{saving ? "Saving..." : "Save"}</Button>
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving} className="flex-auto">
+                {saving ? "Saving..." : "Save"}
+              </Button>
             </DrawerFooter>
           </form>
         </DrawerContent>

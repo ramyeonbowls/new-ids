@@ -281,7 +281,9 @@ const SalesOrderTypePage = lazy(() =>
   import("@/features/general-master/so/sales-order-type").then((module) => ({ default: module.SalesOrderTypePage })),
 )
 const ReasonOfCancellationPage = lazy(() =>
-  import("@/features/general-master/so/reason-of-cancellation").then((module) => ({ default: module.ReasonOfCancellationPage })),
+  import("@/features/general-master/so/reason-of-cancellation").then((module) => ({
+    default: module.ReasonOfCancellationPage,
+  })),
 )
 const APTypePage = lazy(() =>
   import("@/features/general-master/ap/ap-type").then((module) => ({ default: module.APTypePage })),
@@ -472,59 +474,74 @@ function App() {
                                                             ? "Salesman Group"
                                                             : pathname === "/sales-order/salesman/sim-types"
                                                               ? "SIM Type"
-                                                              : pathname === "/sales-order/salesman/salesman-operation-types"
+                                                              : pathname ===
+                                                                  "/sales-order/salesman/salesman-operation-types"
                                                                 ? "Saleman Operation Type"
                                                                 : pathname === "/sales-order/vendor/vendor-types"
                                                                   ? "Vendor Type"
-                                                                : pathname === "/sales-order/vendor/vendor-categories"
-                                                                  ? "Vendor Category"
-                                                                  : pathname ===
-                                                                      "/sales-order/vendor/vendor-classifications"
-                                                                    ? "Vendor Classification"
+                                                                  : pathname === "/sales-order/vendor/vendor-categories"
+                                                                    ? "Vendor Category"
                                                                     : pathname ===
-                                                                        "/sales-order/expedisi/expedisi-masters"
-                                                                      ? "Expedisi Master"
-                                                                      : pathname === "/general-master/user-master-group"
-                                                                        ? "User Master Group"
-                                                                        : pathname === "/tax-master/master-taxes"
-                                                                          ? "Master Tax"
-                                                                          : pathname === "/tax-master/master-unit-taxes"
-                                                                            ? "Master Unit Tax"
-                                                                            : pathname === "/gl-master/account-types"
-                                                                              ? "Account Type"
-                                                                              : pathname === "/gl-master/system-usages"
-                                                                                ? "System Usage"
-                                                                                : pathname === "/gl-master/master-coa"
-                                                                                  ? "Master COA"
-                                                                                  : pathname ===
-                                                                                      "/gl-master/address-book-types"
-                                                                                    ? "Address Book Type"
+                                                                        "/sales-order/vendor/vendor-classifications"
+                                                                      ? "Vendor Classification"
+                                                                      : pathname ===
+                                                                          "/sales-order/expedisi/expedisi-masters"
+                                                                        ? "Expedisi Master"
+                                                                        : pathname ===
+                                                                            "/general-master/user-master-group"
+                                                                          ? "User Master Group"
+                                                                          : pathname === "/tax-master/master-taxes"
+                                                                            ? "Master Tax"
+                                                                            : pathname ===
+                                                                                "/tax-master/master-unit-taxes"
+                                                                              ? "Master Unit Tax"
+                                                                              : pathname === "/gl-master/account-types"
+                                                                                ? "Account Type"
+                                                                                : pathname ===
+                                                                                    "/gl-master/system-usages"
+                                                                                  ? "System Usage"
+                                                                                  : pathname === "/gl-master/master-coa"
+                                                                                    ? "Master COA"
                                                                                     : pathname ===
-                                                                                        "/gl-master/address-books"
-                                                                                      ? "Address Book"
-                                                                                      : pathname === "/gl-master/cost-centers"
-                                                                                        ? "Cost Center"
-                                                                                        : pathname === "/gl-master/report-setups"
-                                                                                          ? "Setup Parameter Report"
-                                                                                           : pathname === "/so-master/invoice-types"
-                                                                                             ? "Invoice Type"
-                                                                                             : pathname === "/so-master/sales-order-types"
-                                                                                               ? "Sales Order Type"
-                                                                                                : pathname === "/so-master/reason-cancellations"
-                                                                                               ? "Reason Of Cancellation"
-                                                                                                : pathname === "/ap-master/ap-types"
-                                                                                                  ? "AP Type"
-                                                                                                  : pathname === "/ap-master/ap-invoice-types"
-                                                                                                    ? "AP Invoice Type"
-                                                                                                    : pathname === "/cb-master/bank-groups"
-                                                                                                      ? "Bank Group"
-                                                                                           : pathname === "/cb-master/bank-types"
-                                                                                             ? "Bank Type"
-                                                                                             : pathname === "/cb-master/voucher-types"
-                                                                                               ? "Voucher Type"
-                                                                                               : pathname === "/cb-master/currencies"
-                                                                                                 ? "Currency Master"
-                                                                                                 : "Home"
+                                                                                        "/gl-master/address-book-types"
+                                                                                      ? "Address Book Type"
+                                                                                      : pathname ===
+                                                                                          "/gl-master/address-books"
+                                                                                        ? "Address Book"
+                                                                                        : pathname ===
+                                                                                            "/gl-master/cost-centers"
+                                                                                          ? "Cost Center"
+                                                                                          : pathname ===
+                                                                                              "/gl-master/report-setups"
+                                                                                            ? "Setup Parameter Report"
+                                                                                            : pathname ===
+                                                                                                "/so-master/invoice-types"
+                                                                                              ? "Invoice Type"
+                                                                                              : pathname ===
+                                                                                                  "/so-master/sales-order-types"
+                                                                                                ? "Sales Order Type"
+                                                                                                : pathname ===
+                                                                                                    "/so-master/reason-cancellations"
+                                                                                                  ? "Reason Of Cancellation"
+                                                                                                  : pathname ===
+                                                                                                      "/ap-master/ap-types"
+                                                                                                    ? "AP Type"
+                                                                                                    : pathname ===
+                                                                                                        "/ap-master/ap-invoice-types"
+                                                                                                      ? "AP Invoice Type"
+                                                                                                      : pathname ===
+                                                                                                          "/cb-master/bank-groups"
+                                                                                                        ? "Bank Group"
+                                                                                                        : pathname ===
+                                                                                                            "/cb-master/bank-types"
+                                                                                                          ? "Bank Type"
+                                                                                                          : pathname ===
+                                                                                                              "/cb-master/voucher-types"
+                                                                                                            ? "Voucher Type"
+                                                                                                            : pathname ===
+                                                                                                                "/cb-master/currencies"
+                                                                                                              ? "Currency Master"
+                                                                                                              : "Home"
 
   return (
     <SidebarProvider className="text-foreground">
@@ -971,7 +988,13 @@ function App() {
             <Route
               path="/sales-order/salesman/salesman-operation-types"
               element={
-                <Suspense fallback={<p role="status" className="text-sm text-muted-foreground">Loading Saleman Operation Type...</p>}>
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Saleman Operation Type...
+                    </p>
+                  }
+                >
                   <SalesmanOperationTypePage />
                 </Suspense>
               }

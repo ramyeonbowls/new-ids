@@ -48,7 +48,7 @@ export function CustomerTitlePage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchDraft, setSearchDraft] = useState("")
-  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 })
   const [sorting, setSorting] = useState<SortingState>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editing, setEditing] = useState<CustomerTitleRecord | null>(null)

@@ -112,7 +112,7 @@ export function EmployeeMasterPage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchDraft, setSearchDraft] = useState("")
-  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 })
   const [sorting, setSorting] = useState<SortingState>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editing, setEditing] = useState<EmployeeRecord | null>(null)
@@ -434,9 +434,7 @@ export function EmployeeMasterPage() {
                         onValueChange={(value) => setField(field.name, value)}
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue
-                            placeholder={`Select ${field.label.toLowerCase()}`}
-                          />
+                          <SelectValue placeholder={`Select ${field.label.toLowerCase()}`} />
                         </SelectTrigger>
                         <SelectContent>
                           {field.options?.map((option) => (
@@ -455,13 +453,7 @@ export function EmployeeMasterPage() {
                     ) : (
                       <Input
                         id={field.name}
-                        type={
-                          field.type === "email"
-                            ? "email"
-                            : field.type === "number"
-                              ? "number"
-                              : "text"
-                        }
+                        type={field.type === "email" ? "email" : field.type === "number" ? "number" : "text"}
                         value={String(values[field.name] ?? "")}
                         onChange={(event) => setField(field.name, event.target.value)}
                         maxLength={field.maxLength}

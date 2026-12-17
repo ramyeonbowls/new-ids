@@ -5,7 +5,14 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -14,7 +21,13 @@ import { YnSwitch } from "@/components/ui/yn-switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
-import { createMasterData, deleteMasterData, exportMasterData, listMasterData, updateMasterData } from "@/lib/master-data"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = {
   id: string
@@ -49,7 +62,7 @@ export function CostCenterPage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchDraft, setSearchDraft] = useState("")
-  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 })
   const [sorting, setSorting] = useState<SortingState>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editing, setEditing] = useState<Row | null>(null)
@@ -107,7 +120,12 @@ export function CostCenterPage() {
 
   const removeRecord = useCallback(
     async (record: Row) => {
-      if (!(await confirmDelete("Delete cost center?", `${record.msc_code} will be permanently deleted. This action cannot be undone.`))) {
+      if (
+        !(await confirmDelete(
+          "Delete cost center?",
+          `${record.msc_code} will be permanently deleted. This action cannot be undone.`,
+        ))
+      ) {
         return
       }
       try {
@@ -208,7 +226,9 @@ export function CostCenterPage() {
         <div>
           <p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / GL MASTER</p>
           <h1 className="text-2xl font-semibold tracking-tight">Cost Center</h1>
-          <p className="text-sm text-muted-foreground">Manage cost center identity, organization, and reporting attributes.</p>
+          <p className="text-sm text-muted-foreground">
+            Manage cost center identity, organization, and reporting attributes.
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "gl-cost-centers.xlsx")}>
@@ -243,7 +263,13 @@ export function CostCenterPage() {
             className="pl-9"
           />
         </div>
-        <Button variant="outline" onClick={() => { setPagination((current) => ({ ...current, pageIndex: 0 })); setSearch(searchDraft) }}>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
           Search
         </Button>
       </div>
@@ -277,12 +303,23 @@ export function CostCenterPage() {
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Field>
                       <FieldLabel htmlFor="msc_code">Cost Center Code *</FieldLabel>
-                      <Input id="msc_code" value={String(values.msc_code ?? "")} onChange={(event) => setField("msc_code", event.target.value)} maxLength={10} required />
+                      <Input
+                        id="msc_code"
+                        value={String(values.msc_code ?? "")}
+                        onChange={(event) => setField("msc_code", event.target.value)}
+                        maxLength={10}
+                        required
+                      />
                       <FieldDescription>Unique code. Maximum 10 characters.</FieldDescription>
                     </Field>
                     <Field>
                       <FieldLabel htmlFor="msc_desc">Description</FieldLabel>
-                      <Input id="msc_desc" value={String(values.msc_desc ?? "")} onChange={(event) => setField("msc_desc", event.target.value)} maxLength={50} />
+                      <Input
+                        id="msc_desc"
+                        value={String(values.msc_desc ?? "")}
+                        onChange={(event) => setField("msc_desc", event.target.value)}
+                        maxLength={50}
+                      />
                       <FieldDescription>Descriptive name of the cost center.</FieldDescription>
                     </Field>
                   </FieldGroup>
@@ -296,22 +333,38 @@ export function CostCenterPage() {
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Field>
                       <FieldLabel htmlFor="msc_depart">Department</FieldLabel>
-                      <Input id="msc_depart" value={String(values.msc_depart ?? "")} onChange={(event) => setField("msc_depart", event.target.value)} maxLength={25} />
+                      <Input
+                        id="msc_depart"
+                        value={String(values.msc_depart ?? "")}
+                        onChange={(event) => setField("msc_depart", event.target.value)}
+                        maxLength={25}
+                      />
                       <FieldDescription>Owning department or responsibility area.</FieldDescription>
                     </Field>
                     <Field>
                       <FieldLabel htmlFor="msc_businis_area">Business Area</FieldLabel>
-                      <Input id="msc_businis_area" value={String(values.msc_businis_area ?? "")} onChange={(event) => setField("msc_businis_area", event.target.value)} maxLength={5} />
+                      <Input
+                        id="msc_businis_area"
+                        value={String(values.msc_businis_area ?? "")}
+                        onChange={(event) => setField("msc_businis_area", event.target.value)}
+                        maxLength={5}
+                      />
                       <FieldDescription>Maximum 5 characters.</FieldDescription>
                     </Field>
                     <Field>
                       <FieldLabel>Currency</FieldLabel>
-                      <Select value={String(values.msc_curr_id ?? "")} onValueChange={(value) => setField("msc_curr_id", value)}>
-                        <SelectTrigger className="w-full"><SelectValue placeholder="Select currency" /></SelectTrigger>
+                      <Select
+                        value={String(values.msc_curr_id ?? "")}
+                        onValueChange={(value) => setField("msc_curr_id", value)}
+                      >
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select currency" />
+                        </SelectTrigger>
                         <SelectContent>
                           {currencies.map((currency) => (
                             <SelectItem key={currency.cc_currency_code} value={currency.cc_currency_code}>
-                              {currency.cc_currency_code}{currency.cc_currency_desc ? ` - ${currency.cc_currency_desc}` : ""}
+                              {currency.cc_currency_code}
+                              {currency.cc_currency_desc ? ` - ${currency.cc_currency_desc}` : ""}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -320,17 +373,30 @@ export function CostCenterPage() {
                     </Field>
                     <Field>
                       <FieldLabel htmlFor="msc_profit_center">Profit Center</FieldLabel>
-                      <Input id="msc_profit_center" value={String(values.msc_profit_center ?? "")} onChange={(event) => setField("msc_profit_center", event.target.value)} maxLength={10} />
+                      <Input
+                        id="msc_profit_center"
+                        value={String(values.msc_profit_center ?? "")}
+                        onChange={(event) => setField("msc_profit_center", event.target.value)}
+                        maxLength={10}
+                      />
                       <FieldDescription>Optional profit center code.</FieldDescription>
                     </Field>
-                    <YnSwitch label="Active Status" value={values.msc_status} onChange={(value) => setField("msc_status", value)} />
+                    <YnSwitch
+                      label="Active Status"
+                      value={values.msc_status}
+                      onChange={(value) => setField("msc_status", value)}
+                    />
                   </FieldGroup>
                 </section>
               </div>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">Cancel</Button>
-              <Button type="submit" disabled={saving} className="flex-auto">{saving ? "Saving..." : "Save"}</Button>
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving} className="flex-auto">
+                {saving ? "Saving..." : "Save"}
+              </Button>
             </DrawerFooter>
           </form>
         </DrawerContent>

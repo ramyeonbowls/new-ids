@@ -57,13 +57,7 @@ function collectPlaceholder(node: React.ReactNode): string | undefined {
   return placeholder
 }
 
-function Select({
-  value,
-  onValueChange,
-  disabled,
-  children,
-  className,
-}: SelectProps) {
+function Select({ value, onValueChange, disabled, children, className }: SelectProps) {
   const options: ComboboxOption[] = []
   collectOptions(children, options)
   const placeholder = collectPlaceholder(children) ?? "Select value"
@@ -118,7 +112,14 @@ function SelectValue({ placeholder }: { placeholder?: string; className?: string
   return <>{placeholder ?? null}</>
 }
 
-function SelectTrigger({ children }: { children?: React.ReactNode; className?: string; size?: "sm" | "default"; [key: string]: unknown }) {
+function SelectTrigger({
+  children,
+}: {
+  children?: React.ReactNode
+  className?: string
+  size?: "sm" | "default"
+  [key: string]: unknown
+}) {
   return <>{children}</>
 }
 

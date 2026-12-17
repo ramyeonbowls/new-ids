@@ -50,7 +50,7 @@ export function AccountTypePage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchDraft, setSearchDraft] = useState("")
-  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 })
   const [sorting, setSorting] = useState<SortingState>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editing, setEditing] = useState<Row | null>(null)
@@ -290,12 +290,7 @@ export function AccountTypePage() {
                   ["at_retained_earning_flag", "Retained Earning Flag"],
                   ["at_balance_forward_flag", "Balance Forward Flag"],
                 ].map(([name, label]) => (
-                  <YnSwitch
-                    key={name}
-                    label={label}
-                    value={values[name]}
-                    onChange={(value) => setField(name, value)}
-                  />
+                  <YnSwitch key={name} label={label} value={values[name]} onChange={(value) => setField(name, value)} />
                 ))}
               </FieldGroup>
             </div>

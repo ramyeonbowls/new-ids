@@ -123,7 +123,7 @@ export function ServerDataTable<T extends { id: string }>({
             <div className="w-18 [&_[data-slot=input-group]]:w-18">
               <OptionCombobox
                 value={String(pagination.pageSize)}
-                options={[10, 25, 50, 100].map((pageSize) => ({
+                options={[5, 10, 25, 50, 100].map((pageSize) => ({
                   value: String(pageSize),
                   label: String(pageSize),
                 }))}
@@ -131,7 +131,7 @@ export function ServerDataTable<T extends { id: string }>({
                 onChange={(value) => {
                   if (!value) return
                   const nextPageSize = Number(value)
-                  if (![10, 25, 50, 100].includes(nextPageSize)) return
+                  if (![5, 10, 25, 50, 100].includes(nextPageSize)) return
                   table.setPageIndex(0)
                   table.setPageSize(nextPageSize)
                 }}

@@ -41,13 +41,7 @@ function parseDate(value?: string | Date | null) {
   return Number.isNaN(date.getTime()) ? undefined : date
 }
 
-export function DatePicker({
-  value,
-  onChange,
-  placeholder = "Pick a date",
-  id,
-  disabled,
-}: DatePickerProps) {
+export function DatePicker({ value, onChange, placeholder = "Pick a date", id, disabled }: DatePickerProps) {
   const date = parseDate(value)
   const [open, setOpen] = React.useState(false)
 

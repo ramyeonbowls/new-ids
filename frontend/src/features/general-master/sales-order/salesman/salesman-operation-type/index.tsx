@@ -5,14 +5,27 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
-import { createMasterData, deleteMasterData, exportMasterData, listMasterData, updateMasterData } from "@/lib/master-data"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = {
   id: string
@@ -32,7 +45,7 @@ export function SalesmanOperationTypePage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
   const [searchDraft, setSearchDraft] = useState("")
-  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 })
   const [sorting, setSorting] = useState<SortingState>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editing, setEditing] = useState<Row | null>(null)
@@ -78,44 +91,62 @@ export function SalesmanOperationTypePage() {
     setDrawerOpen(true)
   }, [])
 
-  const removeRecord = useCallback(async (record: Row) => {
-    if (!(await confirmDelete("Delete salesman operation type?", `${record.sopt_code} will be permanently deleted. This action cannot be undone.`))) return
-    try {
-      await deleteMasterData("salesman-operation-types", record.id)
-      toast.add({ title: "Salesman operation type deleted", type: "success" })
-      await load()
-    } catch (cause) {
-      toast.add({
-        title: "Could not delete salesman operation type",
-        description: cause instanceof Error ? cause.message : "Please try again.",
-        type: "error",
-      })
-    }
-  }, [load])
+  const removeRecord = useCallback(
+    async (record: Row) => {
+      if (
+        !(await confirmDelete(
+          "Delete salesman operation type?",
+          `${record.sopt_code} will be permanently deleted. This action cannot be undone.`,
+        ))
+      )
+        return
+      try {
+        await deleteMasterData("salesman-operation-types", record.id)
+        toast.add({ title: "Salesman operation type deleted", type: "success" })
+        await load()
+      } catch (cause) {
+        toast.add({
+          title: "Could not delete salesman operation type",
+          description: cause instanceof Error ? cause.message : "Please try again.",
+          type: "error",
+        })
+      }
+    },
+    [load],
+  )
 
   const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
-  const columns = useMemo(() => [
-    columnHelper.accessor("sopt_code", {
-      header: "Operation Type Code",
-      cell: (info) => <span className="font-medium">{info.getValue()}</span>,
-    }),
-    columnHelper.accessor("sopt_desc", { header: "Description" }),
-    columnHelper.display({
-      id: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
-            <EllipsisIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => openDrawer(row.original)}><PencilIcon />Edit</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}><Trash2Icon />Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ),
-    }),
-  ], [columnHelper, openDrawer, removeRecord])
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("sopt_code", {
+        header: "Operation Type Code",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("sopt_desc", { header: "Description" }),
+      columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => openDrawer(row.original)}>
+                <PencilIcon />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}>
+                <Trash2Icon />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      }),
+    ],
+    [columnHelper, openDrawer, removeRecord],
+  )
 
   function setField(name: string, value: unknown) {
     setValues((current) => ({ ...current, [name]: value }))
@@ -127,7 +158,10 @@ export function SalesmanOperationTypePage() {
     try {
       if (editing) await updateMasterData("salesman-operation-types", editing.id, values)
       else await createMasterData("salesman-operation-types", values)
-      toast.add({ title: editing ? "Salesman operation type updated" : "Salesman operation type created", type: "success" })
+      toast.add({
+        title: editing ? "Salesman operation type updated" : "Salesman operation type created",
+        type: "success",
+      })
       setDrawerOpen(false)
       await load()
     } catch (cause) {
@@ -163,10 +197,22 @@ export function SalesmanOperationTypePage() {
           <p className="text-sm text-muted-foreground">Manage salesman operation type codes and descriptions.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "salesman-operation-types.xlsx")}><FileDownIcon />Template</Button>
+          <Button
+            variant="outline"
+            onClick={() => void downloadExcelTemplate(excelColumns, "salesman-operation-types.xlsx")}
+          >
+            <FileDownIcon />
+            Template
+          </Button>
           <ImportExcelDialog endpoint="salesman-operation-types" title="Salesman Operation Types" onImported={load} />
-          <Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button>
-          <Button onClick={() => openDrawer()}><PlusIcon />Add operation type</Button>
+          <Button variant="outline" onClick={() => void exportRows()}>
+            <DownloadIcon />
+            Export
+          </Button>
+          <Button onClick={() => openDrawer()}>
+            <PlusIcon />
+            Add operation type
+          </Button>
         </div>
       </div>
 
@@ -186,7 +232,15 @@ export function SalesmanOperationTypePage() {
             className="pl-9"
           />
         </div>
-        <Button variant="outline" onClick={() => { setPagination((current) => ({ ...current, pageIndex: 0 })); setSearch(searchDraft) }}>Search</Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
       </div>
 
       <ServerDataTable
@@ -212,19 +266,34 @@ export function SalesmanOperationTypePage() {
               <FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="sopt_code">Operation Type Code *</FieldLabel>
-                  <Input id="sopt_code" value={String(values.sopt_code ?? "")} onChange={(event) => setField("sopt_code", event.target.value)} maxLength={5} required />
+                  <Input
+                    id="sopt_code"
+                    value={String(values.sopt_code ?? "")}
+                    onChange={(event) => setField("sopt_code", event.target.value)}
+                    maxLength={5}
+                    required
+                  />
                   <FieldDescription>Unique code. Maximum 5 characters.</FieldDescription>
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="sopt_desc">Description</FieldLabel>
-                  <Input id="sopt_desc" value={String(values.sopt_desc ?? "")} onChange={(event) => setField("sopt_desc", event.target.value)} maxLength={30} />
+                  <Input
+                    id="sopt_desc"
+                    value={String(values.sopt_desc ?? "")}
+                    onChange={(event) => setField("sopt_desc", event.target.value)}
+                    maxLength={30}
+                  />
                   <FieldDescription>Maximum 30 characters.</FieldDescription>
                 </Field>
               </FieldGroup>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">Cancel</Button>
-              <Button type="submit" disabled={saving} className="flex-auto">{saving ? "Saving..." : "Save"}</Button>
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving} className="flex-auto">
+                {saving ? "Saving..." : "Save"}
+              </Button>
             </DrawerFooter>
           </form>
         </DrawerContent>
