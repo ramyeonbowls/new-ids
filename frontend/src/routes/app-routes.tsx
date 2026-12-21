@@ -9,6 +9,7 @@ import {BranchPage} from "@/routes/lazy-pages"
 import {CustomerTitlePage} from "@/routes/lazy-pages"
 import {PriceTypePage} from "@/routes/lazy-pages"
 import {ModelProductPage} from "@/routes/lazy-pages"
+import {UOMMasterPage} from "@/routes/lazy-pages"
 import {ProductHierarchyLevel1Page} from "@/routes/lazy-pages"
 import {ProductHierarchyLevel2Page} from "@/routes/lazy-pages"
 import {ProductHierarchyLevel3Page} from "@/routes/lazy-pages"
@@ -718,6 +719,14 @@ export function AppRoutes({ user }: { user: User }) {
               element={
                 <Suspense fallback={<p role="status">Loading Model Product...</p>}>
                   <ModelProductPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/product-master/uom-masters"
+              element={
+                <Suspense fallback={<p role="status">Loading UOM Master...</p>}>
+                  <UOMMasterPage />
                 </Suspense>
               }
             />

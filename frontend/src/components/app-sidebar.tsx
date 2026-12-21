@@ -224,6 +224,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     children: [
       { title: "Model Product", url: "/product-master/model-products", icon: Layers3Icon },
       { title: "Price Type", url: "/product-master/price-types", icon: BadgeDollarSignIcon },
+      { title: "UOM Master", url: "/product-master/uom-masters", icon: RulerIcon },
       {
         title: "Product Hierarchy",
         defaultOpen: pathname.startsWith("/product-master/product-hierarchy"),

@@ -120,7 +120,7 @@ export function ServerDataTable<T extends { id: string }>({
         <div className="flex flex-wrap items-center gap-3 sm:justify-end">
           <div className="flex items-center gap-2">
             <span className="text-xs whitespace-nowrap text-muted-foreground">Rows per page</span>
-            <div className="w-18 [&_[data-slot=input-group]]:w-18">
+            <div className="max-h-8 w-18 [&_[data-slot=input-group]]:w-18">
               <OptionCombobox
                 value={String(pagination.pageSize)}
                 options={[5, 10, 25, 50, 100].map((pageSize) => ({

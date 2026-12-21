@@ -35,6 +35,7 @@ use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel7Contr
 use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel8Controller;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel9Controller;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLineController;
+use App\Http\Controllers\GeneralMaster\ProductMaster\UOMMasterController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerBeatController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerCategoryController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerClassificationController;
@@ -114,6 +115,7 @@ Route::middleware('auth:api')->group(function (): void {
         'customer-tops' => CustomerTopController::class,
         'price-types' => PriceTypeController::class,
         'product-models' => ModelProductController::class,
+        'uom-masters' => UOMMasterController::class,
         'product-hierarchy-level1' => ProductHierarchyLineController::class,
         'product-hierarchy-level2' => ProductHierarchyLevel2Controller::class,
         'product-hierarchy-level3' => ProductHierarchyLevel3Controller::class,
@@ -193,6 +195,7 @@ Route::middleware('auth:api')->group(function (): void {
             'web-menus',
             'user-group-acls',
             'product-models',
+            'uom-masters',
             'product-hierarchy-level1',
             'product-hierarchy-level2',
             'product-hierarchy-level3',

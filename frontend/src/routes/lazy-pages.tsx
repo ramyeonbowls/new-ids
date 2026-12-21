@@ -22,6 +22,11 @@ const ModelProductPage = lazy(() =>
     default: module.ModelProductPage,
   })),
 )
+const UOMMasterPage = lazy(() =>
+  import("@/features/general-master/product-master/uom-master").then((module) => ({
+    default: module.UOMMasterPage,
+  })),
+)
 const ProductHierarchyLevel1Page = lazy(() =>
   import("@/features/general-master/product-master/product-hierarchy-level1").then((module) => ({
     default: module.ProductHierarchyLevel1Page,
@@ -317,6 +322,7 @@ export {
   CustomerTitlePage,
   PriceTypePage,
   ModelProductPage,
+  UOMMasterPage,
   ProductHierarchyLevel1Page,
   ProductHierarchyLevel2Page,
   ProductHierarchyLevel3Page,

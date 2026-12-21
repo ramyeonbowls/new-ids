@@ -9,6 +9,7 @@ export function getPageTitle(pathname: string): string {
     "/sales-order/customer/customer-titles": "Customer Title",
     "/product-master/price-types": "Price Type",
     "/product-master/model-products": "Model Product",
+    "/product-master/uom-masters": "UOM Master",
     "/sales-order/employee/employee-levels": "Employee Level",
     "/sales-order/employee/employees": "Employee Master",
     "/sales-order/salesman/shipping-zones": "Shipping Zone",
