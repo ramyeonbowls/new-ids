@@ -163,7 +163,7 @@ class OrderTypeController extends ServerMasterController
         ]);
     }
 
-    public function destroy(string $id): JsonResponse
+    public function destroy(Request $request, string $id): JsonResponse
     {
         $record = $this->modelClass::query()->findOrFail($id);
         OrderTypeCf::query()->where('otc_order_type', $record->ot_order_type)->delete();

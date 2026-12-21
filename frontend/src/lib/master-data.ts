@@ -1,4 +1,5 @@
 import { queryClient } from "@/lib/query-client"
+import { notifyAction, notifyValidation } from "@/lib/action-notifications"
 
 const TOKEN_KEY = "ids.auth.token"
 
@@ -28,6 +29,17 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   })
   const data = await response.json().catch(() => null)
   if (!response.ok) {
+    if (typeof data === "object" && data !== null && "errors" in data) {
+      notifyValidation(data.errors)
+    } else {
+      notifyAction(
+        "error",
+        "Action failed",
+        typeof data === "object" && data !== null && "message" in data && typeof data.message === "string"
+          ? data.message
+          : "Request failed.",
+      )
+    }
     throw new Error(
       typeof data === "object" && data !== null && "message" in data && typeof data.message === "string"
         ? data.message
@@ -80,5 +92,7 @@ export function importMasterData(path: string, rows: Record<string, unknown>) {
 }
 
 export function exportMasterData<T>(path: string) {
-  return request<{ data: T[] }>(`/api/${path}/export`)
+  return request<{ data: T[] }>(`/api/${path}/export`).then((result) => {
+    return result
+  })
 }

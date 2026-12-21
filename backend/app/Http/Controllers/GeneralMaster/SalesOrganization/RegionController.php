@@ -96,7 +96,7 @@ class RegionController extends Controller
             ]);
             if ($validator->fails()) {
                 return response()->json([
-                    'message' => "Invalid data in row ".($index + 2),
+                    'message' => 'Invalid data in row '.($index + 2),
                     'errors' => $validator->errors(),
                 ], 422);
             }

@@ -100,7 +100,7 @@ class WarehouseSecurityController extends Controller
         return response()->json(['data' => $record->fresh()], 200);
     }
 
-    public function destroy(string $id): JsonResponse
+    public function destroy(Request $request, string $id): JsonResponse
     {
         WarehouseSecurity::query()->findOrFail($id)->delete();
 

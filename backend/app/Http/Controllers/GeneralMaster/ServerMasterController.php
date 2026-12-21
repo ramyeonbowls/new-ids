@@ -71,7 +71,7 @@ abstract class ServerMasterController extends Controller
         return response()->json(['data' => $record->fresh()]);
     }
 
-    public function destroy(string $id): JsonResponse
+    public function destroy(Request $request, string $id): JsonResponse
     {
         $record = $this->modelClass::query()->findOrFail($id);
         $record->delete();
@@ -109,7 +109,7 @@ abstract class ServerMasterController extends Controller
         return response()->json(['imported' => $imported]);
     }
 
-    public function export(): JsonResponse
+    public function export(Request $request): JsonResponse
     {
         $rows = $this->modelClass::query()
             ->orderBy($this->uniqueKey[0])

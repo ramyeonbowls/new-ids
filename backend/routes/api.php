@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GeneralMaster\AP\APInvoiceTypeController;
 use App\Http\Controllers\GeneralMaster\AP\APTypeController;
@@ -82,6 +83,7 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:lo
 
 Route::middleware('auth:api')->group(function (): void {
     Route::get('/user', [AuthController::class, 'user']);
+    Route::get('/activity-logs', [ActivityLogController::class, 'index']);
     Route::get('/warehouse-securities/users', [WarehouseSecurityController::class, 'users']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/user-master-groups', [UserMasterGroupController::class, 'store']);

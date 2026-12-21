@@ -116,7 +116,7 @@ class EntityController extends Controller
             $validator = Validator::make($row, self::RULES);
             if ($validator->fails()) {
                 return response()->json([
-                    'message' => "Invalid data in row ".($index + 2),
+                    'message' => 'Invalid data in row '.($index + 2),
                     'errors' => $validator->errors(),
                 ], 422);
             }

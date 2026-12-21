@@ -10,6 +10,7 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/s
 import { ApiError, getUser, login, logout, type User } from "@/lib/auth"
 import { AppRoutes } from "@/routes/app-routes"
 import { getPageTitle } from "@/routes/page-meta"
+import { notifyAction } from "@/lib/action-notifications"
 
 const TOKEN_KEY = "ids.auth.token"
 
@@ -59,14 +60,24 @@ function App() {
   }, [retry])
 
   async function handleLogin(email: string, password: string) {
-    const { token, user } = await login(email, password)
     try {
-      sessionStorage.setItem(TOKEN_KEY, token)
-    } catch {
-      await logout(token)
-      throw new Error("Session storage is unavailable in this browser.")
+      const { token, user } = await login(email, password)
+      try {
+        sessionStorage.setItem(TOKEN_KEY, token)
+      } catch {
+        await logout(token)
+        throw new Error("Session storage is unavailable in this browser.")
+      }
+      setAuth({ status: "signed-in", token, user })
+      notifyAction("success", "Signed in", `Welcome, ${user.name}.`)
+    } catch (error) {
+      notifyAction(
+        "error",
+        "Sign in failed",
+        error instanceof Error ? error.message : "Please check your credentials.",
+      )
+      throw error
     }
-    setAuth({ status: "signed-in", token, user })
   }
 
   async function handleLogout() {
@@ -81,8 +92,14 @@ function App() {
       }
       sessionStorage.removeItem(TOKEN_KEY)
       setAuth({ status: "signed-out" })
+      notifyAction("success", "Signed out", "Your session has ended.")
     } catch (error) {
       setLogoutError(error instanceof Error ? error.message : "Could not sign out. Please try again.")
+      notifyAction(
+        "error",
+        "Sign out failed",
+        error instanceof Error ? error.message : "Could not sign out. Please try again.",
+      )
     } finally {
       setLoggingOut(false)
     }
