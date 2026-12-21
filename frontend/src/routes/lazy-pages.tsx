@@ -237,6 +237,11 @@ const WarehouseMasterPage = lazy(() =>
     default: module.WarehouseMasterPage,
   })),
 )
+const WarehouseSecurityPage = lazy(() =>
+  import("@/features/general-master/inventory/warehouse-security").then((module) => ({
+    default: module.WarehouseSecurityPage,
+  })),
+)
 const MasterTaxPage = lazy(() =>
   import("@/features/general-master/tax/master-tax").then((module) => ({ default: module.MasterTaxPage })),
 )
@@ -355,6 +360,7 @@ export {
   InventoryTransferTypePage,
   WarehouseTypePage,
   WarehouseMasterPage,
+  WarehouseSecurityPage,
   MasterTaxPage,
   MasterUnitTaxPage,
   AccountTypePage,

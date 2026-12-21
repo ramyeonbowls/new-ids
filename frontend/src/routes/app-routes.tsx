@@ -52,6 +52,7 @@ import {InventoryTransactionTypePage} from "@/routes/lazy-pages"
 import {InventoryTransferTypePage} from "@/routes/lazy-pages"
 import {WarehouseTypePage} from "@/routes/lazy-pages"
 import {WarehouseMasterPage} from "@/routes/lazy-pages"
+import {WarehouseSecurityPage} from "@/routes/lazy-pages"
 import {MasterTaxPage} from "@/routes/lazy-pages"
 import {MasterUnitTaxPage} from "@/routes/lazy-pages"
 import {AccountTypePage} from "@/routes/lazy-pages"
@@ -541,6 +542,14 @@ export function AppRoutes({ user }: { user: User }) {
               element={
                 <Suspense fallback={<p role="status">Loading Warehouse Master...</p>}>
                   <WarehouseMasterPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/inventory-master/warehouse-securities"
+              element={
+                <Suspense fallback={<p role="status">Loading Warehouse Security...</p>}>
+                  <WarehouseSecurityPage />
                 </Suspense>
               }
             />

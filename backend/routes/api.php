@@ -17,6 +17,7 @@ use App\Http\Controllers\GeneralMaster\GL\SystemUsageController;
 use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransactionTypeController;
 use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransferTypeController;
 use App\Http\Controllers\GeneralMaster\Inventory\WarehouseMasterController;
+use App\Http\Controllers\GeneralMaster\Inventory\WarehouseSecurityController;
 use App\Http\Controllers\GeneralMaster\Inventory\WarehouseTypeController;
 use App\Http\Controllers\GeneralMaster\PO\PurchaseOrderTypeController;
 use App\Http\Controllers\GeneralMaster\PO\PurchaseRequisitionTypeController;
@@ -80,6 +81,7 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:lo
 
 Route::middleware('auth:api')->group(function (): void {
     Route::get('/user', [AuthController::class, 'user']);
+    Route::get('/warehouse-securities/users', [WarehouseSecurityController::class, 'users']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/user-master-groups', [UserMasterGroupController::class, 'store']);
     Route::get('/user-master-groups/menus', [UserMasterGroupController::class, 'menus']);
@@ -139,6 +141,7 @@ Route::middleware('auth:api')->group(function (): void {
         'inventory-transfer-types' => InventoryTransferTypeController::class,
         'warehouse-types' => WarehouseTypeController::class,
         'warehouse-masters' => WarehouseMasterController::class,
+        'warehouse-securities' => WarehouseSecurityController::class,
         'gl-account-types' => AccountTypeController::class,
         'gl-system-usages' => SystemUsageController::class,
         'gl-master-coa' => MasterCOAController::class,
@@ -217,6 +220,7 @@ Route::middleware('auth:api')->group(function (): void {
             'inventory-transfer-types',
             'warehouse-types',
             'warehouse-masters',
+            'warehouse-securities',
             'gl-account-types',
             'gl-system-usages',
             'gl-master-coa',
@@ -244,6 +248,8 @@ Route::middleware('auth:api')->group(function (): void {
         Route::post("/{$path}/import", [$controller, 'import']);
         Route::get("/{$path}/export", [$controller, 'export']);
     }
+
+    Route::get('/warehouse-securities/warehouses', [WarehouseSecurityController::class, 'warehouses']);
 
     Route::get('/so-order-types/{id}/customer-types', [OrderTypeController::class, 'customerTypes']);
 });

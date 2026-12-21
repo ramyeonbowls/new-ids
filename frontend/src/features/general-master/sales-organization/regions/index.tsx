@@ -269,7 +269,7 @@ export function RegionPage() {
         onSortingChange={setSorting}
       />
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
-        <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
+        <DrawerContent className="!w-full !max-w-full sm:!w-[70vw] sm:!max-w-[70vw] flex h-full flex-col">
           <DrawerHeader className="border-b px-4 py-2">
             <DrawerTitle>{editing ? "Edit Region" : "Create Region"}</DrawerTitle>
             <DrawerDescription>Configure the region code and display information.</DrawerDescription>
@@ -334,11 +334,11 @@ export function RegionPage() {
                 </section>
               </div>
             </div>
-            <DrawerFooter className="border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
+            <DrawerFooter className="flex-row border-t px-4 py-2">
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
                 Cancel
               </Button>
-              <Button type="submit" disabled={saveMutation.isPending}>
+              <Button type="submit" disabled={saveMutation.isPending} className="flex-auto">
                 {saveMutation.isPending ? "Saving..." : "Save"}
               </Button>
             </DrawerFooter>

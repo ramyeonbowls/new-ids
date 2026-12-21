@@ -217,7 +217,7 @@ export function SIMTypePage() {
         onSortingChange={setSorting}
       />
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
-        <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
+        <DrawerContent className="!w-full !max-w-full sm:!w-[70vw] sm:!max-w-[70vw] flex h-full flex-col">
           <DrawerHeader className="border-b px-4 py-2">
             <DrawerTitle>{editing ? "Edit SIM Type" : "Create SIM Type"}</DrawerTitle>
             <DrawerDescription>Enter the SIM type fields below.</DrawerDescription>

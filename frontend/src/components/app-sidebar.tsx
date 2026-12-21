@@ -214,6 +214,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
       { title: "Inventory Transfer Type", url: "/inventory-master/inventory-transfer-types", icon: Layers3Icon },
       { title: "Warehouse Type", url: "/inventory-master/warehouse-types", icon: StoreIcon },
       { title: "Warehouse Master", url: "/inventory-master/warehouse-masters", icon: Building2Icon },
+      { title: "Warehouse Security", url: "/inventory-master/warehouse-securities", icon: Building2Icon },
     ],
   }
 

@@ -313,7 +313,7 @@ export function CustomerTypeLevel4Page() {
         onSortingChange={setSorting}
       />
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} swipeDirection="right">
-        <DrawerContent className="!w-full !max-w-full sm:!w-[50vw] sm:!max-w-[50vw] flex h-full flex-col">
+        <DrawerContent className="!w-full !max-w-full sm:!w-[70vw] sm:!max-w-[70vw] flex h-full flex-col">
           <DrawerHeader className="border-b px-4 py-2">
             <DrawerTitle>{editing ? "Edit Level 4 Type" : "Create Level 4 Type"}</DrawerTitle>
             <DrawerDescription>Enter level 4 customer type fields.</DrawerDescription>

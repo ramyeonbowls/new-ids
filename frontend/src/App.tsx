@@ -178,6 +178,13 @@ function App() {
                 <span className="hidden text-muted-foreground sm:inline">GL Master</span>
                 <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
               </>
+            ) : pathname.startsWith("/inventory-master") ? (
+              <>
+                <span className="hidden text-muted-foreground sm:inline">General Master</span>
+                <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+                <span className="hidden text-muted-foreground sm:inline">Inventory Master</span>
+                <ChevronRightIcon className="hidden size-3.5 text-muted-foreground sm:block" />
+              </>
             ) : pathname.startsWith("/cb-master") ? (
               <>
                 <span className="hidden text-muted-foreground sm:inline">General Master</span>
