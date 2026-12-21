@@ -18,6 +18,8 @@ use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransactionTypeControl
 use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransferTypeController;
 use App\Http\Controllers\GeneralMaster\Inventory\WarehouseMasterController;
 use App\Http\Controllers\GeneralMaster\Inventory\WarehouseTypeController;
+use App\Http\Controllers\GeneralMaster\PO\PurchaseOrderTypeController;
+use App\Http\Controllers\GeneralMaster\PO\PurchaseRequisitionTypeController;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ModelProductController;
 use App\Http\Controllers\GeneralMaster\ProductMaster\PriceTypeController;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel10Controller;
@@ -147,6 +149,8 @@ Route::middleware('auth:api')->group(function (): void {
         'so-invoice-types' => InvoiceTypeController::class,
         'so-order-types' => OrderTypeController::class,
         'so-reasons' => ReasonOfCancellationController::class,
+        'po-purchase-order-types' => PurchaseOrderTypeController::class,
+        'po-purchase-requisition-types' => PurchaseRequisitionTypeController::class,
         'ap-types' => APTypeController::class,
         'ap-invoice-types' => APInvoiceTypeController::class,
         'cb-bank-groups' => BankGroupController::class,
@@ -223,6 +227,8 @@ Route::middleware('auth:api')->group(function (): void {
             'so-invoice-types',
             'so-order-types',
             'so-reasons',
+            'po-purchase-order-types',
+            'po-purchase-requisition-types',
             'ap-types',
             'ap-invoice-types',
             'cb-bank-groups',

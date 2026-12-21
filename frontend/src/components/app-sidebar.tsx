@@ -286,6 +286,15 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     ],
   }
 
+  const poMaster: MenuBranch = {
+    title: "PO Master",
+    defaultOpen: pathname.startsWith("/po-master"),
+    children: [
+      { title: "Purchase Order Type", url: "/po-master/purchase-order-types", icon: ReceiptTextIcon },
+      { title: "Purchase Requisition Type", url: "/po-master/purchase-requisition-types", icon: ReceiptTextIcon },
+    ],
+  }
+
   const cbMaster: MenuBranch = {
     title: "CB Master",
     defaultOpen: pathname.startsWith("/cb-master"),
@@ -347,6 +356,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
             <NavigationBranch item={glMaster} pathname={pathname} />
             <NavigationBranch item={soMaster} pathname={pathname} />
             <NavigationBranch item={apMaster} pathname={pathname} />
+            <NavigationBranch item={poMaster} pathname={pathname} />
             <NavigationBranch item={cbMaster} pathname={pathname} />
           </SidebarMenu>
         </SidebarGroup>
