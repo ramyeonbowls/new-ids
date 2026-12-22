@@ -5,7 +5,6 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   Drawer,
   DrawerContent,
@@ -21,6 +20,7 @@ import { YnSwitch } from "@/components/ui/yn-switch"
 import { DcSwitch } from "@/components/ui/dc-switch"
 import { OptionCombobox } from "@/components/ui/option-combobox"
 import { Switch } from "@/components/ui/switch"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
@@ -348,20 +348,48 @@ export function SalesOrderTypePage() {
     setValues((current) => ({ ...current, [name]: value }))
   }
 
-  function toggleCustomerType(code: string, checked: boolean) {
-    setSelectedCustomerTypes((current) =>
-      checked ? [...new Set([...current, code])] : current.filter((item) => item !== code),
-    )
-    if (checked) {
-      setCustomerFlags((current) =>
-        current[code]
-          ? current
-          : {
-              ...current,
-              [code]: { appr: "N", ship: "N", pod: "N", invoice: "N" },
-            },
-      )
-    }
+  function addCustomerTypeRow() {
+    setSelectedCustomerTypes((current) => [...current, ""])
+  }
+
+  function changeCustomerTypeRow(index: number, code: string) {
+    setSelectedCustomerTypes((current) => {
+      const next = [...current]
+      const previousCode = next[index]
+      next[index] = code
+      if (previousCode && previousCode !== code) {
+        setCustomerFlags((currentFlags) => {
+          const nextFlags = { ...currentFlags }
+          delete nextFlags[previousCode]
+          return nextFlags
+        })
+      }
+      if (code) {
+        setCustomerFlags((currentFlags) =>
+          currentFlags[code]
+            ? currentFlags
+            : {
+                ...currentFlags,
+                [code]: { appr: "N", ship: "N", pod: "N", invoice: "N" },
+              },
+        )
+      }
+      return next
+    })
+  }
+
+  function removeCustomerTypeRow(index: number) {
+    setSelectedCustomerTypes((current) => {
+      const removedCode = current[index]
+      if (removedCode) {
+        setCustomerFlags((currentFlags) => {
+          const nextFlags = { ...currentFlags }
+          delete nextFlags[removedCode]
+          return nextFlags
+        })
+      }
+      return current.filter((_, rowIndex) => rowIndex !== index)
+    })
   }
 
   function setCustomerFlag(code: string, field: keyof CustomerFlag, checked: boolean) {
@@ -379,13 +407,33 @@ export function SalesOrderTypePage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (customerMode === "CUSTOMER_LEVEL") {
+      if (selectedCustomerTypes.some((code) => !code)) {
+        toast.add({
+          title: "Select all customer types",
+          description: "Every customer type row must select a value.",
+          type: "validation",
+        })
+        return
+      }
+      if (new Set(selectedCustomerTypes).size !== selectedCustomerTypes.length) {
+        toast.add({
+          title: "Duplicate customer type",
+          description: "Each customer type can only be selected once.",
+          type: "validation",
+        })
+        return
+      }
+    }
     setSaving(true)
     try {
       const payload = {
         ...values,
         ot_req_delivery_day: values.ot_rn_fnfp === "Y" ? values.ot_req_delivery_day : null,
         customer_mode: customerMode,
-        customer_types: customerMode === "CUSTOMER_LEVEL" ? selectedCustomerTypes : [],
+        customer_types: customerMode === "CUSTOMER_LEVEL"
+          ? [...new Set(selectedCustomerTypes.filter((code) => code))]
+          : [],
         customer_flags: customerMode === "CUSTOMER_LEVEL" ? customerFlags : {},
       }
       if (editing) await updateMasterData("so-order-types", editing.id, payload)
@@ -707,32 +755,57 @@ export function SalesOrderTypePage() {
                     </Field>
                     {customerMode === "CUSTOMER_LEVEL" ? (
                       <Field>
-                        <FieldLabel>Customer Types</FieldLabel>
-                        <FieldDescription>Select one or multiple customer types.</FieldDescription>
-                        <div className="flex max-h-64 flex-col gap-3 overflow-y-auto rounded-md border p-3">
-                          {customerOptions.map((customer) => {
-                            const selected = selectedCustomerTypes.includes(customer.value)
-                            const flags = customerFlags[customer.value] ?? {
-                              appr: "N",
-                              ship: "N",
-                              pod: "N",
-                              invoice: "N",
-                            }
-                            return (
-                              <div key={customer.value} className="flex flex-col gap-2 rounded-md border p-3">
-                                <label
-                                  htmlFor={`customer-type-${customer.value}`}
-                                  className="flex items-center gap-2 text-sm font-medium"
-                                >
-                                  <Checkbox
-                                    id={`customer-type-${customer.value}`}
-                                    checked={selected}
-                                    onCheckedChange={(checked) => toggleCustomerType(customer.value, checked === true)}
-                                  />
-                                  <span>{customer.label}</span>
-                                </label>
-                                {selected ? (
-                                  <div className="grid grid-cols-2 gap-2 pl-6 md:grid-cols-4">
+                        <div className="mb-3 flex items-center justify-between">
+                          <div>
+                            <FieldLabel>Customer Types</FieldLabel>
+                            <FieldDescription>Add one or multiple customer types.</FieldDescription>
+                          </div>
+                          <Button type="button" size="sm" variant="outline" onClick={addCustomerTypeRow}>
+                            <PlusIcon data-icon="inline-start" />
+                            Add customer type
+                          </Button>
+                        </div>
+                        <div className="overflow-auto rounded-md border">
+                          <Table>
+                            <TableHeader>
+                              <TableRow>
+                                <TableHead className="min-w-56">Customer Type</TableHead>
+                                <TableHead className="text-center">Approval</TableHead>
+                                <TableHead className="text-center">Shipment</TableHead>
+                                <TableHead className="text-center">POD</TableHead>
+                                <TableHead className="text-center">Invoice</TableHead>
+                                <TableHead className="w-16"></TableHead>
+                              </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                              {selectedCustomerTypes.length === 0 ? (
+                                <TableRow>
+                                  <TableCell colSpan={6} className="h-24 text-center">
+                                    <div className="flex flex-col gap-1 text-muted-foreground">
+                                      <span className="font-medium">No customer types added</span>
+                                      <span className="text-xs">Use Add customer type to create a detail row.</span>
+                                    </div>
+                                  </TableCell>
+                                </TableRow>
+                              ) : selectedCustomerTypes.map((code, index) => {
+                                const flags = customerFlags[code] ?? {
+                                  appr: "N",
+                                  ship: "N",
+                                  pod: "N",
+                                  invoice: "N",
+                                }
+                                return (
+                                  <TableRow key={`${code || "blank"}-${index}`}>
+                                    <TableCell>
+                                      <OptionCombobox
+                                        value={code}
+                                        options={customerOptions.filter(
+                                          (option) => option.value === code || !selectedCustomerTypes.includes(option.value),
+                                        )}
+                                        placeholder="Select customer type"
+                                        onChange={(value) => changeCustomerTypeRow(index, value)}
+                                      />
+                                    </TableCell>
                                     {(
                                       [
                                         ["appr", "Approval"],
@@ -741,26 +814,32 @@ export function SalesOrderTypePage() {
                                         ["invoice", "Invoice"],
                                       ] as const
                                     ).map(([field, label]) => (
-                                      <label
-                                        key={field}
-                                        htmlFor={`customer-${customer.value}-${field}`}
-                                        className="flex items-center gap-2 text-xs"
-                                      >
-                                        <Checkbox
-                                          id={`customer-${customer.value}-${field}`}
+                                      <TableCell key={field} className="text-center">
+                                        <Switch
+                                          aria-label={`${label} customer type row ${index + 1}`}
+                                          size="sm"
+                                          disabled={!code}
                                           checked={flags[field] === "Y"}
-                                          onCheckedChange={(checked) =>
-                                            setCustomerFlag(customer.value, field, checked === true)
-                                          }
+                                          onCheckedChange={(checked) => setCustomerFlag(code, field, checked)}
                                         />
-                                        <span>{label}</span>
-                                      </label>
+                                      </TableCell>
                                     ))}
-                                  </div>
-                                ) : null}
-                              </div>
-                            )
-                          })}
+                                    <TableCell>
+                                      <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon-sm"
+                                        aria-label="Remove customer type"
+                                        onClick={() => removeCustomerTypeRow(index)}
+                                      >
+                                        <Trash2Icon data-icon="inline" />
+                                      </Button>
+                                    </TableCell>
+                                  </TableRow>
+                                )
+                              })}
+                            </TableBody>
+                          </Table>
                         </div>
                       </Field>
                     ) : null}

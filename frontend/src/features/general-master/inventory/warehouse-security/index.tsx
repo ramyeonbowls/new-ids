@@ -4,7 +4,6 @@ import { DownloadIcon, EllipsisIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Ico
 
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -261,26 +260,6 @@ export function WarehouseSecurityPage() {
     }),
   ], [columnHelper, openDrawer, removeRecord])
 
-  function toggleWarehouse(warehouse: WarehouseOption, checked: boolean) {
-    const key = warehouseKey(warehouse)
-    setSelectedWarehouses((current) => checked
-      ? [...new Set([...current, key])]
-      : current.filter((item) => item !== key))
-    if (checked) {
-      setWarehouseFlags((current) => current[key] ? current : {
-        ...current,
-        [key]: {
-          ws_input_txn_allow: "N",
-          ws_transfer_txn_allow: "N",
-          ws_initial_physical: "Y",
-          ws_release_physical: "N",
-          ws_shipment_entry: "N",
-          ws_receipt_entry: "N",
-        },
-      })
-    }
-  }
-
   function setWarehouseFlag(key: string, field: keyof WarehouseFlag, checked: boolean) {
     setWarehouseFlags((current) => ({
       ...current,
@@ -296,6 +275,40 @@ export function WarehouseSecurityPage() {
     }))
   }
 
+  function addWarehouseRow() {
+    setSelectedWarehouses((current) => [...current, ""])
+  }
+
+  function changeWarehouseRow(index: number, key: string) {
+    setSelectedWarehouses((current) => {
+      const next = [...current]
+      const previousKey = next[index]
+      next[index] = key
+      if (previousKey && previousKey !== key) {
+        setWarehouseFlags((flags) => {
+          const nextFlags = { ...flags }
+          delete nextFlags[previousKey]
+          return nextFlags
+        })
+      }
+      return next
+    })
+  }
+
+  function removeWarehouseRow(index: number) {
+    setSelectedWarehouses((current) => {
+      const removedKey = current[index]
+      if (removedKey) {
+        setWarehouseFlags((flags) => {
+          const nextFlags = { ...flags }
+          delete nextFlags[removedKey]
+          return nextFlags
+        })
+      }
+      return current.filter((_, rowIndex) => rowIndex !== index)
+    })
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!userId) {
@@ -308,6 +321,15 @@ export function WarehouseSecurityPage() {
     }
     if (selectedWarehouses.length === 0) {
       toast.add({ title: "Select at least one warehouse", type: "error" })
+      return
+    }
+    const selectedKeys = selectedWarehouses.filter((key) => key)
+    if (new Set(selectedKeys).size !== selectedKeys.length) {
+      toast.add({ title: "Duplicate warehouse", description: "Each warehouse can only be selected once.", type: "validation" })
+      return
+    }
+    if (selectedWarehouses.some((key) => !key)) {
+      toast.add({ title: "Select all warehouses", description: "Every warehouse row must select a warehouse.", type: "validation" })
       return
     }
 
@@ -482,20 +504,34 @@ export function WarehouseSecurityPage() {
                 </div>
 
                 <Field>
-                  <FieldLabel>Warehouses *</FieldLabel>
-                  <FieldDescription>Select one or multiple warehouse Location ID 1/ID 2 pairs.</FieldDescription>
-                  <div className="max-h-72 overflow-auto rounded-md border">
+                  <div className="mb-3 flex items-center justify-between">
+                    <div>
+                      <FieldLabel>Warehouses *</FieldLabel>
+                      <FieldDescription>Add one or multiple warehouse Location ID 1/ID 2 pairs.</FieldDescription>
+                    </div>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled={!regionCode || !entityCode || !branchCode}
+                      onClick={addWarehouseRow}
+                    >
+                      <PlusIcon data-icon="inline-start" />
+                      Add warehouse
+                    </Button>
+                  </div>
+                  <div className="overflow-auto rounded-md border">
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead className="w-8 px-2"></TableHead>
-                          <TableHead className="min-w-44">WH Loc</TableHead>
+                          <TableHead className="min-w-56">WH Loc</TableHead>
                           <TableHead className="text-center">Input Txn Allow</TableHead>
                           <TableHead className="text-center">Transfer Txn Allow</TableHead>
                           <TableHead className="text-center">Initial Physical</TableHead>
                           <TableHead className="text-center">Release Physical</TableHead>
                           <TableHead className="text-center">Receipt Entry</TableHead>
                           <TableHead className="text-center">Shipment Entry</TableHead>
+                          <TableHead className="w-16"></TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -508,18 +544,17 @@ export function WarehouseSecurityPage() {
                               </div>
                             </TableCell>
                           </TableRow>
-                        ) : filteredWarehouses.length === 0 ? (
+                        ) : selectedWarehouses.length === 0 ? (
                           <TableRow>
                             <TableCell colSpan={8} className="h-24 text-center">
                               <div className="flex flex-col gap-1 text-muted-foreground">
-                                <span className="font-medium">No warehouses found</span>
-                                <span className="text-xs">No warehouse locations match the selected Region, Entity, and Branch.</span>
+                                <span className="font-medium">No warehouses added</span>
+                                <span className="text-xs">Use Add warehouse to create a detail row.</span>
                               </div>
                             </TableCell>
                           </TableRow>
-                        ) : filteredWarehouses.map((warehouse) => {
-                          const key = warehouseKey(warehouse)
-                          const selected = selectedWarehouses.includes(key)
+                        ) : selectedWarehouses.map((key, index) => {
+                          const warehouse = warehouses.find((item) => warehouseKey(item) === key)
                           const flags = warehouseFlags[key] ?? {
                             ws_input_txn_allow: "N",
                             ws_transfer_txn_allow: "N",
@@ -528,22 +563,24 @@ export function WarehouseSecurityPage() {
                             ws_shipment_entry: "N",
                             ws_receipt_entry: "N",
                           }
+                          const warehouseOptions = filteredWarehouses
+                            .filter((item) => {
+                              const itemKey = warehouseKey(item)
+                              return itemKey === key || !selectedWarehouses.includes(itemKey)
+                            })
+                            .map((item) => ({
+                              value: warehouseKey(item),
+                              label: `${item.wh_loc_id1}${item.wh_loc_id2 ? ` / ${item.wh_loc_id2}` : ""}${item.wh_loc_name ? ` - ${item.wh_loc_name}` : ""}`,
+                            }))
                           return (
-                            <TableRow key={key}>
-                              <TableCell className="px-2">
-                                <Checkbox
-                                  aria-label={`Select ${warehouse.wh_loc_id1} ${warehouse.wh_loc_id2}`}
-                                  checked={selected}
-                                  onCheckedChange={(checked) => toggleWarehouse(warehouse, checked === true)}
-                                />
-                              </TableCell>
+                            <TableRow key={`${key || "blank"}-${index}`}>
                               <TableCell>
-                                <div className="flex flex-col leading-tight">
-                                  <span className="font-medium">{warehouse.wh_loc_id1} {warehouse.wh_loc_id2}</span>
-                                  {warehouse.wh_loc_name ? (
-                                    <span className="max-w-44 truncate text-xs text-muted-foreground">{warehouse.wh_loc_name}</span>
-                                  ) : null}
-                                </div>
+                                <OptionCombobox
+                                  value={key}
+                                  options={warehouseOptions}
+                                  placeholder="Select warehouse"
+                                  onChange={(value) => changeWarehouseRow(index, value)}
+                                />
                               </TableCell>
                               {([
                                 ["ws_input_txn_allow", "Input Transaction"],
@@ -555,14 +592,19 @@ export function WarehouseSecurityPage() {
                               ] as const).map(([field, label]) => (
                                 <TableCell key={field} className="text-center">
                                   <Switch
-                                    aria-label={`${label} ${warehouse.wh_loc_id1}-${warehouse.wh_loc_id2}`}
+                                    aria-label={`${label} warehouse row ${index + 1}`}
                                     size="sm"
-                                    disabled={!selected}
+                                    disabled={!key || !warehouse}
                                     checked={flags[field] === "Y"}
                                     onCheckedChange={(checked) => setWarehouseFlag(key, field, checked)}
                                   />
                                 </TableCell>
                               ))}
+                              <TableCell>
+                                <Button type="button" variant="ghost" size="icon-sm" aria-label="Remove warehouse" onClick={() => removeWarehouseRow(index)}>
+                                  <Trash2Icon data-icon="inline" />
+                                </Button>
+                              </TableCell>
                             </TableRow>
                           )
                         })}

@@ -17,6 +17,7 @@ export function getPageTitle(pathname: string): string {
     "/sales-order/salesman/salesman-groups": "Salesman Group",
     "/sales-order/salesman/sim-types": "SIM Type",
     "/sales-order/salesman/salesman-operation-types": "Saleman Operation Type",
+    "/sales-order/salesman/salesman-masters": "Salesman Master",
     "/sales-order/vendor/vendor-types": "Vendor Type",
     "/sales-order/vendor/vendor-categories": "Vendor Category",
     "/sales-order/vendor/vendor-classifications": "Vendor Classification",

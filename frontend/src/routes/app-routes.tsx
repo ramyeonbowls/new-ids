@@ -45,6 +45,7 @@ import {SalesmanCategoryPage} from "@/routes/lazy-pages"
 import {SalesmanGroupPage} from "@/routes/lazy-pages"
 import {SIMTypePage} from "@/routes/lazy-pages"
 import {SalesmanOperationTypePage} from "@/routes/lazy-pages"
+import {SalesmanMasterPage} from "@/routes/lazy-pages"
 import {VendorTypePage} from "@/routes/lazy-pages"
 import {VendorCategoryPage} from "@/routes/lazy-pages"
 import {VendorClassificationPage} from "@/routes/lazy-pages"
@@ -455,6 +456,20 @@ export function AppRoutes({ user }: { user: User }) {
                   }
                 >
                   <SalesmanOperationTypePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/sales-order/salesman/salesman-masters"
+              element={
+                <Suspense
+                  fallback={
+                    <p role="status" className="text-sm text-muted-foreground">
+                      Loading Salesman Master...
+                    </p>
+                  }
+                >
+                  <SalesmanMasterPage />
                 </Suspense>
               }
             />

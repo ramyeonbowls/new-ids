@@ -202,6 +202,11 @@ const SalesmanOperationTypePage = lazy(() =>
     default: module.SalesmanOperationTypePage,
   })),
 )
+const SalesmanMasterPage = lazy(() =>
+  import("@/features/general-master/sales-order/salesman/salesman-master").then((module) => ({
+    default: module.SalesmanMasterPage,
+  })),
+)
 const VendorTypePage = lazy(() =>
   import("@/features/general-master/sales-order/vendor/vendor-type").then((module) => ({
     default: module.VendorTypePage,
@@ -358,6 +363,7 @@ export {
   SalesmanGroupPage,
   SIMTypePage,
   SalesmanOperationTypePage,
+  SalesmanMasterPage,
   VendorTypePage,
   VendorCategoryPage,
   VendorClassificationPage,

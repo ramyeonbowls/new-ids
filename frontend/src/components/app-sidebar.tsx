@@ -181,6 +181,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
       { title: "Salesman Group", url: "/sales-order/salesman/salesman-groups", icon: UsersRoundIcon },
       { title: "SIM Type", url: "/sales-order/salesman/sim-types", icon: CircleUserRoundIcon },
       { title: "Saleman Operation Type", url: "/sales-order/salesman/salesman-operation-types", icon: Layers3Icon },
+      { title: "Salesman Master", url: "/sales-order/salesman/salesman-masters", icon: CircleUserRoundIcon },
     ],
   }
 

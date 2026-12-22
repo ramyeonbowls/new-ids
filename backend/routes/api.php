@@ -60,6 +60,7 @@ use App\Http\Controllers\GeneralMaster\SalesOrder\Expedisi\ExpedisiMasterControl
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanCategoryController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanGroupController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanOperationTypeController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanMasterController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\ShippingZoneController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SIMTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorCategoryController;
@@ -137,6 +138,7 @@ Route::middleware('auth:api')->group(function (): void {
         'salesman-groups' => SalesmanGroupController::class,
         'sim-types' => SIMTypeController::class,
         'salesman-operation-types' => SalesmanOperationTypeController::class,
+        'salesman-masters' => SalesmanMasterController::class,
         'vendor-types' => VendorTypeController::class,
         'vendor-categories' => VendorCategoryController::class,
         'vendor-classifications' => VendorClassificationController::class,
@@ -217,6 +219,7 @@ Route::middleware('auth:api')->group(function (): void {
             'salesman-groups',
             'sim-types',
             'salesman-operation-types',
+            'salesman-masters',
             'vendor-types',
             'vendor-categories',
             'vendor-classifications',
@@ -254,6 +257,7 @@ Route::middleware('auth:api')->group(function (): void {
         Route::get("/{$path}/export", [$controller, 'export']);
     }
 
+    Route::get('/salesman-masters/options', [SalesmanMasterController::class, 'options']);
     Route::get('/warehouse-securities/warehouses', [WarehouseSecurityController::class, 'warehouses']);
 
     Route::get('/so-order-types/{id}/customer-types', [OrderTypeController::class, 'customerTypes']);

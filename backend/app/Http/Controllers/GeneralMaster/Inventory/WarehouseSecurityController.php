@@ -7,6 +7,7 @@ use App\Models\GeneralMaster\Inventory\WarehouseSecurity;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class WarehouseSecurityController extends Controller
 {
@@ -49,6 +50,7 @@ class WarehouseSecurityController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate($this->storeRules());
+        $this->assertUniqueWarehouses($validated['warehouses']);
         $records = [];
 
         DB::transaction(function () use (&$records, $validated, $request): void {
@@ -76,6 +78,7 @@ class WarehouseSecurityController extends Controller
     {
         $record = WarehouseSecurity::query()->findOrFail($id);
         $validated = $request->validate($this->storeRules());
+        $this->assertUniqueWarehouses($validated['warehouses']);
 
         DB::transaction(function () use ($record, $validated, $request): void {
             foreach ($validated['warehouses'] as $warehouse) {
@@ -147,6 +150,26 @@ class WarehouseSecurityController extends Controller
         ]);
 
         return response()->json(['data' => $rows]);
+    }
+
+    private function assertUniqueWarehouses(array $warehouses): void
+    {
+        $keys = array_map(
+            fn (array $warehouse): string => implode('|', [
+                $warehouse['ws_loc_region'],
+                $warehouse['ws_loc_entity'],
+                $warehouse['ws_loc_branch'],
+                $warehouse['ws_loc_id1'],
+                $warehouse['ws_loc_id2'],
+            ]),
+            $warehouses,
+        );
+
+        if (count($keys) !== count(array_unique($keys))) {
+            throw ValidationException::withMessages([
+                'warehouses' => ['Each warehouse can only be selected once.'],
+            ]);
+        }
     }
 
     private function storeRules(): array

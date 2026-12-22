@@ -76,7 +76,7 @@ class OrderTypeController extends ServerMasterController
         $payload = $request->validate(array_merge($this->rules, [
             'customer_mode' => ['required', 'string', 'in:CUSTOMER,CUSTOMER_LEVEL'],
             'customer_types' => ['nullable', 'array'],
-            'customer_types.*' => ['string', 'exists:gm_cust_type,ct_cust_type'],
+            'customer_types.*' => ['string', 'distinct', 'exists:gm_cust_type,ct_cust_type'],
             'customer_flags' => ['nullable', 'array'],
             'customer_flags.*.appr' => ['nullable', 'string', 'size:1', 'in:Y,N'],
             'customer_flags.*.ship' => ['nullable', 'string', 'size:1', 'in:Y,N'],
@@ -113,7 +113,7 @@ class OrderTypeController extends ServerMasterController
         $payload = $request->validate(array_merge($this->rules, [
             'customer_mode' => ['required', 'string', 'in:CUSTOMER,CUSTOMER_LEVEL'],
             'customer_types' => ['nullable', 'array'],
-            'customer_types.*' => ['string', 'exists:gm_cust_type,ct_cust_type'],
+            'customer_types.*' => ['string', 'distinct', 'exists:gm_cust_type,ct_cust_type'],
             'customer_flags' => ['nullable', 'array'],
             'customer_flags.*.appr' => ['nullable', 'string', 'size:1', 'in:Y,N'],
             'customer_flags.*.ship' => ['nullable', 'string', 'size:1', 'in:Y,N'],
