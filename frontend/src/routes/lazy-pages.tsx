@@ -314,6 +314,15 @@ const VoucherTypePage = lazy(() =>
 const CurrencyMasterPage = lazy(() =>
   import("@/features/general-master/cb/currency-master").then((module) => ({ default: module.CurrencyMasterPage })),
 )
+const POReturnTypePage = lazy(() =>
+  import("@/features/general-master/po/po-return-type").then((module) => ({ default: module.POReturnTypePage })),
+)
+const TaxTypePage = lazy(() =>
+  import("@/features/general-master/tax/tax-type").then((module) => ({ default: module.TaxTypePage })),
+)
+const VendorMasterPage = lazy(() =>
+  import("@/features/general-master/sales-order/vendor/vendor-master").then((module) => ({ default: module.VendorMasterPage })),
+)
 const UserMasterGroupPage = lazy(() =>
   import("@/features/general-master/user-master-group").then((module) => ({
     default: module.UserMasterGroupPage,
@@ -389,9 +398,12 @@ export {
   APInvoiceTypePage,
   PurchaseOrderTypePage,
   PurchaseRequisitionTypePage,
+  POReturnTypePage,
   BankGroupPage,
   BankTypePage,
   VoucherTypePage,
+  TaxTypePage,
+  VendorMasterPage,
   CurrencyMasterPage,
   UserMasterGroupPage,
 }

@@ -2,7 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -10,14 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('im_prd_level8', function (Blueprint $t): void {
-            $t->uuid('id')->primary()->default(DB::raw('gen_random_uuid()'));
+            $t->uuid('id')->primary();
             $cols = ['pl8_line_code', 'pl8_level2_code', 'pl8_level3_code', 'pl8_level4_code', 'pl8_level5_code', 'pl8_level6_code', 'pl8_level7_code', 'pl8_level8_code'];
             foreach ($cols as $c) {
                 $t->string($c, 16);
             } foreach (['pl8_desc', 'pl8_long_desc', 'pl8_competitor'] as $c) {
                 $t->string($c, 255)->nullable();
             } $t->unique($cols, 'uq_im_prd_level8_code');
-            $t->foreign(array_slice($cols, 0, 7))->references(['pl7_line_code', 'pl7_level2_code', 'pl7_level3_code', 'pl7_level4_code', 'pl7_level5_code', 'pl7_level6_code', 'pl7_level7_code'])->on('im_prd_level7');
+            $t->foreign(array_slice($cols, 0, 7), 'fk_im_prd_level8_l7')->references(['pl7_line_code', 'pl7_level2_code', 'pl7_level3_code', 'pl7_level4_code', 'pl7_level5_code', 'pl7_level6_code', 'pl7_level7_code'])->on('im_prd_level7');
             $t->foreignId('created_by')->constrained('users');
             $t->foreignId('updated_by')->nullable()->constrained('users');
             $t->timestampsTz();

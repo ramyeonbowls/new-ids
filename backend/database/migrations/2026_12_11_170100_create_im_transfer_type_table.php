@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('itt_wh_to', 7)->nullable();
             $table->string('itt_ship_flag', 1)->nullable();
             $table->string('itt_pod_flag', 1)->nullable();
-            $table->string('itt_appr_emp_type', 5)->nullable();
+            $table->string('itt_appr_emp_type', 15)->nullable();
             $table->string('itt_appr_email_br_from_flag', 1)->nullable();
             $table->string('itt_appr_email_br_to_flag', 1)->nullable();
             $table->string('itt_minimum_trans_flag', 1)->nullable();

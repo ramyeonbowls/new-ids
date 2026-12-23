@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('oauth_device_codes', function (Blueprint $table) {
-            $table->char('id', 80)->primary();
+            $table->string('id', 80)->primary();
             $table->foreignId('user_id')->nullable()->index();
             $table->foreignUuid('client_id')->index();
-            $table->char('user_code', 8)->unique();
+            $table->string('user_code', 8)->unique();
             $table->text('scopes');
             $table->boolean('revoked');
             $table->dateTime('user_approved_at')->nullable();

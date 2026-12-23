@@ -37,17 +37,31 @@ return new class extends Migration
             $table->timestampsTz();
         });
 
-        DB::statement("
-            ALTER TABLE gs_tax
-            ADD CONSTRAINT ck_gs_tax_gt_oth_dpp
-            CHECK (
-                gt_oth_dpp IS NULL
-                OR (
-                    gt_oth_dpp <> ''
-                    AND gt_oth_dpp ~ '^[0-9]+/[0-9]+$'
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("
+                ALTER TABLE gs_tax
+                ADD CONSTRAINT ck_gs_tax_gt_oth_dpp
+                CHECK (
+                    gt_oth_dpp IS NULL
+                    OR (
+                        gt_oth_dpp <> ''
+                        AND gt_oth_dpp ~ '^[0-9]+/[0-9]+$'
+                    )
                 )
-            )
-        ");
+            ");
+        } elseif (DB::getDriverName() === 'sqlsrv') {
+            DB::statement("
+                ALTER TABLE gs_tax
+                ADD CONSTRAINT ck_gs_tax_gt_oth_dpp
+                CHECK (
+                    gt_oth_dpp IS NULL
+                    OR (
+                        gt_oth_dpp LIKE '[0-9]%/[0-9]%'
+                        AND gt_oth_dpp NOT LIKE '%[^0-9/]%'
+                    )
+                )
+            ");
+        }
     }
 
     /**

@@ -71,6 +71,9 @@ import {APTypePage} from "@/routes/lazy-pages"
 import {APInvoiceTypePage} from "@/routes/lazy-pages"
 import {PurchaseOrderTypePage} from "@/routes/lazy-pages"
 import {PurchaseRequisitionTypePage} from "@/routes/lazy-pages"
+import {POReturnTypePage} from "@/routes/lazy-pages"
+import {TaxTypePage} from "@/routes/lazy-pages"
+import {VendorMasterPage} from "@/routes/lazy-pages"
 import {BankGroupPage} from "@/routes/lazy-pages"
 import {BankTypePage} from "@/routes/lazy-pages"
 import {VoucherTypePage} from "@/routes/lazy-pages"
@@ -840,6 +843,9 @@ export function AppRoutes({ user }: { user: User }) {
                 </>
               }
             />
+            <Route path="/tax-master/tax-types" element={<Suspense fallback={<p role="status">Loading Parameter Tipe Tax...</p>}><TaxTypePage /></Suspense>} />
+            <Route path="/po-master/po-return-types" element={<Suspense fallback={<p role="status">Loading PO Return Order Type...</p>}><POReturnTypePage /></Suspense>} />
+            <Route path="/sales-order/vendor/vendor-masters" element={<Suspense fallback={<p role="status">Loading Vendor Master...</p>}><VendorMasterPage /></Suspense>} />
     </Routes>
   )
 }

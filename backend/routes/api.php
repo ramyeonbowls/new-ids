@@ -20,6 +20,7 @@ use App\Http\Controllers\GeneralMaster\Inventory\InventoryTransferTypeController
 use App\Http\Controllers\GeneralMaster\Inventory\WarehouseMasterController;
 use App\Http\Controllers\GeneralMaster\Inventory\WarehouseSecurityController;
 use App\Http\Controllers\GeneralMaster\Inventory\WarehouseTypeController;
+use App\Http\Controllers\GeneralMaster\PO\POReturnTypeController;
 use App\Http\Controllers\GeneralMaster\PO\PurchaseOrderTypeController;
 use App\Http\Controllers\GeneralMaster\PO\PurchaseRequisitionTypeController;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ModelProductController;
@@ -59,12 +60,13 @@ use App\Http\Controllers\GeneralMaster\SalesOrder\Employee\EmployeeLevelControll
 use App\Http\Controllers\GeneralMaster\SalesOrder\Expedisi\ExpedisiMasterController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanCategoryController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanGroupController;
-use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanOperationTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanMasterController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanOperationTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\ShippingZoneController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SIMTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorCategoryController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorClassificationController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorMasterController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\BranchController;
 use App\Http\Controllers\GeneralMaster\SalesOrganization\EntityController;
@@ -74,6 +76,7 @@ use App\Http\Controllers\GeneralMaster\SO\OrderTypeController;
 use App\Http\Controllers\GeneralMaster\SO\ReasonOfCancellationController;
 use App\Http\Controllers\GeneralMaster\Tax\MasterTaxController;
 use App\Http\Controllers\GeneralMaster\Tax\MasterUnitTaxController;
+use App\Http\Controllers\GeneralMaster\Tax\TaxTypeController;
 use App\Http\Controllers\GeneralMaster\UserMaster\UserGroupAclController;
 use App\Http\Controllers\GeneralMaster\UserMaster\UserGroupController;
 use App\Http\Controllers\GeneralMaster\UserMaster\UserMasterGroupController;
@@ -142,6 +145,7 @@ Route::middleware('auth:api')->group(function (): void {
         'vendor-types' => VendorTypeController::class,
         'vendor-categories' => VendorCategoryController::class,
         'vendor-classifications' => VendorClassificationController::class,
+        'vendor-masters' => VendorMasterController::class,
         'expedisi-masters' => ExpedisiMasterController::class,
         'inventory-transaction-types' => InventoryTransactionTypeController::class,
         'inventory-transfer-types' => InventoryTransferTypeController::class,
@@ -160,6 +164,7 @@ Route::middleware('auth:api')->group(function (): void {
         'so-reasons' => ReasonOfCancellationController::class,
         'po-purchase-order-types' => PurchaseOrderTypeController::class,
         'po-purchase-requisition-types' => PurchaseRequisitionTypeController::class,
+        'po-return-types' => POReturnTypeController::class,
         'ap-types' => APTypeController::class,
         'ap-invoice-types' => APInvoiceTypeController::class,
         'cb-bank-groups' => BankGroupController::class,
@@ -168,6 +173,7 @@ Route::middleware('auth:api')->group(function (): void {
         'cb-currencies' => CurrencyController::class,
         'master-taxes' => MasterTaxController::class,
         'master-unit-taxes' => MasterUnitTaxController::class,
+        'tax-types' => TaxTypeController::class,
         'user-groups' => UserGroupController::class,
         'web-menus' => WebMenuController::class,
         'user-group-acls' => UserGroupAclController::class,
@@ -223,6 +229,7 @@ Route::middleware('auth:api')->group(function (): void {
             'vendor-types',
             'vendor-categories',
             'vendor-classifications',
+            'vendor-masters',
             'expedisi-masters',
             'inventory-transaction-types',
             'inventory-transfer-types',
@@ -241,6 +248,7 @@ Route::middleware('auth:api')->group(function (): void {
             'so-reasons',
             'po-purchase-order-types',
             'po-purchase-requisition-types',
+            'po-return-types',
             'ap-types',
             'ap-invoice-types',
             'cb-bank-groups',
@@ -249,6 +257,7 @@ Route::middleware('auth:api')->group(function (): void {
             'cb-currencies',
             'master-taxes',
             'master-unit-taxes',
+            'tax-types',
             'price-types' => 'id',
         };
         Route::put("/{$path}/{{$parameter}}", [$controller, 'update']);
@@ -258,6 +267,7 @@ Route::middleware('auth:api')->group(function (): void {
     }
 
     Route::get('/salesman-masters/options', [SalesmanMasterController::class, 'options']);
+    Route::get('/vendor-masters/options', [VendorMasterController::class, 'options']);
     Route::get('/warehouse-securities/warehouses', [WarehouseSecurityController::class, 'warehouses']);
 
     Route::get('/so-order-types/{id}/customer-types', [OrderTypeController::class, 'customerTypes']);

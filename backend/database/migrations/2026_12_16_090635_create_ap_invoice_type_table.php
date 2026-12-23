@@ -2,7 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -10,14 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('ap_invoice_type', function (Blueprint $table): void {
-            $table->uuid('id')->primary()->default(DB::raw('gen_random_uuid()'));
+            $table->uuid('id')->primary();
             $table->string('ait_type', 5);
             $table->string('ait_invoice_type', 5);
             $table->string('ait_description', 50)->nullable();
-            $table->char('ait_interface_to_gl', 1)->nullable();
-            $table->char('ait_edit_header_allowed', 1)->nullable();
-            $table->char('ait_edit_detail_allowed', 1)->nullable();
-            $table->char('ait_manual_entry_allow', 1)->nullable();
+            $table->string('ait_interface_to_gl', 1)->nullable();
+            $table->string('ait_edit_header_allowed', 1)->nullable();
+            $table->string('ait_edit_detail_allowed', 1)->nullable();
+            $table->string('ait_manual_entry_allow', 1)->nullable();
 
             $table->string('ait_ap_acc_entity_id', 2);
             $table->string('ait_ap_acc_branch_initial', 2)->nullable();
@@ -28,7 +27,7 @@ return new class extends Migration
             $table->string('ait_ap_acc_minor', 3)->nullable();
             $table->string('ait_ap_acc_analisys', 2)->nullable();
             $table->string('ait_ap_acc_filler', 3)->nullable();
-            $table->char('ait_ap_acc_line_type', 1)->nullable();
+            $table->string('ait_ap_acc_line_type', 1)->nullable();
 
             $table->string('ait_dist_entity_id', 2)->nullable();
             $table->string('ait_dist_acc_branch_id', 2)->nullable();
@@ -39,7 +38,7 @@ return new class extends Migration
             $table->string('ait_dist_acc_minor', 3)->nullable();
             $table->string('ait_dist_acc_analisys', 2)->nullable();
             $table->string('ait_dist_acc_filler', 3)->nullable();
-            $table->char('ait_dist_acc_line_type', 1)->nullable();
+            $table->string('ait_dist_acc_line_type', 1)->nullable();
 
             $table->string('ait_ppn_entity_id', 2)->nullable();
             $table->string('ait_ppn_acc_branch_id', 2)->nullable();
@@ -50,10 +49,10 @@ return new class extends Migration
             $table->string('ait_ppn_acc_minor', 3)->nullable();
             $table->string('ait_ppn_acc_analisys', 2)->nullable();
             $table->string('ait_ppn_acc_filler', 3)->nullable();
-            $table->char('ait_ap_ppn_acc_line_type', 1)->nullable();
+            $table->string('ait_ap_ppn_acc_line_type', 1)->nullable();
 
-            $table->char('ait_allow_receipt_greater', 1)->default('N');
-            $table->char('ait_allow_receipt_less', 1)->default('N');
+            $table->string('ait_allow_receipt_greater', 1)->default('N');
+            $table->string('ait_allow_receipt_less', 1)->default('N');
             $table->string('ait_ap_acc_region_id', 2)->nullable();
 
             $table->string('ait_disc_entity_id', 2)->nullable();
@@ -65,7 +64,7 @@ return new class extends Migration
             $table->string('ait_disc_acc_minor', 3)->nullable();
             $table->string('ait_disc_acc_analisys', 2)->nullable();
             $table->string('ait_disc_acc_filler', 3)->nullable();
-            $table->char('ait_ap_disc_acc_line_type', 1)->nullable();
+            $table->string('ait_ap_disc_acc_line_type', 1)->nullable();
 
             $table->string('ait_oth_ppn_entity_id', 2)->nullable();
             $table->string('ait_oth_ppn_acc_branch_id', 2)->nullable();
@@ -76,7 +75,7 @@ return new class extends Migration
             $table->string('ait_oth_ppn_acc_minor', 3)->nullable();
             $table->string('ait_oth_ppn_acc_analisys', 2)->nullable();
             $table->string('ait_oth_ppn_acc_filler', 3)->nullable();
-            $table->char('ait_ap_oth_ppn_acc_line_type', 1)->nullable();
+            $table->string('ait_ap_oth_ppn_acc_line_type', 1)->nullable();
 
             $table->string('ait_var_acc_entity_id', 10)->nullable();
             $table->string('ait_var_acc_branch_id', 10)->nullable();

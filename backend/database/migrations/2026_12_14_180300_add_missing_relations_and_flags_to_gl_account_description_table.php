@@ -12,11 +12,11 @@ return new class extends Migration
             $table->string('ad_usage', 3)->nullable()->change();
             $table->timestampTz('ad_create_date')->nullable();
             $table->string('ad_user_id', 30)->nullable();
-            $table->char('coa_cct', 1)->nullable();
-            $table->char('coa_dtl', 1)->nullable();
-            $table->char('coa_ea', 1)->nullable();
-            $table->char('coa_gli', 1)->nullable();
-            $table->char('coa_manualtxn', 1)->nullable();
+            $table->string('coa_cct', 1)->nullable();
+            $table->string('coa_dtl', 1)->nullable();
+            $table->string('coa_ea', 1)->nullable();
+            $table->string('coa_gli', 1)->nullable();
+            $table->string('coa_manualtxn', 1)->nullable();
         });
 
         Schema::table('gl_account_description', function (Blueprint $table): void {
@@ -43,7 +43,7 @@ return new class extends Migration
                 'coa_gli',
                 'coa_manualtxn',
             ]);
-            $table->char('ad_usage', 1)->nullable()->change();
+            $table->string('ad_usage', 1)->nullable()->change();
         });
     }
 };

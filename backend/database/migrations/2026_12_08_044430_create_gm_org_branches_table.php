@@ -29,7 +29,7 @@ return new class extends Migration
             $table->string('br_branch_cp1_title', 15)->nullable();
             $table->string('br_branch_contact_person2', 20)->nullable();
             $table->string('br_branch_cp2_title1', 15)->nullable();
-            $table->char('br_pkp', 1)->nullable();
+            $table->string('br_pkp', 1)->nullable();
             $table->string('br_branch_npwp', 30)->nullable();
             $table->string('br_branch_no_pengukuhan_pkp', 30)->nullable();
             $table->date('br_branch_date_pengukuhan_pkp')->nullable();
@@ -48,8 +48,8 @@ return new class extends Migration
             $table->string('br_lng', 25)->nullable();
             $table->string('br_branch_txt', 10)->nullable();
             $table->string('br_email_alert', 50)->nullable();
-            $table->char('br_main_branch_flag', 1)->default('N');
-            $table->char('br_depo_flag', 1)->default('N');
+            $table->string('br_main_branch_flag', 1)->default('N');
+            $table->string('br_depo_flag', 1)->default('N');
             $table->string('br_branch_user_define3', 100)->nullable();
             $table->string('br_branch_user_define4', 100)->nullable();
             $table->string('br_branch_user_define5', 100)->nullable();
@@ -58,7 +58,7 @@ return new class extends Migration
             $table->string('br_branch_xap_bp', 30)->nullable();
             $table->string('br_branch_xap_py', 30)->nullable();
             $table->string('br_branch_xap_sh', 30)->nullable();
-            $table->char('br_active_flag', 1)->nullable();
+            $table->string('br_active_flag', 1)->nullable();
             $table->string('br_nitku', 30)->nullable();
             $table->string('br_rekening1', 30)->nullable();
             $table->string('br_rekening1_desc', 100)->nullable();

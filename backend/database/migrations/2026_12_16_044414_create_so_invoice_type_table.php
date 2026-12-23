@@ -2,7 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -10,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('so_invoice_type', function (Blueprint $table): void {
-            $table->uuid('id')->primary()->default(DB::raw('gen_random_uuid()'));
+            $table->uuid('id')->primary();
 
             $table->string('sit_region', 20)->default('');
             $table->string('sit_entity', 20)->default('');
@@ -36,10 +35,10 @@ return new class extends Migration
 
             foreach ($accountGroups as $prefix) {
                 $base = 'sit_'.$prefix;
-                $table->string($base.'_major1', 5)->nullable();
-                $table->string($base.'_major2', 5)->nullable();
-                $table->string($base.'_minor', 5)->nullable();
-                $table->string($base.'_analisys', 5)->nullable();
+                $table->string($base.'_major1', 2)->nullable();
+                $table->string($base.'_major2', 4)->nullable();
+                $table->string($base.'_minor', 3)->nullable();
+                $table->string($base.'_analisys', 2)->nullable();
                 $table->string($base.'_filler', 5)->nullable();
             }
 

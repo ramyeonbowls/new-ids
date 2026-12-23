@@ -2,7 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -10,14 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('so_order_type_cf', function (Blueprint $table): void {
-            $table->uuid('id')->primary()->default(DB::raw('gen_random_uuid()'));
+            $table->uuid('id')->primary();
             $table->string('otc_order_type', 5)->nullable();
-            $table->string('otc_cust_type', 100)->nullable();
-            $table->char('otc_cust_level', 1)->default('N');
-            $table->char('otc_flag_appr', 1)->default('N');
-            $table->char('otc_flag_ship', 1)->default('N');
-            $table->char('otc_flag_pod', 1)->default('N');
-            $table->char('otc_flag_invoice', 1)->default('N');
+            $table->string('otc_cust_type', 12)->nullable();
+            $table->string('otc_cust_level', 1)->default('N');
+            $table->string('otc_flag_appr', 1)->default('N');
+            $table->string('otc_flag_ship', 1)->default('N');
+            $table->string('otc_flag_pod', 1)->default('N');
+            $table->string('otc_flag_invoice', 1)->default('N');
 
             $table->foreignId('created_by')->constrained('users');
             $table->foreignId('updated_by')->nullable()->constrained('users');

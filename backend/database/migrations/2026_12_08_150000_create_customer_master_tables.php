@@ -13,9 +13,9 @@ return new class extends Migration
             $table->string('ct_cust_type', 12)->unique();
             $table->string('ct_cust_desc', 40)->nullable();
             $table->string('ct_cust_short', 30)->nullable();
-            $table->string('ct_def_price_code', 10)->nullable();
+            $table->string('ct_def_price_code', 20)->nullable();
             $table->string('ct_def_disc_code', 10)->nullable();
-            $table->string('ct_cust_title', 10)->nullable();
+            $table->string('ct_cust_title', 20)->nullable();
             $table->integer('ct_cust_tolerance')->nullable();
             $table->foreignId('created_by')->constrained('users');
             $table->foreignId('updated_by')->nullable()->constrained('users');
@@ -27,7 +27,7 @@ return new class extends Migration
 
         Schema::create('gm_cust_type_level2', function (Blueprint $table): void {
             $table->uuid('id')->primary();
-            $table->string('ct2_cust_type_1', 30);
+            $table->string('ct2_cust_type_1', 12);
             $table->string('ct2_cust_type_2', 30);
             $table->string('ct2_cust_desc', 40)->nullable();
             $table->string('ct2_cust_short', 30)->nullable();
@@ -41,7 +41,7 @@ return new class extends Migration
 
         Schema::create('gm_cust_type_level3', function (Blueprint $table): void {
             $table->uuid('id')->primary();
-            $table->string('ct3_cust_type_1', 30);
+            $table->string('ct3_cust_type_1', 12);
             $table->string('ct3_cust_type_2', 30);
             $table->string('ct3_cust_type_3', 30);
             $table->string('ct3_cust_desc', 40)->nullable();
@@ -51,14 +51,14 @@ return new class extends Migration
             $table->foreignId('updated_by')->nullable()->constrained('users');
             $table->timestampsTz();
             $table->unique(['ct3_cust_type_1', 'ct3_cust_type_2', 'ct3_cust_type_3'], 'uq_gm_cust_type_level3_type');
-            $table->foreign(['ct3_cust_type_1', 'ct3_cust_type_2'])
+            $table->foreign(['ct3_cust_type_1', 'ct3_cust_type_2'], 'fk_gm_cust_type_level3_l2')
                 ->references(['ct2_cust_type_1', 'ct2_cust_type_2'])
                 ->on('gm_cust_type_level2');
         });
 
         Schema::create('gm_cust_type_level4', function (Blueprint $table): void {
             $table->uuid('id')->primary();
-            $table->string('ct4_cust_type_1', 30);
+            $table->string('ct4_cust_type_1', 12);
             $table->string('ct4_cust_type_2', 30);
             $table->string('ct4_cust_type_3', 30);
             $table->string('ct4_cust_type_4', 30);
@@ -69,14 +69,14 @@ return new class extends Migration
             $table->foreignId('updated_by')->nullable()->constrained('users');
             $table->timestampsTz();
             $table->unique(['ct4_cust_type_1', 'ct4_cust_type_2', 'ct4_cust_type_3', 'ct4_cust_type_4'], 'uq_gm_cust_type_level4_type');
-            $table->foreign(['ct4_cust_type_1', 'ct4_cust_type_2', 'ct4_cust_type_3'])
+            $table->foreign(['ct4_cust_type_1', 'ct4_cust_type_2', 'ct4_cust_type_3'], 'fk_gm_cust_type_level4_l3')
                 ->references(['ct3_cust_type_1', 'ct3_cust_type_2', 'ct3_cust_type_3'])
                 ->on('gm_cust_type_level3');
         });
 
         Schema::create('gm_cust_type_level5', function (Blueprint $table): void {
             $table->uuid('id')->primary();
-            $table->string('ct5_cust_type_1', 30);
+            $table->string('ct5_cust_type_1', 12);
             $table->string('ct5_cust_type_2', 30);
             $table->string('ct5_cust_type_3', 30);
             $table->string('ct5_cust_type_4', 30);
@@ -88,7 +88,7 @@ return new class extends Migration
             $table->foreignId('updated_by')->nullable()->constrained('users');
             $table->timestampsTz();
             $table->unique(['ct5_cust_type_1', 'ct5_cust_type_2', 'ct5_cust_type_3', 'ct5_cust_type_4', 'ct5_cust_type_5'], 'uq_gm_cust_type_level5_type');
-            $table->foreign(['ct5_cust_type_1', 'ct5_cust_type_2', 'ct5_cust_type_3', 'ct5_cust_type_4'])
+            $table->foreign(['ct5_cust_type_1', 'ct5_cust_type_2', 'ct5_cust_type_3', 'ct5_cust_type_4'], 'fk_gm_cust_type_level5_l4')
                 ->references(['ct4_cust_type_1', 'ct4_cust_type_2', 'ct4_cust_type_3', 'ct4_cust_type_4'])
                 ->on('gm_cust_type_level4');
         });

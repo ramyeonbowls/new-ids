@@ -34,12 +34,12 @@ return new class extends Migration
             $table->timestampTz('ge_tgl_pengukuhan')->nullable();
             $table->string('ge_tax_invoice_no', 10)->nullable();
             $table->string('ge_remark', 255)->nullable();
-            $table->char('ge_branch_flag', 1)->nullable();
-            $table->char('ge_division_flag', 1)->nullable();
-            $table->char('ge_department_flag', 1)->nullable();
-            $table->char('ge_filler_flag', 1)->nullable();
-            $table->char('ge_entity_default', 1)->nullable();
-            $table->char('ge_analisys_flag', 1)->nullable();
+            $table->string('ge_branch_flag', 1)->nullable();
+            $table->string('ge_division_flag', 1)->nullable();
+            $table->string('ge_department_flag', 1)->nullable();
+            $table->string('ge_filler_flag', 1)->nullable();
+            $table->string('ge_entity_default', 1)->nullable();
+            $table->string('ge_analisys_flag', 1)->nullable();
             $table->string('ge_presdir', 30)->nullable();
             $table->string('ge_manager_name', 30)->nullable();
             $table->string('ge_pin', 25)->nullable();

@@ -2,7 +2,7 @@ FROM dunglas/frankenphp:1.14.1-php8.5.13-trixie
 
 COPY --from=composer:2.9.3 /usr/bin/composer /usr/bin/composer
 
-RUN install-php-extensions bcmath intl pcntl pgsql pdo_pgsql zip
+RUN install-php-extensions bcmath intl pcntl pgsql pdo_pgsql sqlsrv pdo_sqlsrv zip
 
 WORKDIR /app
 

@@ -192,6 +192,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
       { title: "Vendor Type", url: "/sales-order/vendor/vendor-types", icon: Layers3Icon },
       { title: "Vendor Category", url: "/sales-order/vendor/vendor-categories", icon: CircleUserRoundIcon },
       { title: "Vendor Classification", url: "/sales-order/vendor/vendor-classifications", icon: Building2Icon },
+      { title: "Vendor Master", url: "/sales-order/vendor/vendor-masters", icon: Building2Icon },
     ],
   }
 
@@ -253,6 +254,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     children: [
       { title: "Master Tax", url: "/tax-master/master-taxes", icon: ReceiptTextIcon },
       { title: "Master Unit Tax", url: "/tax-master/master-unit-taxes", icon: RulerIcon },
+      { title: "Parameter Tipe Tax", url: "/tax-master/tax-types", icon: ReceiptTextIcon },
     ],
   }
 
@@ -295,6 +297,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     children: [
       { title: "Purchase Order Type", url: "/po-master/purchase-order-types", icon: ReceiptTextIcon },
       { title: "Purchase Requisition Type", url: "/po-master/purchase-requisition-types", icon: ReceiptTextIcon },
+      { title: "PO Return Order Type", url: "/po-master/po-return-types", icon: ReceiptTextIcon },
     ],
   }
 

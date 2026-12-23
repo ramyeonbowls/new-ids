@@ -43,7 +43,7 @@ return new class extends Migration
                 ['rc_area_id', 'rc_wilayah_id', 'rc_rayon_id'],
                 'uq_gm_cust_rayon_area_wilayah_rayon'
             );
-            $table->foreign(['rc_area_id', 'rc_wilayah_id'])
+            $table->foreign(['rc_area_id', 'rc_wilayah_id'], 'fk_gm_cust_rayon_area')
                 ->references(['wc_area_id', 'wc_wilayah_id'])
                 ->on('gm_cust_wilayah');
         });

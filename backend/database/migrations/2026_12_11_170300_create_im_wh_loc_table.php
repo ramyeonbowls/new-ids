@@ -53,8 +53,8 @@ return new class extends Migration
             $table->string('wh_flag_closing', 1)->default('N');
             $table->unique(['wh_region', 'wh_entity', 'wh_branch_id', 'wh_loc_id1', 'wh_loc_id2'], 'uq_im_wh_loc_business_key');
             $table->foreign('wh_region')->references('rg_region_code')->on('gm_org_region');
-            $table->foreign(['wh_region', 'wh_entity'])->references(['ge_region_id', 'ge_entity_id'])->on('gm_org_entity');
-            $table->foreign(['wh_region', 'wh_entity', 'wh_branch_id'])->references(['br_region', 'br_entity', 'br_branch_id'])->on('gm_org_branch');
+            $table->foreign(['wh_region', 'wh_entity'], 'fk_im_wh_loc_entity')->references(['ge_region_id', 'ge_entity_id'])->on('gm_org_entity');
+            $table->foreign(['wh_region', 'wh_entity', 'wh_branch_id'], 'fk_im_wh_loc_branch')->references(['br_region', 'br_entity', 'br_branch_id'])->on('gm_org_branch');
             $table->foreign('wh_loc_type')->references('wt_type_id')->on('im_wh_loc_type');
             $table->foreignId('created_by')->constrained('users');
             $table->foreignId('updated_by')->nullable()->constrained('users');

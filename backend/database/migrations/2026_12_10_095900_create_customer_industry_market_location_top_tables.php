@@ -33,7 +33,7 @@ return new class extends Migration
             $table->string('cl_cust_location', 5)->unique();
             $table->string('cl_cust_location_desc', 40)->nullable();
             $table->string('cl_cust_location_short', 30)->nullable();
-            $table->char('cl_cust_flg_pharmacy', 1)->default('N');
+            $table->string('cl_cust_flg_pharmacy', 1)->default('N');
             $table->foreignId('created_by')->constrained('users');
             $table->foreignId('updated_by')->nullable()->constrained('users');
             $table->timestampsTz();
