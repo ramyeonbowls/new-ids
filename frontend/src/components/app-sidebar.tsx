@@ -274,6 +274,8 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     children: [
       { title: "Account Type", url: "/gl-master/account-types", icon: Layers3Icon },
       { title: "System Usage", url: "/gl-master/system-usages", icon: RulerIcon },
+      { title: "Journal Type", url: "/gl-master/journal-types", icon: ReceiptTextIcon },
+      { title: "Batch Source", url: "/gl-master/batch-sources", icon: Layers3Icon },
       { title: "Master COA", url: "/gl-master/master-coa", icon: Building2Icon },
       { title: "Address Book Type", url: "/gl-master/address-book-types", icon: Layers3Icon },
       { title: "Address Book", url: "/gl-master/address-books", icon: Building2Icon },
@@ -288,6 +290,16 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     children: [
       { title: "AP Type", url: "/ap-master/ap-types", icon: ReceiptTextIcon },
       { title: "AP Invoice Type", url: "/ap-master/ap-invoice-types", icon: ReceiptTextIcon },
+    ],
+  }
+
+  const arMaster: MenuBranch = {
+    title: "AR Master",
+    defaultOpen: pathname.startsWith("/ar-master"),
+    children: [
+      { title: "AR General Parameter", url: "/ar-master/general-parameters", icon: SlidersHorizontalIcon },
+      { title: "Biaya Materai", url: "/ar-master/materai", icon: ReceiptTextIcon },
+      { title: "AR Type", url: "/ar-master/ar-types", icon: Layers3Icon },
     ],
   }
 
@@ -362,6 +374,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
             <NavigationBranch item={glMaster} pathname={pathname} />
             <NavigationBranch item={soMaster} pathname={pathname} />
             <NavigationBranch item={apMaster} pathname={pathname} />
+            <NavigationBranch item={arMaster} pathname={pathname} />
             <NavigationBranch item={poMaster} pathname={pathname} />
             <NavigationBranch item={cbMaster} pathname={pathname} />
           </SidebarMenu>

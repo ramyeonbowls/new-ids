@@ -1,0 +1,71 @@
+Next menu :
+- **General Master**
+    - **AR Master**
+        - **Biaya Materai**
+
+- DDL:      
+    -- =========================================================
+    -- 1. Menu: Biaya Materai
+    -- =========================================================
+    CREATE TABLE public.gm_materai (
+        id uuid NOT NULL DEFAULT gen_random_uuid(),
+
+        mat_materai_val double precision NOT NULL,
+        mat_amt_from double precision,
+        mat_amt_to double precision,
+        mat_flag varchar(1),
+
+        created_by uuid NOT NULL,
+        updated_by uuid,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        updated_at timestamptz,
+
+        CONSTRAINT pk_gm_materai
+            PRIMARY KEY (id),
+
+        CONSTRAINT uq_gm_materai_materai_val
+            UNIQUE (mat_materai_val),
+
+        CONSTRAINT fk_gm_materai_created_by
+            FOREIGN KEY (created_by)
+            REFERENCES public.users(id),
+
+        CONSTRAINT fk_gm_materai_updated_by
+            FOREIGN KEY (updated_by)
+            REFERENCES public.users(id)
+    );
+
+    -- =========================================================
+    -- 2. Menu: gm_ar_type
+    -- =========================================================    
+    CREATE TABLE public.gm_ar_type (
+        id uuid NOT NULL DEFAULT gen_random_uuid(),
+
+        ar_type_code varchar(5) NOT NULL,
+        ar_type_desc varchar(150),
+
+        created_by uuid NOT NULL,
+        updated_by uuid,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        updated_at timestamptz,
+
+        CONSTRAINT pk_gm_ar_type
+            PRIMARY KEY (id),
+
+        CONSTRAINT uq_gm_ar_type_code
+            UNIQUE (ar_type_code),
+
+        CONSTRAINT fk_gm_ar_type_created_by
+            FOREIGN KEY (created_by)
+            REFERENCES public.users(id),
+
+        CONSTRAINT fk_gm_ar_type_updated_by
+            FOREIGN KEY (updated_by)
+            REFERENCES public.users(id)
+    );
+
+Note : 
+1. ikuti yang sudah ada.
+2. setiap menu harus independen.
+3. migrtion: harus bisa di postgre dan sqlserver
+4. untuk gm_ar_type menu baru.

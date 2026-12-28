@@ -59,6 +59,11 @@ import { MasterTaxPage } from "@/routes/lazy-pages"
 import { MasterUnitTaxPage } from "@/routes/lazy-pages"
 import { AccountTypePage } from "@/routes/lazy-pages"
 import { SystemUsagePage } from "@/routes/lazy-pages"
+import { ARGeneralParameterPage } from "@/routes/lazy-pages"
+import { MateraiPage } from "@/routes/lazy-pages"
+import { ARTypePage } from "@/routes/lazy-pages"
+import { BatchSourcePage } from "@/routes/lazy-pages"
+import { JournalTypePage } from "@/routes/lazy-pages"
 import { MasterCOAPage } from "@/routes/lazy-pages"
 import { AddressBookTypePage } from "@/routes/lazy-pages"
 import { AddressBookPage } from "@/routes/lazy-pages"
@@ -600,6 +605,46 @@ export function AppRoutes({ user }: { user: User }) {
         element={
           <Suspense fallback={<p role="status">Loading System Usage...</p>}>
             <SystemUsagePage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/gl-master/journal-types"
+        element={
+          <Suspense fallback={<p role="status">Loading Journal Type...</p>}>
+            <JournalTypePage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/gl-master/batch-sources"
+        element={
+          <Suspense fallback={<p role="status">Loading Batch Source...</p>}>
+            <BatchSourcePage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/ar-master/general-parameters"
+        element={
+          <Suspense fallback={<p role="status">Loading AR General Parameter...</p>}>
+            <ARGeneralParameterPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/ar-master/materai"
+        element={
+          <Suspense fallback={<p role="status">Loading Biaya Materai...</p>}>
+            <MateraiPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/ar-master/ar-types"
+        element={
+          <Suspense fallback={<p role="status">Loading AR Type...</p>}>
+            <ARTypePage />
           </Suspense>
         }
       />

@@ -1,0 +1,782 @@
+# 02 — Inventaris Modul dan Submodul
+
+Pengelompokan ini mereproduksi hirarki statis dari `web_menu_n.txt`, tanpa menyimpulkan domain dari nama saja. Level 1 diperlakukan sebagai modul tingkat atas; level berikutnya sebagai submodul/menu. Semua entri DISCOVERED secara struktural, tetapi analisis fungsi halaman belum selesai.
+
+- **Home - DashBoard** (`4758`, level 1; SHOW) — `modul/home.php` — DISCOVERED
+- **Logs** (`4787`, level 1; HIDE) — `modul/logs_view.php` — DISCOVERED
+- **General Master** (`1`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **User Master Group** (`559`, level 2; SHOW) — `modul/adm_users_groups.php` — DISCOVERED
+  - **User Master Security** (`7`, level 2; SHOW) — `modul/adm_users.php` — DISCOVERED
+  - **Sales Organization** (`145`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Region** (`82`, level 3; SHOW) — `modul/region_view.php` — DISCOVERED
+    - **Entity** (`6`, level 3; SHOW) — `modul/entity_view.php` — DISCOVERED
+    - **Branch** (`83`, level 3; SHOW) — `modul/branch_view.php` — DISCOVERED
+  - **Sales Order** (`147`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Customer** (`10`, level 3; SHOW) — group / target unclear — DISCOVERED
+      - **Customer Type** (`50`, level 3; SHOW) — `modul/csm_type_view.php` — DISCOVERED
+      - **Customer Type Level 2** (`687`, level 3; SHOW) — `modul/csm_type_lvl2_view.php` — DISCOVERED
+      - **Customer Type Level 3** (`688`, level 3; SHOW) — `modul/csm_type_lvl3_view.php` — DISCOVERED
+      - **Customer Type Level 4** (`689`, level 3; SHOW) — `modul/csm_type_lvl4_view.php` — DISCOVERED
+      - **Customer Type Level 5** (`690`, level 3; SHOW) — `modul/csm_type_lvl5_view.php` — DISCOVERED
+      - **Customer Group** (`51`, level 3; SHOW) — `modul/csm_group.php` — DISCOVERED
+      - **Customer Classification** (`91`, level 3; SHOW) — `modul/csm_class_view.php` — DISCOVERED
+      - **Customer Category** (`92`, level 3; SHOW) — `modul/csm_catg_view.php` — DISCOVERED
+      - **Customer Counter Type** (`93`, level 3; SHOW) — `modul/csm_contype_view.php` — DISCOVERED
+      - **Customer District** (`94`, level 3; SHOW) — `modul/csm_dist_view.php` — DISCOVERED
+      - **Customer Beat** (`95`, level 3; SHOW) — `modul/csm_beat_view.php` — DISCOVERED
+      - **Customer Sub-Beat** (`96`, level 3; SHOW) — `modul/csm_subbeat_view.php` — DISCOVERED
+      - **Customer Industry** (`109`, level 3; SHOW) — `modul/csm_ind_view.php` — DISCOVERED
+      - **Customer Market** (`110`, level 3; SHOW) — `modul/csm_mark_view.php` — DISCOVERED
+      - **Customer Location** (`111`, level 3; SHOW) — `modul/csm_loc_view.php` — DISCOVERED
+      - **Customer TOP** (`112`, level 3; SHOW) — `modul/csm_term_view.php` — DISCOVERED
+      - **Customer Other Ship Address** (`692`, level 3; SHOW) — `modul/csm_oth_address.php` — DISCOVERED
+      - **Price Group By Customer Type** (`693`, level 3; SHOW) — `modul/price_cust_type.php` — DISCOVERED
+      - **Bank Warranty** (`694`, level 3; SHOW) — `modul/bank_warranty.php` — DISCOVERED
+      - **Customer Title** (`697`, level 3; SHOW) — `modul/csm_title.php` — DISCOVERED
+      - **Customer No Rekening** (`2736`, level 3; SHOW) — `modul/csm_norek.php` — DISCOVERED
+      - **Customer Request Changes** (`698`, level 3; SHOW) — `modul/csm_req_change.php` — DISCOVERED
+      - **Customer Request Change Approval** (`709`, level 3; SHOW) — `modul/csm_req_change_appr.php` — DISCOVERED
+      - **Customer Blacklist History** (`711`, level 3; SHOW) — `modul/csm_blacklist_his_view.php` — DISCOVERED
+      - **Customer Incentive** (`2734`, level 3; SHOW) — `modul/csm_incentive.php` — DISCOVERED
+      - **Customer Incentive Approval** (`2735`, level 3; SHOW) — `modul/csm_incentive_appr.php` — DISCOVERED
+      - **Customer Master** (`52`, level 3; SHOW) — `modul/csm_view.php` — DISCOVERED
+      - **View Master Customer** (`4751`, level 3; SHOW) — `modul/rpt_cust_view.php` — DISCOVERED
+    - **Employee** (`11`, level 3; SHOW) — group / target unclear — DISCOVERED
+      - **Employee Level** (`53`, level 3; SHOW) — `modul/emp_level_view.php` — DISCOVERED
+      - **Employee Master** (`54`, level 3; SHOW) — `modul/empl_view.php` — DISCOVERED
+    - **Salesman** (`12`, level 3; SHOW) — group / target unclear — DISCOVERED
+      - **Salesman Hierarky Level1** (`55`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Salesman Hierarky Level2** (`56`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Salesman Hierarky Level3** (`57`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Salesman Category** (`58`, level 3; SHOW) — `modul/sales_cat_view.php` — DISCOVERED
+      - **Salesman Group** (`59`, level 3; SHOW) — `modul/sales_group_view.php` — DISCOVERED
+      - **Salesman District** (`393`, level 3; HIDE) — `modul/sales_dist_view.php` — DISCOVERED
+      - **Salesman District** (`415`, level 3; HIDE) — `modul/sales_dist_view.php` — DISCOVERED
+      - **Salesman District** (`435`, level 3; HIDE) — `modul/sales_dist_view.php` — DISCOVERED
+      - **Salesman District** (`436`, level 3; HIDE) — `modul/sales_dist_view.php` — DISCOVERED
+      - **Driver Master** (`416`, level 3; SHOW) — `modul/mst_driver.php` — DISCOVERED
+      - **Shipping Zone** (`706`, level 3; SHOW) — `modul/zone_view.php` — DISCOVERED
+      - **SIM Type** (`712`, level 3; SHOW) — `modul/sim_type_view.php` — DISCOVERED
+      - **SIM Master** (`713`, level 3; SHOW) — `modul/sim_mst_view.php` — DISCOVERED
+      - **Salesman Master** (`60`, level 3; SHOW) — `modul/sales_view.php` — DISCOVERED
+      - **Reason Absensi Manual** (`445`, level 3; SHOW) — `modul/adm_fminpt.php` — DISCOVERED
+      - **Product Line Salesman Master** (`444`, level 3; SHOW) — `modul/prlin_sls_view.php` — DISCOVERED
+      - **Upload Area Salesman** (`572`, level 3; SHOW) — `modul/sales_area_upl.php` — DISCOVERED
+    - **Collector** (`13`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Collector Hierarky Level1** (`61`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Collector Hierarky Level2** (`62`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Collector Hierarky Level3** (`63`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Collector Type** (`64`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Collector Group** (`65`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Collector District** (`391`, level 3; HIDE) — `modul/coll_dist_view.php` — DISCOVERED
+      - **Collector District** (`412`, level 3; HIDE) — `modul/coll_dist_view.php` — DISCOVERED
+      - **Collector District** (`427`, level 3; HIDE) — `modul/coll_dist_view.php` — DISCOVERED
+      - **Collector Master** (`66`, level 3; HIDE) — `modul/mst_collector.php` — DISCOVERED
+    - **Vendor** (`115`, level 3; SHOW) — `modul/gm_vendor_view.php` — DISCOVERED
+      - **Vendor Master** (`405`, level 3; SHOW) — `modul/gm_vendor_view.php` — DISCOVERED
+      - **Vendor Master** (`417`, level 3; HIDE) — `modul/gm_vendor_view.php` — DISCOVERED
+      - **Vendor Type** (`406`, level 3; SHOW) — `modul/vnd_type_view.php` — DISCOVERED
+      - **Vendor Type** (`418`, level 3; HIDE) — `modul/vnd_type_view.php` — DISCOVERED
+      - **Vendor Category** (`407`, level 3; SHOW) — `modul/vnd_cat_view.php` — DISCOVERED
+      - **Vendor Category** (`419`, level 3; HIDE) — `modul/vnd_cat_view.php` — DISCOVERED
+      - **Vendor Classification** (`408`, level 3; HIDE) — `modul/vnd_cls_view.php` — DISCOVERED
+      - **Vendor Classification** (`420`, level 3; SHOW) — `modul/vnd_cls_view.php` — DISCOVERED
+      - **DOI Maintenance** (`636`, level 3; HIDE) — `modul/vnd_doi.php` — DISCOVERED
+      - **Lead Time Master** (`700`, level 3; SHOW) — `modul/leadtime_view.php` — DISCOVERED
+      - **Vendor Discount** (`2719`, level 3; HIDE) — `modul/gm_vendor_disc.php` — DISCOVERED
+      - **Vendor Discount** (`4756`, level 3; SHOW) — `modul/gm_vendor_disc_v2.php` — DISCOVERED
+      - **Vendor Mapping To Branch** (`714`, level 3; SHOW) — `modul/vnd_maptobr_view.php` — DISCOVERED
+    - **Delivery** (`392`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Delivery District** (`409`, level 3; HIDE) — `modul/deliv_dist_view.php` — DISCOVERED
+      - **Delivery District** (`429`, level 3; SHOW) — `modul/deliv_dist_view.php` — DISCOVERED
+      - **Delivery District** (`432`, level 3; HIDE) — `modul/deliv_dist_view.php` — DISCOVERED
+    - **Delivery** (`413`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Delivery District** (`430`, level 3; SHOW) — `modul/deliv_dist_view.php` — DISCOVERED
+      - **Delivery District** (`433`, level 3; HIDE) — `modul/deliv_dist_view.php` — DISCOVERED
+    - **Delivery** (`428`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **Delivery District** (`431`, level 3; HIDE) — `modul/deliv_dist_view.php` — DISCOVERED
+      - **Delivery District** (`434`, level 3; HIDE) — `modul/deliv_dist_view.php` — DISCOVERED
+    - **Expedisi** (`604`, level 3; SHOW) — group / target unclear — DISCOVERED
+      - **Expedisi Master** (`605`, level 3; SHOW) — `modul/expedisi_view.php` — DISCOVERED
+  - **Inventory Master** (`146`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Inventory Parameter** (`14`, level 3; SHOW) — `modul/im_gp_edit.php` — DISCOVERED
+    - **Inventory Transaction Type** (`15`, level 3; SHOW) — `modul/im_txnType_view.php` — DISCOVERED
+    - **Inventory Transfer Type** (`84`, level 3; SHOW) — `modul/frm_im_trans_type_list.php` — DISCOVERED
+    - **Warehouse Security** (`16`, level 3; SHOW) — `modul/wh_sc_view.php` — DISCOVERED
+    - **Warehouse Type** (`207`, level 3; SHOW) — `modul/wh_type.php` — DISCOVERED
+    - **Warehouse Master** (`17`, level 3; SHOW) — `modul/wh_view.php` — DISCOVERED
+    - **Warehouse Product Registration** (`114`, level 3; SHOW) — `modul/wh_prod_reg.php` — DISCOVERED
+  - **Product Master** (`9`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Product Master** (`47`, level 3; SHOW) — `modul/prm_view.php` — DISCOVERED
+    - **Product Price** (`48`, level 3; SHOW) — `modul/price_view.php` — DISCOVERED
+    - **Product Special Price** (`691`, level 3; SHOW) — `modul/price_special_view.php` — DISCOVERED
+    - **Product Cost** (`320`, level 3; SHOW) — `modul/mst_cos.php` — DISCOVERED
+    - **Product Focus** (`224`, level 3; SHOW) — `modul/adm_focus.php` — DISCOVERED
+    - **Price Type** (`346`, level 3; SHOW) — `modul/price_type_view.php` — DISCOVERED
+    - **Model Product** (`456`, level 3; SHOW) — `modul/prm_model_view.php` — DISCOVERED
+    - **UOM Master** (`370`, level 3; SHOW) — `modul/uom_view.php` — DISCOVERED
+    - **Batch Master** (`49`, level 3; SHOW) — `modul/adm_btcmst.php` — DISCOVERED
+    - **Product Hierarchy** (`373`, level 3; SHOW) — group / target unclear — DISCOVERED
+      - **Product Hierarchy Level 1** (`35`, level 3; SHOW) — `modul/prd_hr_1_v.php` — DISCOVERED
+      - **Product Hierarchy Level 2** (`36`, level 3; SHOW) — `modul/prd_hr_2_v.php` — DISCOVERED
+      - **Product Hierarchy Level 3** (`37`, level 3; SHOW) — `modul/prd_hr_3_v.php` — DISCOVERED
+      - **Product Hierarchy Level 4** (`38`, level 3; SHOW) — `modul/prd_hr_4_v.php` — DISCOVERED
+      - **Product Hierarchy Level 5** (`39`, level 3; SHOW) — `modul/prd_hr_5_v.php` — DISCOVERED
+      - **Product Hierarchy Level 6** (`40`, level 3; SHOW) — `modul/prd_hr_6_v.php` — DISCOVERED
+      - **Product Hierarchy Level 7** (`41`, level 3; SHOW) — `modul/prd_hr_7_v.php` — DISCOVERED
+      - **Product Hierarchy Level 8** (`42`, level 3; SHOW) — `modul/prd_hr_8_v.php` — DISCOVERED
+      - **Product Hierarchy Level 9** (`43`, level 3; SHOW) — `modul/prd_hr_9_v.php` — DISCOVERED
+      - **Product Hierarchy Level 10** (`44`, level 3; SHOW) — `modul/prd_hr_10_v.php` — DISCOVERED
+      - **Product Hierarchy Level 11** (`45`, level 3; SHOW) — `modul/prd_hr_11_v.php` — DISCOVERED
+      - **Product Hierarchy Level 12** (`46`, level 3; SHOW) — `modul/prd_hr_12_v.php` — DISCOVERED
+      - **Upload Product Level** (`638`, level 3; SHOW) — `modul/upload_prd_hr.php` — DISCOVERED
+  - **Discount & Promo** (`191`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Discount Group** (`194`, level 3; HIDE) — `modul/disc_grp.php` — DISCOVERED
+    - **Discount Master** (`192`, level 3; HIDE) — `modul/disc_mst.php` — DISCOVERED
+    - **Discount Product** (`196`, level 3; HIDE) — `modul/disc_pcode.php` — DISCOVERED
+    - **Promo** (`272`, level 3; HIDE) — `modul/pro_view.php` — DISCOVERED
+    - **Discount Ecommerce** (`671`, level 3; SHOW) — `modul/disc_ecom.php` — DISCOVERED
+    - **Promo Proposal** (`699`, level 3; SHOW) — `modul/promo_proposal_view_v2.php` — DISCOVERED
+    - **Promo Proposal Approval** (`705`, level 3; SHOW) — `modul/promo_proposal_appr_view.php` — DISCOVERED
+    - **Promo Proposal** (`2732`, level 3; SHOW) — `modul/promo_proposal_view_v3.php` — DISCOVERED
+    - **Dana Promo** (`3737`, level 3; SHOW) — `modul/dana_promo.php` — DISCOVERED
+    - **Report Dana Promo** (`3736`, level 3; SHOW) — `modul/rpt_dana_promo.php` — DISCOVERED
+    - **Budget** (`4761`, level 3; SHOW) — `modul/budget_view.php` — DISCOVERED
+    - **Budget Approval** (`4760`, level 3; SHOW) — `modul/budget_appr.php` — DISCOVERED
+  - **Sales Deal** (`652`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Sales Deal Level** (`654`, level 3; HIDE) — `modul/sd_level_view.php` — DISCOVERED
+    - **Sales Deal Master** (`655`, level 3; HIDE) — `modul/sd_master_view.php` — DISCOVERED
+    - **Sales Deal Relation** (`656`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **Rebate Setting** (`657`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **Sales Deal - Level** (`1712`, level 3; SHOW) — `modul/adm_sdeal_lv.php` — DISCOVERED
+    - **Sales Deal - Discount** (`707`, level 3; SHOW) — `modul/sales_deal_view.php` — DISCOVERED
+    - **Sales Deal - Approval** (`2717`, level 3; SHOW) — `modul/sales_deal_appr_view.php` — DISCOVERED
+  - **SO Master** (`152`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Sales Order Type** (`26`, level 3; SHOW) — `modul/so_type2.php` — DISCOVERED
+    - **Invoice Type** (`141`, level 3; SHOW) — `modul/adm_inv_typ.php` — DISCOVERED
+    - **Reason Return** (`203`, level 3; HIDE) — `modul/adm_rsn_retur.php` — DISCOVERED
+    - **Reason Not Buy** (`208`, level 3; HIDE) — `modul/adm_rsn_nb.php` — DISCOVERED
+    - **Reason Not Visit** (`708`, level 3; HIDE) — `modul/adm_rsn_nv.php` — DISCOVERED
+    - **Reason Of Cancellation** (`3738`, level 3; SHOW) — `modul/adm_rsn_cancel.php` — DISCOVERED
+    - **Reason Not Pay** (`710`, level 3; HIDE) — `modul/adm_rsn_np.php` — DISCOVERED
+    - **Reason Retur** (`1710`, level 3; HIDE) — `modul/adm_rsn_ret.php` — DISCOVERED
+    - **Reason Swap** (`1711`, level 3; HIDE) — `modul/adm_rsn_swap.php` — DISCOVERED
+  - **PO Master** (`242`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Purchase Order Type** (`19`, level 3; SHOW) — `modul/po_type.php` — DISCOVERED
+    - **PO Parameter** (`442`, level 3; SHOW) — `modul/po_parameter.php` — DISCOVERED
+    - **Purchase Requistion Type** (`4739`, level 3; SHOW) — `modul/pr_parameter.php` — DISCOVERED
+    - **Purchase Order Security** (`20`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **Reason Return** (`395`, level 3; HIDE) — `modul/adm_rsn_po_retur.php` — DISCOVERED
+    - **Status PO Return** (`450`, level 3; SHOW) — `modul/adm_sts_po_retur.php` — DISCOVERED
+    - **PO Return Order Type** (`467`, level 3; SHOW) — `modul/adm_ot_po_retur.php` — DISCOVERED
+  - **AP Master** (`150`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **AP Type** (`134`, level 3; SHOW) — `modul/adm_aptyp.php` — DISCOVERED
+    - **Master Approval** (`136`, level 3; HIDE) — `modul/adm_usr_appr.php` — DISCOVERED
+    - **AP Invoice Type** (`139`, level 3; SHOW) — `modul/ap_inv_typ.php` — DISCOVERED
+    - **AP General Parameter** (`140`, level 3; SHOW) — `modul/ap_gen_edit.php` — DISCOVERED
+  - **AR Master** (`151`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **AR General Parameter** (`142`, level 3; SHOW) — `modul/ar_gen_edit.php` — DISCOVERED
+    - **Biaya Materai** (`496`, level 3; SHOW) — `modul/adm_ar_materai.php` — DISCOVERED
+    - **Master AR Payment** (`4768`, level 3; SHOW) — `modul/mst_ar_payment.php` — DISCOVERED
+    - **Master AR Payment** (`4771`, level 3; HIDE) — `modul/mst_ar_payment.php` — DISCOVERED
+  - **CB Master** (`149`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Bank Group** (`132`, level 3; SHOW) — `modul/adm_bgrp.php` — DISCOVERED
+    - **Bank Type** (`133`, level 3; SHOW) — `modul/adm_btyp.php` — DISCOVERED
+    - **Voucher Type** (`135`, level 3; SHOW) — `modul/adm_vtyp.php` — DISCOVERED
+    - **Master Cash and Bank** (`138`, level 3; SHOW) — `modul/adm_cab.php` — DISCOVERED
+    - **Cash And Bank Parameter** (`143`, level 3; SHOW) — `modul/cb_gen_edit.php` — DISCOVERED
+    - **Bank Security** (`261`, level 3; SHOW) — `modul/bk_sc_view.php` — DISCOVERED
+    - **Currency Master** (`451`, level 3; SHOW) — `modul/adm_curr.php` — DISCOVERED
+  - **GL Master** (`148`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Account Type** (`127`, level 3; HIDE) — `modul/adm_acctyp.php` — DISCOVERED
+    - **Cost Center** (`128`, level 3; HIDE) — `modul/adm_cstcr.php` — DISCOVERED
+    - **Journal Type** (`129`, level 3; HIDE) — `modul/adm_jnltyp.php` — DISCOVERED
+    - **Batch Source** (`130`, level 3; HIDE) — `modul/adm_btcsrc.php` — DISCOVERED
+    - **System Usage** (`131`, level 3; HIDE) — `modul/adm_sysusg.php` — DISCOVERED
+    - **Master COA** (`137`, level 3; SHOW) — `modul/adm_coa.php` — DISCOVERED
+    - **GL Parameter** (`144`, level 3; HIDE) — `modul/gl_gen_edit.php` — DISCOVERED
+    - **Analysis Code** (`303`, level 3; HIDE) — `modul/adm_analis.php` — DISCOVERED
+    - **Filler Code** (`304`, level 3; HIDE) — `modul/adm_filler.php` — DISCOVERED
+    - **GL Parameter** (`305`, level 3; HIDE) — `modul/gl_par.php` — DISCOVERED
+    - **Address Book Type** (`306`, level 3; SHOW) — `modul/gl_add_book_type.php` — DISCOVERED
+    - **Address Book** (`307`, level 3; SHOW) — `modul/gl_add_book.php` — DISCOVERED
+    - **Filler Code** (`308`, level 3; HIDE) — `modul/gl_filler_code.php` — DISCOVERED
+    - **Setup Parameter Report** (`347`, level 3; SHOW) — `modul/par_rpt.php` — DISCOVERED
+    - **Interface Account Transaction Editor & Listing** (`368`, level 3; SHOW) — `modul/acc_trans_editor_brc.php` — DISCOVERED
+    - **Master Branch Account** (`486`, level 3; SHOW) — `modul/gl_br_acc.php` — DISCOVERED
+    - **GL Parameter** (`497`, level 3; SHOW) — `modul/gl_gen_param.php` — DISCOVERED
+    - **Master Biaya** (`258`, level 3; SHOW) — `modul/adm_tbiaya.php` — DISCOVERED
+    - **Master Other Amount AR** (`4766`, level 3; HIDE) — `modul/adm_ar_oth_account.php` — DISCOVERED
+    - **Master Other Amount AR** (`4770`, level 3; SHOW) — `modul/adm_ar_oth_account.php` — DISCOVERED
+  - **Tax Master** (`464`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Master Pajak** (`383`, level 3; HIDE) — `modul/master_pajak_edit.php` — DISCOVERED
+    - **Parameter Tipe Tax** (`458`, level 3; SHOW) — `modul/adm_tax_typ.php` — DISCOVERED
+    - **Master Tax** (`474`, level 3; SHOW) — `modul/adm_tax.php` — DISCOVERED
+    - **Tax Parameter Number** (`4752`, level 3; SHOW) — `modul/xtra_run_tax.php` — DISCOVERED
+    - **Master Unit Tax** (`4828`, level 3; SHOW) — `modul/adm_unit_tax.php` — DISCOVERED
+    - **Master Pajak** (`328`, level 3; HIDE) — `modul/master_pajak_edit.php` — DISCOVERED
+  - **Expenditure Master** (`334`, level 2; HIDE) — `modul/master_pajak_edit.php` — DISCOVERED
+    - **Expenditure Type** (`335`, level 3; HIDE) — `modul/exp_typ.php` — DISCOVERED
+  - **Approval Master** (`437`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Approval Form** (`438`, level 3; HIDE) — `modul/adm_appr_frm.php` — DISCOVERED
+    - **Approval Authorized Person** (`439`, level 3; HIDE) — `modul/adm_appr_auth.php` — DISCOVERED
+    - **Approval Transaction Setting** (`696`, level 3; SHOW) — `modul/appr_trx_setting.php` — DISCOVERED
+    - **Approval Over Limit** (`704`, level 3; SHOW) — `modul/appr_over_limit.php` — DISCOVERED
+    - **Approval Customer Master Setting** (`695`, level 3; SHOW) — `modul/appr_csm_setting.php` — DISCOVERED
+  - **Extra** (`116`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Master Running Number** (`117`, level 3; SHOW) — `modul/xtra_run.php` — DISCOVERED
+    - **Branch Mandatory Master** (`4788`, level 3; SHOW) — `modul/branch_mdtr_edit.php` — DISCOVERED
+    - **Header Faktur** (`118`, level 3; HIDE) — `modul/xtra_header.php` — DISCOVERED
+    - **Customer Mandatory Master** (`4790`, level 3; SHOW) — `modul/csm_mandatory_edit.php` — DISCOVERED
+    - **Custom TCODE** (`119`, level 3; HIDE) — `modul/xtra_tcode.php` — DISCOVERED
+    - **FTP Master** (`120`, level 3; HIDE) — `modul/xtra_ftp.php` — DISCOVERED
+    - **Parameter & Report Setup** (`322`, level 3; SHOW) — `modul/par_rpt_stp.php` — DISCOVERED
+    - **Email Parameter** (`499`, level 3; SHOW) — `modul/chm_smtp.php` — DISCOVERED
+    - **Mobile Dashboard Parameter** (`570`, level 3; HIDE) — `modul/mob_dash_param.php` — DISCOVERED
+    - **Schedule GL** (`637`, level 3; SHOW) — `modul/sp_rename_edit.php` — DISCOVERED
+    - **Master Reason** (`685`, level 3; SHOW) — `modul/adm_reason.php` — DISCOVERED
+    - **Master Core** (`2737`, level 3; SHOW) — `modul/adm_master_core.php` — DISCOVERED
+    - **Mandatory Master Setup** (`4789`, level 3; HIDE) — group / target unclear — DISCOVERED
+  - **Closing** (`567`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Closing Sales** (`568`, level 3; SHOW) — `modul/closing_sales.php` — DISCOVERED
+    - **Closing Accounting** (`569`, level 3; SHOW) — `modul/closing_acc_v3.php` — DISCOVERED
+    - **Closing Accounting** (`680`, level 3; HIDE) — `modul/closing_acc_V2.php` — DISCOVERED
+    - **Closing Year End** (`4816`, level 3; SHOW) — `modul/closing_year.php` — DISCOVERED
+- **Purchase Order** (`3`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Generate Purchase Plan** (`388`, level 2; SHOW) — `modul/po_purchase_plan.php` — DISCOVERED
+  - **Adjustment Purchase Plan** (`410`, level 2; HIDE) — `modul/po_adjust_purchase_plan.php` — DISCOVERED
+  - **Adjustment Purchase Plan** (`2731`, level 2; SHOW) — `modul/po_adjust_purchase_plan.php` — DISCOVERED
+  - **Generate Purchase Order** (`23`, level 2; HIDE) — group / target unclear — DISCOVERED
+  - **Approval Purchase Plan** (`390`, level 2; SHOW) — `modul/po_appr_purchase_plan_view.php` — DISCOVERED
+  - **Purchase Order Entry** (`100`, level 2; HIDE) — `modul/po_entry_view.php` — DISCOVERED
+  - **Purchase Order Entry** (`2721`, level 2; SHOW) — `modul/po_entry_view_v2.php` — DISCOVERED
+  - **Purchase Order Approval** (`99`, level 2; HIDE) — `modul/po_appr_view.php` — DISCOVERED
+  - **Purchase Order Approval** (`2722`, level 2; SHOW) — `modul/po_appr_view_v2.php` — DISCOVERED
+  - **Purchase Order Approval Blocked** (`455`, level 2; SHOW) — `modul/po_appr_hold_view.php` — DISCOVERED
+  - **Purchase Order Receipt** (`21`, level 2; HIDE) — `modul/po_receip_view.php` — DISCOVERED
+  - **Purchase Order Receipt Approval SLED** (`453`, level 2; SHOW) — `modul/po_appr_block_view.php` — DISCOVERED
+  - **Receipt Product** (`600`, level 2; HIDE) — `modul/po_receip_prd.php` — DISCOVERED
+  - **Purchase Order Receipt** (`650`, level 2; HIDE) — `modul/po_shp_pre_v2.php` — DISCOVERED
+  - **Purchase Order Receipt** (`2723`, level 2; SHOW) — `modul/po_receip_view_v3.php` — DISCOVERED
+  - **Purchase Order Cancel Receipt** (`301`, level 2; SHOW) — `modul/po_cl_receip.php` — DISCOVERED
+  - **Purchase Order Return** (`274`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **PO Return Entry** (`275`, level 3; HIDE) — `modul/po_ret_entry_view.php` — DISCOVERED
+    - **PO Return Entry** (`2720`, level 3; SHOW) — `modul/po_ret_entry_view_v2.php` — DISCOVERED
+    - **PO Return Approve** (`276`, level 3; HIDE) — `modul/po_ret_appr.php` — DISCOVERED
+    - **PO Return Approve** (`2725`, level 3; SHOW) — `modul/po_ret_appr_v2.php` — DISCOVERED
+    - **PO Return Release** (`277`, level 3; HIDE) — `modul/po_ret_release.php` — DISCOVERED
+    - **PO Return Release** (`651`, level 3; HIDE) — `modul/po_ret_release_v2.php` — DISCOVERED
+    - **PO Return Release** (`2726`, level 3; SHOW) — `modul/po_ret_release_v3.php` — DISCOVERED
+    - **PO Return Cancel Release** (`278`, level 3; SHOW) — `modul/po_ret_cl_release.php` — DISCOVERED
+    - **PO Return Release Approve** (`469`, level 3; HIDE) — `modul/po_ret_appr_release.php` — DISCOVERED
+    - **PO Return Release Approve** (`2728`, level 3; SHOW) — `modul/po_ret_appr_release_v2.php` — DISCOVERED
+  - **Report** (`24`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Purchase Order Status** (`70`, level 3; SHOW) — `modul/report_po_status.php` — DISCOVERED
+    - **Service Level Monitoring** (`71`, level 3; SHOW) — `modul/report_po_slm.php` — DISCOVERED
+    - **Purchase Order Report** (`352`, level 3; SHOW) — `modul/po_rpt.php` — DISCOVERED
+    - **Purchase Order Return Report** (`593`, level 3; SHOW) — `modul/por_rpt.php` — DISCOVERED
+    - **Stock Level Monitoring** (`452`, level 3; HIDE) — `modul/rpt_stock_lvl_monitor.php` — DISCOVERED
+    - **Purchase Order Monitoring** (`576`, level 3; HIDE) — `modul/po_monitor.php` — DISCOVERED
+    - **Report Purchase Order Book** (`601`, level 3; SHOW) — `modul/po_buy_rpt.php` — DISCOVERED
+    - **Daily Receiving Report** (`664`, level 3; SHOW) — `modul/rpt_daily_receive.php` — DISCOVERED
+    - **Report Purchase Return Order Book** (`665`, level 3; SHOW) — `modul/por_buy_rpt.php` — DISCOVERED
+    - **Purchase Return Principle Report** (`666`, level 3; SHOW) — `modul/rpt_retvend.php` — DISCOVERED
+- **Inventory** (`2`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Stock Transfer** (`259`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Stock Transfer Entry** (`85`, level 3; SHOW) — `modul/frm_im_stock_trans_list.php` — DISCOVERED
+    - **Stock Transfer Request** (`476`, level 3; SHOW) — `modul/frm_im_stock_req_list.php` — DISCOVERED
+    - **Stock Transfer Approval (Antar Cabang)** (`86`, level 3; SHOW) — `modul/frm_im_stock_appr_list.php` — DISCOVERED
+    - **Stock Transfer Approval (Antar Gudang)** (`470`, level 3; SHOW) — `modul/frm_im_stock_in_appr_list.php` — DISCOVERED
+    - **Stock Transfer Warehouse Pick List** (`2729`, level 3; SHOW) — `modul/stock_trans_pick_list.php` — DISCOVERED
+    - **Stock Transfer Issued** (`87`, level 3; HIDE) — `modul/frm_im_stock_issue_list.php` — DISCOVERED
+    - **Stock Transfer Shipment Non IDS** (`560`, level 3; HIDE) — `modul/stock_shp_nids_list.php` — DISCOVERED
+    - **Stock Transfer Shipment** (`107`, level 3; SHOW) — `modul/frm_im_stock_shp_v2_list.php` — DISCOVERED
+    - **Stock Transfer Pick List** (`463`, level 3; SHOW) — `modul/st_sjd.php` — DISCOVERED
+    - **Stock Transfer POD** (`108`, level 3; SHOW) — `modul/frm_im_stock_pod_list.php` — DISCOVERED
+    - **Stock Cancel** (`265`, level 3; SHOW) — group / target unclear — DISCOVERED
+      - **Cancel Entry** (`266`, level 3; SHOW) — `modul/frm_appr_cancel.php` — DISCOVERED
+      - **Reject Document Partial** (`551`, level 3; SHOW) — `modul/frm_im_stock_rsv_reject.php` — DISCOVERED
+      - **Cancel Shipment** (`267`, level 3; SHOW) — `modul/frm_shp_cancel.php` — DISCOVERED
+      - **Cancel POD** (`268`, level 3; SHOW) — `modul/frm_pod_cancel.php` — DISCOVERED
+  - **Stock Change** (`219`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Stock Change Entry V1** (`222`, level 3; SHOW) — `modul/sc_ent.php` — DISCOVERED
+    - **Stock Change Entry V2** (`4784`, level 3; SHOW) — `modul/sc_ent_v2.php` — DISCOVERED
+    - **Stock Change Approval V1** (`323`, level 3; SHOW) — `modul/sc_appr.php` — DISCOVERED
+    - **Stock Change Approval V2** (`4785`, level 3; SHOW) — `modul/sc_appr_v2.php` — DISCOVERED
+    - **Stock Change Release V1** (`223`, level 3; SHOW) — `modul/sc_rel.php` — DISCOVERED
+    - **Stock Change Release V2** (`4786`, level 3; SHOW) — `modul/sc_rel_v2.php` — DISCOVERED
+  - **Stock Opname** (`213`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Stock Opname Initiation** (`214`, level 3; SHOW) — `modul/sop_init.php` — DISCOVERED
+    - **Stock Opname Print** (`215`, level 3; SHOW) — `modul/sop_pdf.php` — DISCOVERED
+    - **Stock Opname Entry** (`216`, level 3; SHOW) — `modul/sop_ent.php` — DISCOVERED
+    - **Stock Opname Batch Change** (`502`, level 3; SHOW) — `modul/sop_batch_chg.php` — DISCOVERED
+    - **Stock Opname Release** (`217`, level 3; SHOW) — `modul/sop_rel.php` — DISCOVERED
+    - **Stock Opname Report** (`468`, level 3; SHOW) — `modul/stock_opname_frm.php` — DISCOVERED
+  - **Stock Adjustment** (`218`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Stock Adjustment Entry** (`220`, level 3; SHOW) — `modul/sa_ent.php` — DISCOVERED
+    - **Stock Adjustment Entry Non Opname** (`4754`, level 3; SHOW) — `modul/sa_ent_v2.php` — DISCOVERED
+    - **Stock Adjustment Entry Non Opname** (`4762`, level 3; HIDE) — `modul/sa_ent_v2.php` — DISCOVERED
+    - **Stock Adjustment Entry Non Opname** (`4763`, level 3; HIDE) — `modul/sa_ent_v2.php` — DISCOVERED
+    - **Stock Adjustment Release** (`221`, level 3; SHOW) — `modul/sa_rel.php` — DISCOVERED
+    - **Stock Adjustment Release Non Opname** (`4755`, level 3; SHOW) — `modul/sa_rel_v2.php` — DISCOVERED
+    - **Stock Adjustment Release Non Opname** (`4764`, level 3; HIDE) — `modul/sa_rel_v2.php` — DISCOVERED
+  - **Stock Repack** (`399`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Stock Repack Entry** (`400`, level 3; SHOW) — `modul/srepack_list.php` — DISCOVERED
+    - **Stock Repack Approval** (`401`, level 3; SHOW) — `modul/srepack_appr.php` — DISCOVERED
+    - **Stock Repack Release** (`402`, level 3; SHOW) — `modul/srepack_shp.php` — DISCOVERED
+    - **Stock Repack Receipt** (`403`, level 3; SHOW) — `modul/srepack_rcp.php` — DISCOVERED
+    - **Stock Repack Receipt Approval** (`404`, level 3; SHOW) — `modul/srepack_arcp.php` — DISCOVERED
+  - **Stock Disposal** (`294`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Stock Disposal Entry** (`295`, level 3; SHOW) — `modul/disposal_entry.php` — DISCOVERED
+    - **Stock Disposal Approve** (`296`, level 3; SHOW) — `modul/disposal_appr.php` — DISCOVERED
+    - **Stock Disposal Release** (`297`, level 3; SHOW) — `modul/disposal_release_v2.php` — DISCOVERED
+    - **Stock Disposal Cancel** (`298`, level 3; SHOW) — `modul/disposal_cancel.php` — DISCOVERED
+  - **Closing Warehouse** (`443`, level 2; HIDE) — `modul/closing_view.php` — DISCOVERED
+  - **Report** (`18`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Stock Balance** (`67`, level 3; SHOW) — `modul/stock_bal.php` — DISCOVERED
+    - **Stock Transaction** (`68`, level 3; SHOW) — `modul/stock_trx_frm.php` — DISCOVERED
+    - **Stock Transaction Accounting** (`4780`, level 3; SHOW) — `modul/stock_trx_acc_frm.php` — DISCOVERED
+    - **Stock Change** (`366`, level 3; SHOW) — `modul/stock_change_frm.php` — DISCOVERED
+    - **Stock Disposal Report** (`557`, level 3; SHOW) — `modul/report_stock_disposal.php` — DISCOVERED
+    - **Stock Balance** (`4745`, level 3; HIDE) — `modul/stock_bal_ftp.php` — DISCOVERED
+    - **Sales Stock Monitoring** (`365`, level 3; SHOW) — `modul/stock_monitor.php` — DISCOVERED
+    - **Stock Card** (`480`, level 3; SHOW) — `modul/sc_rpt.php` — DISCOVERED
+    - **Average Cost** (`501`, level 3; SHOW) — `modul/avg_cost_frm_v2.php` — DISCOVERED
+    - **Stock Reserve Document** (`510`, level 3; SHOW) — `modul/stock_reserve_doc.php` — DISCOVERED
+    - **Monitoring PO Cabang** (`512`, level 3; SHOW) — `modul/rpt_po_cabang.php` — DISCOVERED
+    - **Stock Batch & Exp Date Per Item** (`544`, level 3; SHOW) — `modul/rpt_stock_batch_frm.php` — DISCOVERED
+    - **Stock In Unit & Value** (`545`, level 3; SHOW) — `modul/rpt_stock_byitem_frm.php` — DISCOVERED
+    - **Stock In Value Per Divisi Per Cabang** (`546`, level 3; HIDE) — `modul/rpt_stock_invalue_frm.php` — DISCOVERED
+    - **Report Book Purchase IC** (`596`, level 3; SHOW) — `modul/rpt_ic_frm.php` — DISCOVERED
+    - **Report Detail Book Purchase IC** (`597`, level 3; SHOW) — `modul/rpt_dtic_frm.php` — DISCOVERED
+    - **Product Price Report** (`607`, level 3; SHOW) — `modul/prd_pc_rpt.php` — DISCOVERED
+    - **Stock Level Monitoring** (`679`, level 3; SHOW) — `modul/rpt_stock_lvl_monitor.php` — DISCOVERED
+    - **Laporan Mutasi Persediaan** (`4835`, level 3; SHOW) — `modul/rpt_mutasi_stock.php` — DISCOVERED
+  - **Report Apoteker** (`518`, level 2; HIDE) — group / target unclear — DISCOVERED
+    - **Laporan Lintas Provinsi** (`519`, level 3; HIDE) — `modul/rpt_aptk_linprof.php` — DISCOVERED
+    - **Formulir Pelaporan Obat** (`520`, level 3; HIDE) — `modul/rpt_aptk_lap_obat.php` — DISCOVERED
+    - **Formulir Pelaporan Retur Obat** (`521`, level 3; HIDE) — `modul/rpt_aptk_laprtn_obat.php` — DISCOVERED
+    - **Formulir Pelaporan Pemasukan Prekursor Farmasi** (`522`, level 3; HIDE) — `modul/rpt_aptk_prekursor.php` — DISCOVERED
+    - **Formulir Pelaporan Pemasukan Retur Prekursor Farmasi** (`523`, level 3; HIDE) — `modul/rpt_aptk_rtn_prekursor.php` — DISCOVERED
+    - **Generate CSV Obat** (`550`, level 3; SHOW) — `modul/gen_csv_obat.php` — DISCOVERED
+- **Sales Order** (`4`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Sales Order NOO** (`202`, level 2; SHOW) — `modul/ord_noo.php` — DISCOVERED
+  - **Sales Order Entry** (`631`, level 2; HIDE) — `modul/ord_pre_v2.php` — DISCOVERED
+  - **Sales Order Entry** (`1713`, level 2; SHOW) — `modul/ord_pre_v4.php` — DISCOVERED
+  - **Sales Order Blocked Disc** (`4744`, level 2; HIDE) — `modul/ord_block_disc.php` — DISCOVERED
+  - **Sales Order Edit** (`4772`, level 2; HIDE) — `modul/ord_pre_edit.php` — DISCOVERED
+  - **Sales Order Upload** (`4810`, level 2; SHOW) — `modul/ord_upload.php` — DISCOVERED
+  - **Sales Order Entry** (`28`, level 2; HIDE) — `modul/ord_pre.php` — DISCOVERED
+  - **Sales Order Approval** (`106`, level 2; HIDE) — `modul/ord_appr.php` — DISCOVERED
+  - **Sales Order Approval** (`635`, level 2; SHOW) — `modul/ord_appr_v2.php` — DISCOVERED
+  - **Sales Order Approval Discount Manual** (`440`, level 2; HIDE) — `modul/ord_appr_disc_mn.php` — DISCOVERED
+  - **Sales Order Approval Blocked** (`337`, level 2; HIDE) — `modul/ord_appr_block_v3.php` — DISCOVERED
+  - **Sales Order Approval Price Change** (`4737`, level 2; SHOW) — `modul/ord_appr_prc_change.php` — DISCOVERED
+  - **Sales Order Approval Blocked** (`4746`, level 2; SHOW) — `modul/ord_appr_block_v4.php` — DISCOVERED
+  - **Sales Order Pick List** (`649`, level 2; SHOW) — `modul/ord_pick_list.php` — DISCOVERED
+  - **Sales Order Delivery** (`88`, level 2; SHOW) — `modul/shp_pre_v2.php` — DISCOVERED
+  - **Sales Order Delivery** (`561`, level 2; HIDE) — `modul/shp_pre.php` — DISCOVERED
+  - **Sales Order Delivery All** (`4740`, level 2; SHOW) — `modul/shp_pre_v3.php` — DISCOVERED
+  - **Sales Order Delivery Reprint** (`360`, level 2; SHOW) — `modul/shp_pre_reprint.php` — DISCOVERED
+  - **Sales Order Delivery Other Address** (`609`, level 2; SHOW) — `modul/shp_pre_address.php` — DISCOVERED
+  - **Delivery Expedition Pick List** (`342`, level 2; SHOW) — `modul/sjd.php` — DISCOVERED
+  - **KeyGen SO Delivery Reprint** (`369`, level 2; HIDE) — `modul/shp_reprint_keygen.php` — DISCOVERED
+  - **Sales Order POD** (`89`, level 2; SHOW) — `modul/pod_pre.php` — DISCOVERED
+  - **Sales Order POD ALL** (`4757`, level 2; SHOW) — `modul/pod_pre_v3.php` — DISCOVERED
+  - **Sales Order POD Edit** (`4795`, level 2; SHOW) — `modul/pod_pre_v5.php` — DISCOVERED
+  - **Sales Order POD Edit** (`4798`, level 2; HIDE) — `modul/pod_pre_v5.php` — DISCOVERED
+  - **Sales Order POD Edit** (`359`, level 2; HIDE) — `modul/pod_pre_edit.php` — DISCOVERED
+  - **Sales Order POD Edit** (`4775`, level 2; HIDE) — `modul/pod_pre_edit.php` — DISCOVERED
+  - **POD Cash Collection** (`381`, level 2; SHOW) — `modul/ord_cash_collection.php` — DISCOVERED
+  - **Sales Order Invoicing** (`105`, level 2; SHOW) — `modul/inv_pre.php` — DISCOVERED
+  - **Sales Order Print Invoice** (`113`, level 2; SHOW) — `modul/ord_inv_pre.php` — DISCOVERED
+  - **Rekap Surat Jalan Ke Finace** (`364`, level 2; HIDE) — `modul/rpt_sj_fin.php` — DISCOVERED
+  - **Sales Order Print Invoice Disposal** (`4817`, level 2; SHOW) — `modul/inv_disposal_print.php` — DISCOVERED
+  - **Penyerahan Faktur Ke Inkasso** (`339`, level 2; SHOW) — `modul/faktur_fin.php` — DISCOVERED
+    - **Entry by Admin** (`478`, level 3; SHOW) — `modul/faktur_fin.php` — DISCOVERED
+    - **Verifikasi by Inkaso** (`479`, level 3; SHOW) — `modul/faktur_fin_appr.php` — DISCOVERED
+  - **Opname Faktur** (`454`, level 2; HIDE) — `modul/opname_doc.php` — DISCOVERED
+    - **Opname Faktur Initiate** (`465`, level 3; SHOW) — `modul/opname_doc.php` — DISCOVERED
+    - **Opname Faktur Update Status** (`466`, level 3; SHOW) — `modul/opname_doc_upd.php` — DISCOVERED
+    - **Report konfirmasi Invoice** (`457`, level 3; SHOW) — `modul/rpt_confirminv.php` — DISCOVERED
+  - **Sales Order Return** (`198`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Sales Return Entry** (`199`, level 3; SHOW) — `modul/ord_retur_v3.php` — DISCOVERED
+    - **Sales Return Entry** (`634`, level 3; HIDE) — `modul/ord_retur_v2.php` — DISCOVERED
+    - **Sales Return Approval** (`200`, level 3; SHOW) — `modul/ord_retappr.php` — DISCOVERED
+    - **Sales Return Approval Price Change** (`4738`, level 3; SHOW) — `modul/ord_retappr_prc_change.php` — DISCOVERED
+    - **Sales Return Invoice** (`201`, level 3; SHOW) — `modul/ord_retinv.php` — DISCOVERED
+    - **Sales Return Invoice Print** (`204`, level 3; SHOW) — `modul/ord_retinv_print.php` — DISCOVERED
+    - **Sales Return Invoice Cancel** (`300`, level 3; SHOW) — `modul/ord_retinv_cancel.php` — DISCOVERED
+  - **Sales Order Swap** (`205`, level 2; SHOW) — `modul/so_movement.php` — DISCOVERED
+    - **Swap Stock Entry** (`288`, level 3; SHOW) — `modul/so_movement.php` — DISCOVERED
+    - **Swap Stock Approve** (`289`, level 3; SHOW) — `modul/so_moveappr.php` — DISCOVERED
+    - **Swap Stock Release** (`290`, level 3; SHOW) — `modul/so_moverel.php` — DISCOVERED
+    - **Swap Stock Cancel** (`291`, level 3; SHOW) — `modul/so_movecl.php` — DISCOVERED
+    - **Swap Stock Print** (`672`, level 3; SHOW) — `modul/so_moveprint.php` — DISCOVERED
+  - **Expenditure** (`329`, level 2; HIDE) — group / target unclear — DISCOVERED
+    - **Expenditure Entry** (`330`, level 3; SHOW) — `modul/exp_ent.php` — DISCOVERED
+    - **Expenditure Approval** (`331`, level 3; SHOW) — `modul/exp_appr.php` — DISCOVERED
+    - **Expenditure Delivery** (`332`, level 3; HIDE) — `modul/exp_deliv.php` — DISCOVERED
+    - **Expenditure POD** (`333`, level 3; HIDE) — `modul/exp_pod.php` — DISCOVERED
+    - **Expenditure Report** (`336`, level 3; SHOW) — `modul/exp_rpt.php` — DISCOVERED
+  - **Sales Order Pre-Shipping Print** (`462`, level 2; HIDE) — `modul/preshp_view.php` — DISCOVERED
+  - **Generate & Upload Sales Order & Sales Return** (`338`, level 2; HIDE) — `modul/gen_upl_so_sr.php` — DISCOVERED
+  - **Sales Order Cancel** (`123`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Cancel Order** (`249`, level 3; SHOW) — `modul/cancel_ord.php` — DISCOVERED
+    - **Cancel Delivery** (`263`, level 3; SHOW) — `modul/cancel_ship.php` — DISCOVERED
+    - **Cancel Partial Reserve** (`670`, level 3; SHOW) — `modul/cancel_partial_rsv.php` — DISCOVERED
+    - **Cancel POD** (`264`, level 3; SHOW) — `modul/cancel_pod.php` — DISCOVERED
+    - **Cancel Invoice** (`250`, level 3; SHOW) — `modul/cancel_inv.php` — DISCOVERED
+  - **Report** (`29`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Sales Detail** (`72`, level 3; SHOW) — `modul/sales_01_frm.php` — DISCOVERED
+    - **Sales by Time Series** (`74`, level 3; SHOW) — `modul/sales_ts_frm.php` — DISCOVERED
+    - **Sales by Frekwensi** (`75`, level 3; HIDE) — `modul/sales_fk_frm.php` — DISCOVERED
+    - **Sales by Customer** (`76`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **Sales by Product** (`77`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **Service Level Monitoring** (`78`, level 3; SHOW) — `modul/serlev_order_frm.php` — DISCOVERED
+    - **Sales Trend** (`273`, level 3; SHOW) — `modul/sales_td_frm.php` — DISCOVERED
+    - **Invoice by Payment Type** (`121`, level 3; SHOW) — `modul/inv_paytype_frm.php` — DISCOVERED
+    - **Daily Settlement** (`212`, level 3; HIDE) — `modul/so_settleman.php` — DISCOVERED
+    - **Invoice Report** (`353`, level 3; SHOW) — `modul/inv_rpt.php` — DISCOVERED
+    - **Summary Packing** (`362`, level 3; SHOW) — `modul/rpt_summary_pack.php` — DISCOVERED
+    - **Order Detail** (`363`, level 3; SHOW) — `modul/rpt_ord_detail.php` — DISCOVERED
+    - **Report Order From SFA** (`372`, level 3; HIDE) — `modul/order_sfa.php` — DISCOVERED
+    - **Customer Sales Discount Achievement** (`380`, level 3; SHOW) — `modul/cust_sales_disc_ach.php` — DISCOVERED
+    - **s Profitability** (`397`, level 3; SHOW) — `modul/rpt_slsprofit.php` — DISCOVERED
+    - **Daily Omzet By Salesman** (`504`, level 3; SHOW) — `modul/report_omz_sls_v2.php` — DISCOVERED
+    - **Daily Omzet By Divisi** (`506`, level 3; SHOW) — `modul/report_omz_div_v2.php` — DISCOVERED
+    - **Daily Omzet By Sector** (`507`, level 3; SHOW) — `modul/report_omz_sec_v2.php` — DISCOVERED
+    - **Omzet Invoice By Divisi By Branch** (`528`, level 3; SHOW) — `modul/rpt_omzet_inv_bybrdiv.php` — DISCOVERED
+    - **Omzet Sales Vs Target By Divisi By Branch** (`529`, level 3; SHOW) — `modul/rpt_omzet_st.php` — DISCOVERED
+    - **Omzet SPR By Divisi By Branch** (`530`, level 3; SHOW) — `modul/rpt_omzet_shp_bybrdiv.php` — DISCOVERED
+    - **Total Omzet Per Branch Per Principal** (`539`, level 3; SHOW) — `modul/rpt_total_omzet_br_principal.php` — DISCOVERED
+    - **Total Omzet Per Divisi** (`540`, level 3; SHOW) — `modul/rpt_total_omzet_divisi.php` — DISCOVERED
+    - **XPDC Order Shipment** (`508`, level 3; SHOW) — `modul/report_xpdc_ship.php` — DISCOVERED
+    - **XPDC Order Swap** (`674`, level 3; SHOW) — `modul/report_xpdc_swap.php` — DISCOVERED
+    - **XPDC Invoice** (`509`, level 3; SHOW) — `modul/report_xpdc_inv.php` — DISCOVERED
+    - **Average Discount By Divisi By Sectoral By Branch** (`525`, level 3; SHOW) — `modul/report_avg_disc.php` — DISCOVERED
+    - **Sales Retur by Divisi by Sectoral by Branch** (`514`, level 3; SHOW) — `modul/report_rtn_sec.php` — DISCOVERED
+    - **Sales vs Target & Growth by Divisi by Branch** (`515`, level 3; SHOW) — `modul/report_slvtg.php` — DISCOVERED
+    - **Sales by Sector by Cabang** (`516`, level 3; SHOW) — `modul/report_sec_cab.php` — DISCOVERED
+    - **Sales in Unit & Value** (`517`, level 3; SHOW) — `modul/rpt_item_value.php` — DISCOVERED
+    - **Sales By Outlet** (`533`, level 3; SHOW) — `modul/report_sls_outlet.php` — DISCOVERED
+    - **Sales Return By Outlet** (`599`, level 3; SHOW) — `modul/report_retsls_outlet.php` — DISCOVERED
+    - **SPR By Outlet** (`663`, level 3; SHOW) — `modul/report_spr_outlet.php` — DISCOVERED
+    - **Sales By Sector By Cabang (Khusus KOKITA)** (`534`, level 3; HIDE) — `modul/report_sec1.php` — DISCOVERED
+    - **Sales By Sector By Divisi By Branch** (`535`, level 3; SHOW) — `modul/report_sec2.php` — DISCOVERED
+    - **Sales By Sector By Month (Khusus HAWPAR)** (`536`, level 3; HIDE) — `modul/report_sec3.php` — DISCOVERED
+    - **Sales Retur By Divisi By Sectoral By Branch** (`537`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **Sales Vs Target Vs Growth By Divisi By Branch** (`538`, level 3; HIDE) — `modul/report_stg.php` — DISCOVERED
+    - **Achievement Sales Per Sector** (`531`, level 3; SHOW) — `modul/rpt_ach_slspsec.php` — DISCOVERED
+    - **Report Claim DPC** (`505`, level 3; SHOW) — `modul/rpt_claim_dpc_frm.php` — DISCOVERED
+    - **Report Claim Bonus & Sample** (`548`, level 3; SHOW) — `modul/rpt_claim_promosi_frm.php` — DISCOVERED
+    - **Report Claim Bonus (Per Cabang)** (`553`, level 3; SHOW) — `modul/rpt_claim_bns_frm.php` — DISCOVERED
+    - **Report Claim Sample (Per Cabang)** (`554`, level 3; SHOW) — `modul/rpt_claim_smp_frm.php` — DISCOVERED
+    - **Report Sample** (`602`, level 3; SHOW) — `modul/rpt_sample.php` — DISCOVERED
+    - **Report Claim DPC V2** (`4822`, level 3; SHOW) — `modul/rpt_claim_dpc_frm_v2.php` — DISCOVERED
+    - **Sales by Item vs Target vs Growth** (`549`, level 3; SHOW) — `modul/report_sls_item.php` — DISCOVERED
+    - **List Outlet** (`527`, level 3; SHOW) — `modul/report_list_out.php` — DISCOVERED
+    - **Report Sales Return Of Tax Invoice** (`574`, level 3; SHOW) — `modul/rpt_taxinv.php` — DISCOVERED
+    - **Invoice Cancel Report** (`598`, level 3; SHOW) — `modul/rpt_cancel_inv.php` — DISCOVERED
+    - **EO By Item** (`526`, level 3; SHOW) — `modul/report_eo.php` — DISCOVERED
+    - **Total Sales HNA by Group Divisi By Cabang** (`659`, level 3; HIDE) — `modul/rpt_sales_hna.php` — DISCOVERED
+    - **Total Sales, EO, EC, By Salesman By Cabang** (`660`, level 3; HIDE) — `modul/rpt_sales_eoec.php` — DISCOVERED
+    - **Sales By Divisi in Value** (`661`, level 3; HIDE) — `modul/rpt_sales_div.php` — DISCOVERED
+    - **Sales By Sector in Value & EO** (`662`, level 3; HIDE) — `modul/rpt_sales_sec.php` — DISCOVERED
+    - **Sales Order Delivery Print** (`603`, level 3; HIDE) — `modul/shp_print.php` — DISCOVERED
+    - **Customer Stock History Report** (`4750`, level 3; HIDE) — `modul/rpt_cust_stock.php` — DISCOVERED
+    - **FMS Stock Movement Report** (`4753`, level 3; HIDE) — `modul/rpt_fms_stock_movement.php` — DISCOVERED
+- **Account Receivable** (`5`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **AR Parameter** (`30`, level 2; HIDE) — group / target unclear — DISCOVERED
+  - **AR Payment (ALL)** (`4767`, level 2; SHOW) — `modul/ar_payment.php` — DISCOVERED
+  - **AR Payment (ALL)** (`4769`, level 2; HIDE) — `modul/ar_payment.php` — DISCOVERED
+  - **AR Security** (`32`, level 2; HIDE) — group / target unclear — DISCOVERED
+  - **AR Manual Posting** (`153`, level 2; HIDE) — `modul/ar_inf.php` — DISCOVERED
+  - **Invoice Type** (`31`, level 2; HIDE) — group / target unclear — DISCOVERED
+  - **BG Entry** (`177`, level 2; SHOW) — `modul/cb_bgent.php` — DISCOVERED
+  - **AR Transaction** (`33`, level 2; HIDE) — group / target unclear — DISCOVERED
+  - **BG Update Status** (`179`, level 2; SHOW) — `modul/cb_bgupd.php` — DISCOVERED
+  - **DTH Entry** (`175`, level 2; SHOW) — `modul/ar_iksent.php` — DISCOVERED
+  - **DTH Entry Coba** (`483`, level 2; HIDE) — `modul/arc_iksent.php` — DISCOVERED
+  - **Rekap Penerimaan Uang Tunai** (`503`, level 2; SHOW) — `modul/ar_rekpen.php` — DISCOVERED
+  - **Invoice Payment** (`156`, level 2; SHOW) — `modul/ar_depobank.php` — DISCOVERED
+  - **Invoice Payment (from SFA)** (`237`, level 2; SHOW) — `modul/ar_depobank_sfa.php` — DISCOVERED
+  - **Invoice Payment (BG)** (`292`, level 2; SHOW) — `modul/ar_depobank_bg.php` — DISCOVERED
+  - **Invoice Payment (Bank Transfer)** (`382`, level 2; HIDE) — `modul/cb_trans.php` — DISCOVERED
+  - **Invoice Payment (Bank Transfer)** (`703`, level 2; SHOW) — `modul/cb_trans_v2.php` — DISCOVERED
+  - **Invoice Payment (None Stock)** (`4773`, level 2; SHOW) — `modul/cb_trans_non_new.php` — DISCOVERED
+  - **Cancel Invoice Payment** (`361`, level 2; SHOW) — `modul/ar_clcashpayment.php` — DISCOVERED
+  - **Invoice Payment (Down Payment)** (`367`, level 2; SHOW) — `modul/ar_depobank_dp.php` — DISCOVERED
+  - **Transfer Down Payment** (`485`, level 2; SHOW) — `modul/ar_dp_trans.php` — DISCOVERED
+  - **Cancel Down Payment (From Bank Transfer)** (`640`, level 2; SHOW) — `modul/ar_voidtrf.php` — DISCOVERED
+  - **CN Entry** (`178`, level 2; SHOW) — `modul/ar_cne.php` — DISCOVERED
+  - **CN Entry Approve** (`386`, level 2; SHOW) — `modul/cn_ent_appr.php` — DISCOVERED
+  - **CN Allocation** (`262`, level 2; SHOW) — `modul/cn_allocation.php` — DISCOVERED
+  - **CN Allocation Approve** (`376`, level 2; SHOW) — `modul/cn_appr.php` — DISCOVERED
+  - **Request Cancel Collection SFA** (`448`, level 2; SHOW) — `modul/ar_depobank_sfa_clreq.php` — DISCOVERED
+  - **Approve Request Cancel Collection SFA** (`449`, level 2; SHOW) — `modul/ar_depobank_sfa_clreq_appr.php` — DISCOVERED
+  - **Invoice Payment (Titipan Cabang)** (`586`, level 2; SHOW) — `modul/ar_titipan.php` — DISCOVERED
+  - **Transfer / Clearing Titipan Cabang** (`612`, level 2; SHOW) — `modul/trf_titipan.php` — DISCOVERED
+  - **Invoice Payment (Nota Kredit Cabang)** (`492`, level 2; SHOW) — `modul/ar_depobank_nk.php` — DISCOVERED
+  - **Remapping Bill To Invoice** (`571`, level 2; SHOW) — `modul/remap_inv.php` — DISCOVERED
+  - **CN Entry Approve** (`394`, level 2; HIDE) — `modul/cn_ent_appr.php` — DISCOVERED
+  - **Report** (`34`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **AR Balance** (`79`, level 3; SHOW) — `modul/ar_balance.php` — DISCOVERED
+    - **AR Aging as-of** (`80`, level 3; SHOW) — `modul/ar_inv_age_sum.php` — DISCOVERED
+    - **AR Aging as-of V2** (`4831`, level 3; SHOW) — `modul/ar_inv_age_sum_v2.php` — DISCOVERED
+    - **AR Cards** (`81`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **Invoice Payment Report** (`302`, level 3; SHOW) — `modul/ar_depo_report.php` — DISCOVERED
+    - **Down Payment Customer** (`377`, level 3; SHOW) — `modul/ar_downpayment.php` — DISCOVERED
+    - **AR Report** (`379`, level 3; SHOW) — `modul/ar_rpt.php` — DISCOVERED
+    - **Account Receivable Card** (`482`, level 3; SHOW) — `modul/arcard_rpt.php` — DISCOVERED
+    - **BG Reason Report** (`398`, level 3; SHOW) — `modul/cb_bgreason.php` — DISCOVERED
+    - **AR By Invoice** (`475`, level 3; HIDE) — `modul/rpt_ar_by_inv.php` — DISCOVERED
+    - **Report AR By Invoice** (`481`, level 3; SHOW) — `modul/rpt_ar_by_inv_v2.php` — DISCOVERED
+    - **Report Effective Call** (`484`, level 3; SHOW) — `modul/ec_rpt.php` — DISCOVERED
+    - **Report AR Collection** (`513`, level 3; SHOW) — `modul/rpt_ar_coll.php` — DISCOVERED
+    - **Rekap AR Per Cabang Per Sector** (`541`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **Rekap AR Per Divisi Per Cabang** (`542`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **Rekap AR Per Divisi Per Sector** (`543`, level 3; HIDE) — group / target unclear — DISCOVERED
+    - **AR Aging as-of Pusat** (`566`, level 3; SHOW) — `modul/ar_inv_age_pst.php` — DISCOVERED
+    - **AR Aging** (`608`, level 3; SHOW) — `modul/ar_aging.php` — DISCOVERED
+    - **AR Aging V2** (`4837`, level 3; SHOW) — `modul/ar_aging_v2.php` — DISCOVERED
+    - **Report Nota Kredit & Titipan** (`632`, level 3; SHOW) — `modul/rpt_nk_tpn.php` — DISCOVERED
+    - **AR Aging as-of Pusat V2** (`4836`, level 3; SHOW) — `modul/ar_inv_age_pst_v2.php` — DISCOVERED
+- **Account Payable** (`154`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Vendor Invoice Matching** (`155`, level 2; HIDE) — `modul/ap_invm.php` — DISCOVERED
+  - **Vendor Invoice Matching** (`2724`, level 2; HIDE) — `modul/ap_invm_v3.php` — DISCOVERED
+  - **AP Tax Change** (`4743`, level 2; SHOW) — `modul/ap_tax_change.php` — DISCOVERED
+  - **Vendor Invoice Matching** (`4794`, level 2; SHOW) — `modul/ap_invm_v4.php` — DISCOVERED
+  - **Vendor Invoice Matching** (`4797`, level 2; HIDE) — `modul/ap_invm_v4.php` — DISCOVERED
+  - **Cancel Invoice Matching** (`564`, level 2; SHOW) — `modul/ap_clinvm.php` — DISCOVERED
+  - **DN Entry** (`181`, level 2; SHOW) — `modul/ap_dne.php` — DISCOVERED
+  - **DN Approval** (`490`, level 2; SHOW) — `modul/ap_dne_appr.php` — DISCOVERED
+  - **DN Delete Approval** (`606`, level 2; SHOW) — `modul/ap_del_dne_appr.php` — DISCOVERED
+  - **Allocation A/P Items** (`157`, level 2; SHOW) — `modul/ap_allcitem.php` — DISCOVERED
+  - **Allocation A/P Items Approval** (`488`, level 2; SHOW) — `modul/ap_allcitem_appr.php` — DISCOVERED
+  - **Payment Request Plan** (`158`, level 2; SHOW) — `modul/ap_payrpl.php` — DISCOVERED
+  - **Payment Request Print** (`642`, level 2; HIDE) — `modul/ap_payrPr.php` — DISCOVERED
+  - **Generate & Payment Voucher** (`159`, level 2; SHOW) — `modul/ap_genpayvch.php` — DISCOVERED
+  - **Voucher Approval** (`160`, level 2; HIDE) — `modul/ap_payauth.php` — DISCOVERED
+  - **Release Check** (`161`, level 2; SHOW) — `modul/ap_relcheck.php` — DISCOVERED
+  - **Unrelease Check** (`552`, level 2; SHOW) — `modul/ap_unrel.php` — DISCOVERED
+  - **Bank Receipt AP** (`4841`, level 2; SHOW) — `modul/ap_bank_receipt.php` — DISCOVERED
+  - **Other Vendor Invoice** (`643`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Other Vendor Invoice Entry** (`180`, level 3; SHOW) — `modul/ap_cne.php` — DISCOVERED
+    - **Other Vendor Invoice Approval** (`489`, level 3; SHOW) — `modul/ap_cne_appr.php` — DISCOVERED
+    - **Other Vendor Invoice Void** (`645`, level 3; SHOW) — `modul/ap_void_cne.php` — DISCOVERED
+    - **Other Vendor Invoice Matching** (`610`, level 3; HIDE) — `modul/ap_oth_invm.php` — DISCOVERED
+    - **Other Cancel Invoice Matching** (`611`, level 3; HIDE) — `modul/ap_oth_clinvm.php` — DISCOVERED
+    - **Other Payment Request Plan** (`613`, level 3; SHOW) — `modul/ap_oth_payrpl.php` — DISCOVERED
+    - **Other Generate & Payment Voucher** (`614`, level 3; SHOW) — `modul/ap_oth_genpayvch.php` — DISCOVERED
+    - **Other Release Check** (`615`, level 3; SHOW) — `modul/ap_oth_relcheck.php` — DISCOVERED
+    - **Other Unrelease Check** (`616`, level 3; SHOW) — `modul/ap_oth_unrel.php` — DISCOVERED
+  - **Settlement Claim with Bank Receipt** (`4796`, level 2; SHOW) — `modul/ap_claim_receipt.php` — DISCOVERED
+  - **Settlement Claim with Bank Receipt V2** (`4834`, level 2; SHOW) — `modul/ap_claim_receipt_v2.php` — DISCOVERED
+  - **Other Vendor Invoice Expenses** (`644`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Other Vendor Invoice Expenses Entry** (`646`, level 3; SHOW) — `modul/ap_exp_cne.php` — DISCOVERED
+    - **Other Vendor Invoice Expenses Approve** (`647`, level 3; SHOW) — `modul/ap_exp_cne_appr.php` — DISCOVERED
+    - **Other Vendor Invoice Expenses Void** (`648`, level 3; SHOW) — `modul/ap_exp_void_cne.php` — DISCOVERED
+  - **Report** (`162`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Account Payable Aging Report** (`163`, level 3; SHOW) — `modul/ap_rpt_accpayaging.php` — DISCOVERED
+    - **Account Payable Balance** (`340`, level 3; SHOW) — `modul/ap_rpt_balance.php` — DISCOVERED
+    - **Account Payable Card** (`341`, level 3; SHOW) — `modul/ap_rpt_card.php` — DISCOVERED
+    - **Account Payable Voucher Report** (`375`, level 3; SHOW) — `modul/rpt_ap_voucher.php` — DISCOVERED
+    - **Payment Plan Report** (`491`, level 3; SHOW) — `modul/ap_rb_rpt.php` — DISCOVERED
+    - **AP Detail** (`4846`, level 3; SHOW) — `modul/ap_dtl.php` — DISCOVERED
+    - **AP Change** (`669`, level 3; SHOW) — `modul/report_ap_change.php` — DISCOVERED
+    - **Report PPH 23** (`4803`, level 3; SHOW) — `modul/report_pph23.php` — DISCOVERED
+    - **Report Claim** (`4799`, level 3; SHOW) — `modul/report_ap_claim.php` — DISCOVERED
+    - **Report Claim** (`4802`, level 3; HIDE) — `modul/report_ap_claim.php` — DISCOVERED
+    - **Report Claim V2** (`4826`, level 3; SHOW) — `modul/report_ap_claim_v2.php` — DISCOVERED
+- **Cash and Bank** (`164`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Receipt Entry** (`165`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Receipt Voucher Form** (`167`, level 3; SHOW) — `modul/cb_rcpvoufrm.php` — DISCOVERED
+    - **Other Cash and Bank Receipt Entry** (`169`, level 3; SHOW) — group / target unclear — DISCOVERED
+      - **Other Receipt** (`168`, level 3; SHOW) — `modul/cb_othreceipt.php` — DISCOVERED
+      - **Void Cash and Bank Receipt** (`170`, level 3; SHOW) — `modul/cb_othvoidrcp.php` — DISCOVERED
+  - **Payment Entry** (`166`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Payment Voucher Form** (`171`, level 3; SHOW) — `modul/cb_payvchfrm.php` — DISCOVERED
+    - **Other Payment** (`172`, level 3; SHOW) — group / target unclear — DISCOVERED
+      - **Other Cash & Bank Payment** (`173`, level 3; SHOW) — `modul/cb_othpay.php` — DISCOVERED
+      - **Void Cash & Bank Payment** (`174`, level 3; SHOW) — `modul/cb_othvoidpay.php` — DISCOVERED
+  - **Entry Bank Garansi** (`4811`, level 2; SHOW) — `modul/cb_bank_garansi.php` — DISCOVERED
+  - **Internal Bank Transfer** (`176`, level 2; SHOW) — `modul/cb_banktrans.php` — DISCOVERED
+  - **Cash Before Delivery for SO** (`2713`, level 2; HIDE) — `modul/cb_so_cbd.php` — DISCOVERED
+  - **Receipt For Sales Order Advance Payment** (`2715`, level 2; SHOW) — `modul/cb_advinvoice.php` — DISCOVERED
+  - **Cash Advance For Salesman/Driver** (`2714`, level 2; SHOW) — `modul/cb_advcash_srdr.php` — DISCOVERED
+  - **Verifikasi Cash Advance For Salesman/Driver** (`2733`, level 2; SHOW) — `modul/cb_veradvcash_srdr.php` — DISCOVERED
+  - **Report** (`354`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Cash & Bank Balance Statement** (`355`, level 3; SHOW) — `modul/cb_bs.php` — DISCOVERED
+    - **Cash & Bank Transaction Status** (`356`, level 3; HIDE) — `modul/cb_ts.php` — DISCOVERED
+    - **Cash & Bank Distribution Status** (`357`, level 3; HIDE) — `modul/cb_ds.php` — DISCOVERED
+    - **Report DFC** (`396`, level 3; HIDE) — `modul/cb_rpt_disttxn.php` — DISCOVERED
+    - **Report Outstanding Giro** (`487`, level 3; SHOW) — `modul/og_rpt.php` — DISCOVERED
+    - **Report Bon Gantung** (`4742`, level 3; SHOW) — `modul/rpt_bongan.php` — DISCOVERED
+    - **Report Voucher** (`558`, level 3; SHOW) — `modul/report_voucher.php` — DISCOVERED
+- **Journal Memorial** (`459`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Journal Memorial Entry** (`460`, level 2; SHOW) — `modul/jm_othpay.php` — DISCOVERED
+  - **Void Journal Memorial** (`461`, level 2; SHOW) — `modul/jm_othvoidpay.php` — DISCOVERED
+- **Tax** (`325`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Tax Booking Number** (`384`, level 2; SHOW) — `modul/tax_booking.php` — DISCOVERED
+  - **Tax Proses** (`326`, level 2; SHOW) — `modul/tax_proses.php` — DISCOVERED
+  - **Tax Print** (`327`, level 2; SHOW) — `modul/tax_print.php` — DISCOVERED
+  - **Reset Tax Invoice** (`495`, level 2; SHOW) — `modul/tax_inv_reset.php` — DISCOVERED
+  - **Transfer Tax Booking Number** (`4778`, level 2; HIDE) — `modul/transfer_tax_booking.php` — DISCOVERED
+  - **PO Retur** (`343`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Tax PO Retur Proses** (`344`, level 3; SHOW) — `modul/tax_po_ret_proses.php` — DISCOVERED
+    - **Tax PO Retur Print** (`345`, level 3; SHOW) — `modul/tax_po_ret_print.php` — DISCOVERED
+  - **Report** (`594`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **VAT In Report** (`675`, level 3; SHOW) — `modul/rpt_vat_in.php` — DISCOVERED
+    - **VAT In Non PPN Report** (`4824`, level 3; SHOW) — `modul/rpt_vat_in_nonppn.php` — DISCOVERED
+    - **Tax Invoice Report** (`595`, level 3; SHOW) — `modul/resettax_rpt.php` — DISCOVERED
+    - **VAT Out Report** (`676`, level 3; SHOW) — `modul/rpt_vat_out.php` — DISCOVERED
+    - **VAT Out Report V2** (`4765`, level 3; HIDE) — `modul/rpt_vat_out_v2.php` — DISCOVERED
+    - **Tax History Transfer Booking** (`4777`, level 3; HIDE) — `modul/tax_hist_trans_book.php` — DISCOVERED
+  - **Tax Export XML** (`4829`, level 2; SHOW) — `modul/tax_export.php` — DISCOVERED
+  - **Tax Export XML Customer Non NPWP** (`4830`, level 2; SHOW) — `modul/tax_export_non_npwp.php` — DISCOVERED
+  - **Customer Non NPWP** (`4813`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Tax Proses Customer Non NPWP** (`4814`, level 2; SHOW) — `modul/tax_proses_non_npwp.php` — DISCOVERED
+    - **Tax Print Customer Non NPWP** (`4815`, level 2; SHOW) — `modul/tax_print_non_npwp.php` — DISCOVERED
+- **General Ledger** (`309`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **General Journal** (`310`, level 2; HIDE) — `modul/gl_jurnal.php` — DISCOVERED
+  - **Recurring Journal** (`315`, level 2; HIDE) — `modul/rec_jurnal.php` — DISCOVERED
+  - **Sub Ledger Journal Interface** (`316`, level 2; HIDE) — `modul/gl_sub_ledger_jurnal.php` — DISCOVERED
+  - **Sub Ledger Journal Interface** (`668`, level 2; HIDE) — `modul/gl_sub_ledger_jurnal_v2.php` — DISCOVERED
+  - **Sub Ledger Journal** (`4748`, level 2; HIDE) — `modul/gl_sub_ledger_jurnal_v3.php` — DISCOVERED
+  - **Sub Ledger Journal** (`4812`, level 2; SHOW) — `modul/gl_sub_ledger_jurnal_v4.php` — DISCOVERED
+  - **Inventory Journal Interface** (`317`, level 2; HIDE) — `modul/gl_inventory_jurnal.php` — DISCOVERED
+  - **Batch Poster** (`311`, level 2; HIDE) — `modul/batch_poster.php` — DISCOVERED
+  - **Batch Detail Listing** (`312`, level 2; HIDE) — `modul/gl_batch_detail.php` — DISCOVERED
+  - **GL Utilities** (`385`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Batch Status Reset** (`313`, level 3; HIDE) — `modul/batch_reset.php` — DISCOVERED
+    - **Upload Jurnal Memorial** (`588`, level 3; SHOW) — `modul/upt_jm.php` — DISCOVERED
+    - **Batch Voiding** (`314`, level 3; HIDE) — `modul/batch_voiding.php` — DISCOVERED
+    - **GL Reset Interface** (`318`, level 3; HIDE) — `modul/gl_reset_interface.php` — DISCOVERED
+    - **GL Unpost** (`319`, level 3; HIDE) — `modul/gl_unpost.php` — DISCOVERED
+    - **GL Balance** (`565`, level 3; SHOW) — `modul/adm_coa_balance_v2.php` — DISCOVERED
+  - **Report** (`348`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Ledger Report** (`562`, level 3; SHOW) — `modul/gl_rpt_buku_besar_v2.php` — DISCOVERED
+    - **Trial Balance** (`358`, level 3; SHOW) — `modul/tb_monthly_v3.php` — DISCOVERED
+    - **Income Statement** (`4805`, level 3; SHOW) — `modul/is_company_v4.php` — DISCOVERED
+    - **Balance Sheet** (`4804`, level 3; SHOW) — `modul/bs_company_v4.php` — DISCOVERED
+    - **Chart Of Account Report** (`473`, level 3; HIDE) — `modul/rpt_gl_chart.php` — DISCOVERED
+    - **Ledger Report** (`511`, level 3; HIDE) — `modul/ledger_big.php` — DISCOVERED
+    - **General Ledger By Account** (`378`, level 3; HIDE) — `modul/rpt_gl_account.php` — DISCOVERED
+    - **Balance Sheet V5** (`4832`, level 3; SHOW) — `modul/bs_company_v5.php` — DISCOVERED
+    - **Income Statement** (`350`, level 3; HIDE) — `modul/is_company_v3.php` — DISCOVERED
+    - **Income Statement V5** (`4833`, level 3; SHOW) — `modul/is_company_v5.php` — DISCOVERED
+    - **Balance Sheet** (`349`, level 3; HIDE) — `modul/bs_company_v2.php` — DISCOVERED
+- **Sales Force** (`185`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Input Absensi Salesman** (`446`, level 2; SHOW) — `modul/adm_presensi.php` — DISCOVERED
+  - **Approval Cash Advance Salesman/Driver** (`2716`, level 2; SHOW) — `modul/sfa_advance_srdr.php` — DISCOVERED
+  - **Dashboard** (`209`, level 2; HIDE) — `modul/sfa_dashboard.php` — DISCOVERED
+  - **ETMS** (`269`, level 2; HIDE) — group / target unclear — DISCOVERED
+    - **Electronic Teritory Management System** (`188`, level 3; SHOW) — `modul/sfa_etms.php` — DISCOVERED
+    - **Create Job For ETMS Request** (`229`, level 3; SHOW) — `modul/sfa_etms_request.php` — DISCOVERED
+    - **ETMS Request** (`238`, level 3; SHOW) — `modul/sfa_etms_byrequest.php` — DISCOVERED
+    - **ETMS Focus** (`239`, level 3; SHOW) — `modul/sfa_etms_focus.php` — DISCOVERED
+  - **Salesman Evaluation** (`270`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Route Activity Analysis** (`225`, level 3; SHOW) — `modul/sfa_analisa.php` — DISCOVERED
+    - **Route Map Salesman** (`240`, level 3; SHOW) — `modul/sfa_etms_sr_route.php` — DISCOVERED
+    - **Compare Coverage** (`231`, level 3; SHOW) — `modul/sfa_compare_cov.php` — DISCOVERED
+    - **Tracker** (`189`, level 3; SHOW) — `modul/sfa_tracker.php` — DISCOVERED
+  - **Report** (`190`, level 2; SHOW) — `modul/sfa_analisa.php` — DISCOVERED
+    - **Area Coverage Plan** (`226`, level 3; SHOW) — `modul/sfa_pjp.php` — DISCOVERED
+    - **Exception Area Coverage Plan** (`227`, level 3; SHOW) — `modul/sfa_pjp_ex.php` — DISCOVERED
+    - **Exception Sales** (`232`, level 3; SHOW) — `modul/sfa_sales_ex.php` — DISCOVERED
+    - **Order Out Of Area** (`230`, level 3; SHOW) — `modul/sfa_order_outoa.php` — DISCOVERED
+    - **Reason Of Not Order** (`234`, level 3; SHOW) — `modul/sfa_report_unfullfillment.php` — DISCOVERED
+    - **Sales Realisation By Monthly** (`235`, level 3; SHOW) — `modul/sfa_target_vs_real_monthly.php` — DISCOVERED
+    - **Sales Realisation By Daily** (`236`, level 3; SHOW) — `modul/sfa_target_vs_real_daily.php` — DISCOVERED
+    - **Sales Realisation vs Target Salesman** (`351`, level 3; SHOW) — `modul/sfa_target_vs_realisation.php` — DISCOVERED
+    - **Pareto by Customer** (`243`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **By Value** (`244`, level 3; SHOW) — `modul/sfa_top30_customer.php` — DISCOVERED
+      - **By Qty** (`245`, level 3; SHOW) — `modul/sfa_top30_qty_customer.php` — DISCOVERED
+    - **Pareto by Product** (`246`, level 3; HIDE) — group / target unclear — DISCOVERED
+      - **By Value** (`247`, level 3; SHOW) — `modul/sfa_top30_product.php` — DISCOVERED
+      - **By Qty** (`248`, level 3; SHOW) — `modul/sfa_top30_qty_product.php` — DISCOVERED
+    - **Cost Salesman** (`260`, level 3; SHOW) — `modul/report_cost.php` — DISCOVERED
+    - **SR Message** (`447`, level 3; SHOW) — `modul/report_sr_message.php` — DISCOVERED
+    - **Report Collection** (`498`, level 3; SHOW) — `modul/report_collection.php` — DISCOVERED
+- **System and Utility** (`101`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Import Export Transaction** (`4843`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Import Transaction** (`4844`, level 3; SHOW) — `modul/imp_trans.php` — DISCOVERED
+    - **Export Transaction** (`4845`, level 3; SHOW) — `modul/exp_trans.php` — DISCOVERED
+  - **SFA KeyGen** (`187`, level 2; SHOW) — `modul/sfa_keygen.php` — DISCOVERED
+  - **Doc KeyGen** (`2730`, level 2; SHOW) — `modul/doc_keygen.php` — DISCOVERED
+  - **Generate EskaDB** (`233`, level 2; SHOW) — `modul/jobs_generate.php` — DISCOVERED
+  - **Upload Master Data** (`103`, level 2; SHOW) — `modul/upl_dt_master.php` — DISCOVERED
+    - **Route Plan** (`210`, level 3; SHOW) — `modul/gs_udm_routeplan.php` — DISCOVERED
+    - **Branch Target** (`701`, level 3; SHOW) — `modul/gs_udm_targetbr.php` — DISCOVERED
+    - **Sales Target** (`211`, level 3; SHOW) — `modul/gs_udm_targetsales.php` — DISCOVERED
+    - **EC / OT Target** (`257`, level 3; SHOW) — `modul/gs_udm_targetecot.php` — DISCOVERED
+    - **Collection Target** (`641`, level 3; SHOW) — `modul/gs_udm_targetcoll.php` — DISCOVERED
+  - **Generate Master Data** (`102`, level 2; SHOW) — `modul/gen_dt_master.php` — DISCOVERED
+  - **Refresh Master Data From SAP** (`104`, level 2; HIDE) — group / target unclear — DISCOVERED
+  - **Generate Master Invoice** (`122`, level 2; SHOW) — `modul/gen_inv_mst_frm.php` — DISCOVERED
+  - **Workdays Maintenance** (`182`, level 2; SHOW) — `modul/gen_sys_workday.php` — DISCOVERED
+  - **Remapping Outlet** (`299`, level 2; SHOW) — `modul/remap_out.php` — DISCOVERED
+  - **Export Data MDB** (`477`, level 2; HIDE) — `modul/export_mdb.php` — DISCOVERED
+  - **Recalculate PPN & Nett** (`4776`, level 2; SHOW) — `modul/tax_recalc_view.php` — DISCOVERED
+  - **Database Monitoring** (`702`, level 2; SHOW) — `modul/dbmon.php` — DISCOVERED
+  - **Interface Rute** (`4741`, level 2; SHOW) — `modul/interface_rute.php` — DISCOVERED
+  - **Manual Calculate Average Cost** (`4779`, level 2; SHOW) — `modul/manual_calc_avgcost.php` — DISCOVERED
+  - **Reset data GL** (`4781`, level 2; SHOW) — `modul/reset_data_gl.php` — DISCOVERED
+  - **Reset data GL** (`4782`, level 2; HIDE) — `modul/reset_data_gl.php` — DISCOVERED
+  - **Reset data GL** (`4783`, level 2; HIDE) — `modul/reset_data_gl.php` — DISCOVERED
+- **Survey** (`271`, level 1; HIDE) — group / target unclear — DISCOVERED
+  - **Master Showcase** (`255`, level 2; SHOW) — `modul/upload_ec.php` — DISCOVERED
+  - **Survey Showcase** (`251`, level 2; SHOW) — `modul/adm_survey_h.php` — DISCOVERED
+- **Principal Access** (`578`, level 1; HIDE) — group / target unclear — DISCOVERED
+  - **IKA** (`579`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **PO Return Release Report** (`581`, level 3; SHOW) — `modul/po_ret_release_csv.php` — DISCOVERED
+    - **PO Entry Report** (`582`, level 3; SHOW) — `modul/po_entry_csv_rpt.php` — DISCOVERED
+    - **Route Activity Analysis** (`681`, level 3; SHOW) — `modul/sfa_analisa_principal.php` — DISCOVERED
+  - **NON IKA** (`580`, level 2; SHOW) — group / target unclear — DISCOVERED
+  - **Dashboard** (`682`, level 2; HIDE) — `modul/sfa_dashboard_principal.php` — DISCOVERED
+- **Prepare Migration Data** (`587`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Upload Data AR** (`589`, level 2; SHOW) — `modul/upt_ar.php` — DISCOVERED
+  - **Upload Data AP** (`590`, level 2; SHOW) — `modul/upt_ap.php` — DISCOVERED
+  - **Upload Data Cost** (`591`, level 2; SHOW) — `modul/upt_cost.php` — DISCOVERED
+  - **Upload Data Stock** (`592`, level 2; SHOW) — `modul/upt_stock.php` — DISCOVERED
+- **Upload Transaction Data** (`630`, level 1; HIDE) — group / target unclear — DISCOVERED
+- **General Report** (`583`, level 1; SHOW) — group / target unclear — DISCOVERED
+  - **Stock** (`584`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **UnMovement Stock** (`585`, level 3; SHOW) — `modul/gen_rpt_unmovestock.php` — DISCOVERED
+    - **National Stock** (`617`, level 3; SHOW) — `modul/gen_rpt_natstock.php` — DISCOVERED
+    - **Analisys Stock** (`618`, level 3; SHOW) — `modul/gen_rpt_analisis_stock.php` — DISCOVERED
+    - **Expired Stock** (`619`, level 3; SHOW) — `modul/gen_rpt_expstock.php` — DISCOVERED
+  - **Sales** (`620`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **National Sales** (`623`, level 3; SHOW) — `modul/gen_rpt_sls_natsales.php` — DISCOVERED
+    - **National Discount** (`622`, level 3; SHOW) — `modul/gen_rpt_sls_natdiscount.php` — DISCOVERED
+    - **Sales Trend** (`624`, level 3; SHOW) — `modul/gen_rpt_sls_trend.php` — DISCOVERED
+    - **Sales Time Series** (`625`, level 3; SHOW) — `modul/gen_rpt_sls_timesrs.php` — DISCOVERED
+  - **Closing Sales** (`684`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **Pending Document Monitoring** (`683`, level 3; SHOW) — `modul/rpt_cls_sls.php` — DISCOVERED
+  - **Account Receivable** (`621`, level 2; SHOW) — group / target unclear — DISCOVERED
+    - **AR Outstanding** (`626`, level 3; SHOW) — `modul/gen_rpt_ar_outs.php` — DISCOVERED
+    - **AR Overdue** (`627`, level 3; SHOW) — `modul/gen_rpt_ar_overdue.php` — DISCOVERED
+    - **AR Aging** (`628`, level 3; SHOW) — `modul/gen_rpt_ar_aging.php` — DISCOVERED
+    - **AR Aging V2** (`4839`, level 3; SHOW) — `modul/gen_rpt_ar_aging_v2.php` — DISCOVERED
+    - **AR Aging V2** (`4840`, level 3; SHOW) — `modul/gen_rpt_ar_aging_v2.php` — DISCOVERED
+    - **AR Collection Monitoring** (`629`, level 3; HIDE) — `modul/gen_rpt_ar_collmn.php` — DISCOVERED
+  - **Dashboard Sales** (`667`, level 2; SHOW) — `modul/gen_rpt_dash_sales.php` — DISCOVERED
+  - **Report Test** (`2718`, level 2; HIDE) — `modul/rpt_test_view.php` — DISCOVERED
+- **Mobile Dashboard Access** (`547`, level 1; HIDE) — `modul/mob_dash.php` — DISCOVERED
+- **FAQ** (`677`, level 1; HIDE) — `modul/faq.php` — DISCOVERED
+- **FAQ** (`4820`, level 1; SHOW) — `modul/faq.php` — DISCOVERED
+- **FAQ Admin** (`678`, level 1; HIDE) — `modul/faq_admin.php` — DISCOVERED
+- **FAQ Admin** (`4821`, level 1; SHOW) — `modul/faq_admin.php` — DISCOVERED
+- **My Account** (`197`, level 1; HIDE) — group / target unclear — DISCOVERED
+  - **Change Password** (`555`, level 2; SHOW) — `modul/cpass.php` — DISCOVERED
+  - **Log Out** (`556`, level 2; SHOW) — `modul/logout.php` — DISCOVERED
+
+## Anomali hierarki / gap
+
+- Parent ID tidak ada di dump: 0 entri.
+- Level bersarang lebih dari 3: 0. Validasi relasi `PREVID` versus kolom `LEVEL` diperlukan.
+- Banyak hierarki memiliki level yang tidak berurutan/parent yang tidak tampak di menu statis; belum ditafsirkan menjadi fitur.
+- Nama menu berulang di bawah parent berbeda (mis. `Report`); perlakukan sebagai item unik berdasarkan ID.
+
+Bukti: definisi parent-child dan recursion dalam `legacy/menu_menu.php:5-18,22-36`; filter ACL dan SHOW di baris 16-18.

@@ -40,7 +40,11 @@ class AuditMutationMiddleware
             $module = 'Authentication';
         }
 
-        $payload = $request->except(['password', 'password_confirmation', 'token', 'access_token', 'refresh_token']);
+        $payload = $request->except(['password', 'password_confirmation', 'token', 'access_token', 'refresh_token', 'bsc_executing_password']);
+        // Imports nest the same secret one level down.
+        foreach ($payload['rows'] ?? [] as $index => $row) {
+            unset($payload['rows'][$index]['bsc_executing_password']);
+        }
 
         app(ActivityLogger::class)->log(
             $request,

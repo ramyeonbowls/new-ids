@@ -264,6 +264,23 @@ const AccountTypePage = lazy(() =>
 const SystemUsagePage = lazy(() =>
   import("@/features/general-master/gl/system-usage").then((module) => ({ default: module.SystemUsagePage })),
 )
+const JournalTypePage = lazy(() =>
+  import("@/features/general-master/gl/journal-type").then((module) => ({ default: module.JournalTypePage })),
+)
+const BatchSourcePage = lazy(() =>
+  import("@/features/general-master/gl/batch-source").then((module) => ({ default: module.BatchSourcePage })),
+)
+const ARGeneralParameterPage = lazy(() =>
+  import("@/features/general-master/ar/ar-general-parameter").then((module) => ({
+    default: module.ARGeneralParameterPage,
+  })),
+)
+const MateraiPage = lazy(() =>
+  import("@/features/general-master/ar/materai").then((module) => ({ default: module.MateraiPage })),
+)
+const ARTypePage = lazy(() =>
+  import("@/features/general-master/ar/ar-type").then((module) => ({ default: module.ARTypePage })),
+)
 const MasterCOAPage = lazy(() =>
   import("@/features/general-master/gl/master-coa").then((module) => ({ default: module.MasterCOAPage })),
 )
@@ -392,6 +409,11 @@ export {
   MasterUnitTaxPage,
   AccountTypePage,
   SystemUsagePage,
+  JournalTypePage,
+  BatchSourcePage,
+  ARGeneralParameterPage,
+  MateraiPage,
+  ARTypePage,
   MasterCOAPage,
   AddressBookTypePage,
   AddressBookPage,

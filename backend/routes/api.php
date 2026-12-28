@@ -4,6 +4,9 @@ use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GeneralMaster\AP\APInvoiceTypeController;
 use App\Http\Controllers\GeneralMaster\AP\APTypeController;
+use App\Http\Controllers\GeneralMaster\AR\ARGeneralParameterController;
+use App\Http\Controllers\GeneralMaster\AR\ARTypeController;
+use App\Http\Controllers\GeneralMaster\AR\MateraiController;
 use App\Http\Controllers\GeneralMaster\CB\BankGroupController;
 use App\Http\Controllers\GeneralMaster\CB\BankTypeController;
 use App\Http\Controllers\GeneralMaster\CB\CurrencyController;
@@ -11,7 +14,9 @@ use App\Http\Controllers\GeneralMaster\CB\VoucherTypeController;
 use App\Http\Controllers\GeneralMaster\GL\AccountTypeController;
 use App\Http\Controllers\GeneralMaster\GL\AddressBookController;
 use App\Http\Controllers\GeneralMaster\GL\AddressBookTypeController;
+use App\Http\Controllers\GeneralMaster\GL\BatchSourceController;
 use App\Http\Controllers\GeneralMaster\GL\CostCenterController;
+use App\Http\Controllers\GeneralMaster\GL\JournalTypeController;
 use App\Http\Controllers\GeneralMaster\GL\MasterCOAController;
 use App\Http\Controllers\GeneralMaster\GL\ReportSetupController;
 use App\Http\Controllers\GeneralMaster\GL\SystemUsageController;
@@ -159,6 +164,11 @@ Route::middleware('auth:api')->group(function (): void {
         'gl-address-books' => AddressBookController::class,
         'gl-cost-centers' => CostCenterController::class,
         'gl-report-setups' => ReportSetupController::class,
+        'gl-journal-types' => JournalTypeController::class,
+        'gl-batch-sources' => BatchSourceController::class,
+        'ar-general-parameters' => ARGeneralParameterController::class,
+        'ar-materai' => MateraiController::class,
+        'ar-types' => ARTypeController::class,
         'so-invoice-types' => InvoiceTypeController::class,
         'so-order-types' => OrderTypeController::class,
         'so-reasons' => ReasonOfCancellationController::class,
@@ -243,6 +253,11 @@ Route::middleware('auth:api')->group(function (): void {
             'gl-address-books',
             'gl-cost-centers',
             'gl-report-setups',
+            'gl-journal-types',
+            'gl-batch-sources',
+            'ar-general-parameters',
+            'ar-materai',
+            'ar-types',
             'so-invoice-types',
             'so-order-types',
             'so-reasons',

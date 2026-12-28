@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\GeneralMaster;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -33,15 +34,7 @@ abstract class ServerMasterController extends Controller
 
         $query = $this->modelClass::query();
         if ($search = $validated['search'] ?? null) {
-            $query->where(function ($builder) use ($search): void {
-                foreach ($this->searchable as $index => $field) {
-                    if ($index === 0) {
-                        $builder->where($field, 'ilike', "%{$search}%");
-                    } else {
-                        $builder->orWhere($field, 'ilike', "%{$search}%");
-                    }
-                }
-            });
+            $this->applySearch($query, $search);
         }
 
         $sort = in_array($validated['sort'] ?? '', $this->sortable, true)
@@ -52,6 +45,19 @@ abstract class ServerMasterController extends Controller
         return response()->json(
             $query->paginate((int) ($validated['per_page'] ?? 10), ['*'], 'page', (int) ($validated['page'] ?? 1))
         );
+    }
+
+    protected function applySearch(Builder $query, string $search): void
+    {
+        $query->where(function ($builder) use ($search): void {
+            foreach ($this->searchable as $index => $field) {
+                if ($index === 0) {
+                    $builder->where($field, 'ilike', "%{$search}%");
+                } else {
+                    $builder->orWhere($field, 'ilike', "%{$search}%");
+                }
+            }
+        });
     }
 
     public function store(Request $request): JsonResponse
