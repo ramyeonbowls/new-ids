@@ -14,6 +14,13 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "ponytail": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
     "shadcn": {
       "commit": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
       "computedHash": "4dee4ec2edcaf15a52f1a9288e35695376dfebc601a942277a96fa4eb40f1ef9",
@@ -33,6 +40,13 @@
       "computedHash": "235873fdbb88facf6b7df204a71b822e575e72cf3ce2c0628a0405b0d0db2620",
       "skillPath": "plugins/tanstack-table/skills/tanstack-table/SKILL.md",
       "source": "tanstack-skills/tanstack-skills",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "computedHash": "4bbcb6719a8f0f6f7fb46752e1c360791d7758a837708e300a06fc7d6907938c",
+      "skillPath": "harness/pstack/claude-code/skills/unslop/SKILL.md",
+      "source": "cursor/plugins",
       "sourceType": "github"
     },
     "vercel-react-best-practices": {

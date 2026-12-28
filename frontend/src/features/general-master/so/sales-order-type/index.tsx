@@ -431,9 +431,8 @@ export function SalesOrderTypePage() {
         ...values,
         ot_req_delivery_day: values.ot_rn_fnfp === "Y" ? values.ot_req_delivery_day : null,
         customer_mode: customerMode,
-        customer_types: customerMode === "CUSTOMER_LEVEL"
-          ? [...new Set(selectedCustomerTypes.filter((code) => code))]
-          : [],
+        customer_types:
+          customerMode === "CUSTOMER_LEVEL" ? [...new Set(selectedCustomerTypes.filter((code) => code))] : [],
         customer_flags: customerMode === "CUSTOMER_LEVEL" ? customerFlags : {},
       }
       if (editing) await updateMasterData("so-order-types", editing.id, payload)
@@ -787,57 +786,60 @@ export function SalesOrderTypePage() {
                                     </div>
                                   </TableCell>
                                 </TableRow>
-                              ) : selectedCustomerTypes.map((code, index) => {
-                                const flags = customerFlags[code] ?? {
-                                  appr: "N",
-                                  ship: "N",
-                                  pod: "N",
-                                  invoice: "N",
-                                }
-                                return (
-                                  <TableRow key={`${code || "blank"}-${index}`}>
-                                    <TableCell>
-                                      <OptionCombobox
-                                        value={code}
-                                        options={customerOptions.filter(
-                                          (option) => option.value === code || !selectedCustomerTypes.includes(option.value),
-                                        )}
-                                        placeholder="Select customer type"
-                                        onChange={(value) => changeCustomerTypeRow(index, value)}
-                                      />
-                                    </TableCell>
-                                    {(
-                                      [
-                                        ["appr", "Approval"],
-                                        ["ship", "Shipment"],
-                                        ["pod", "POD"],
-                                        ["invoice", "Invoice"],
-                                      ] as const
-                                    ).map(([field, label]) => (
-                                      <TableCell key={field} className="text-center">
-                                        <Switch
-                                          aria-label={`${label} customer type row ${index + 1}`}
-                                          size="sm"
-                                          disabled={!code}
-                                          checked={flags[field] === "Y"}
-                                          onCheckedChange={(checked) => setCustomerFlag(code, field, checked)}
+                              ) : (
+                                selectedCustomerTypes.map((code, index) => {
+                                  const flags = customerFlags[code] ?? {
+                                    appr: "N",
+                                    ship: "N",
+                                    pod: "N",
+                                    invoice: "N",
+                                  }
+                                  return (
+                                    <TableRow key={`${code || "blank"}-${index}`}>
+                                      <TableCell>
+                                        <OptionCombobox
+                                          value={code}
+                                          options={customerOptions.filter(
+                                            (option) =>
+                                              option.value === code || !selectedCustomerTypes.includes(option.value),
+                                          )}
+                                          placeholder="Select customer type"
+                                          onChange={(value) => changeCustomerTypeRow(index, value)}
                                         />
                                       </TableCell>
-                                    ))}
-                                    <TableCell>
-                                      <Button
-                                        type="button"
-                                        variant="ghost"
-                                        size="icon-sm"
-                                        aria-label="Remove customer type"
-                                        onClick={() => removeCustomerTypeRow(index)}
-                                      >
-                                        <Trash2Icon data-icon="inline" />
-                                      </Button>
-                                    </TableCell>
-                                  </TableRow>
-                                )
-                              })}
+                                      {(
+                                        [
+                                          ["appr", "Approval"],
+                                          ["ship", "Shipment"],
+                                          ["pod", "POD"],
+                                          ["invoice", "Invoice"],
+                                        ] as const
+                                      ).map(([field, label]) => (
+                                        <TableCell key={field} className="text-center">
+                                          <Switch
+                                            aria-label={`${label} customer type row ${index + 1}`}
+                                            size="sm"
+                                            disabled={!code}
+                                            checked={flags[field] === "Y"}
+                                            onCheckedChange={(checked) => setCustomerFlag(code, field, checked)}
+                                          />
+                                        </TableCell>
+                                      ))}
+                                      <TableCell>
+                                        <Button
+                                          type="button"
+                                          variant="ghost"
+                                          size="icon-sm"
+                                          aria-label="Remove customer type"
+                                          onClick={() => removeCustomerTypeRow(index)}
+                                        >
+                                          <Trash2Icon data-icon="inline" />
+                                        </Button>
+                                      </TableCell>
+                                    </TableRow>
+                                  )
+                                })
+                              )}
                             </TableBody>
                           </Table>
                         </div>

@@ -5,7 +5,14 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -13,7 +20,13 @@ import { OptionCombobox } from "@/components/ui/option-combobox"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
-import { createMasterData, deleteMasterData, exportMasterData, listMasterData, updateMasterData } from "@/lib/master-data"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = {
   id: string
@@ -98,49 +111,64 @@ export function UOMMasterPage() {
     setDrawerOpen(true)
   }, [])
 
-  const removeRecord = useCallback(async (record: Row) => {
-    if (!(await confirmDelete(
-      "Delete UOM master?",
-      `${record.pmc_uom_code} will be permanently deleted. This action cannot be undone.`,
-    ))) return
-    try {
-      await deleteMasterData("uom-masters", record.id)
-      toast.add({ title: "UOM master deleted", type: "success" })
-      await load()
-    } catch (cause) {
-      toast.add({
-        title: "Could not delete UOM master",
-        description: cause instanceof Error ? cause.message : "Please try again.",
-        type: "error",
-      })
-    }
-  }, [load])
+  const removeRecord = useCallback(
+    async (record: Row) => {
+      if (
+        !(await confirmDelete(
+          "Delete UOM master?",
+          `${record.pmc_uom_code} will be permanently deleted. This action cannot be undone.`,
+        ))
+      )
+        return
+      try {
+        await deleteMasterData("uom-masters", record.id)
+        toast.add({ title: "UOM master deleted", type: "success" })
+        await load()
+      } catch (cause) {
+        toast.add({
+          title: "Could not delete UOM master",
+          description: cause instanceof Error ? cause.message : "Please try again.",
+          type: "error",
+        })
+      }
+    },
+    [load],
+  )
 
   const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
-  const columns = useMemo(() => [
-    columnHelper.accessor("pmc_uom_code", {
-      header: "UOM Code",
-      cell: (info) => <span className="font-medium">{info.getValue()}</span>,
-    }),
-    columnHelper.accessor("pmc_uom_description", { header: "Description" }),
-    columnHelper.accessor("pmc_remarks", { header: "Remarks" }),
-    columnHelper.accessor("pmc_unit_code", { header: "Unit Code" }),
-    columnHelper.display({
-      id: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
-            <EllipsisIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => openDrawer(row.original)}><PencilIcon />Edit</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}><Trash2Icon />Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ),
-    }),
-  ], [columnHelper, openDrawer, removeRecord])
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("pmc_uom_code", {
+        header: "UOM Code",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("pmc_uom_description", { header: "Description" }),
+      columnHelper.accessor("pmc_remarks", { header: "Remarks" }),
+      columnHelper.accessor("pmc_unit_code", { header: "Unit Code" }),
+      columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => openDrawer(row.original)}>
+                <PencilIcon />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}>
+                <Trash2Icon />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      }),
+    ],
+    [columnHelper, openDrawer, removeRecord],
+  )
 
   function setField(name: string, value: unknown) {
     setValues((current) => ({ ...current, [name]: value }))
@@ -188,10 +216,19 @@ export function UOMMasterPage() {
           <p className="text-sm text-muted-foreground">Manage unit-of-measure codes and unit tax relations.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "uom-masters.xlsx")}><FileDownIcon />Template</Button>
+          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "uom-masters.xlsx")}>
+            <FileDownIcon />
+            Template
+          </Button>
           <ImportExcelDialog endpoint="uom-masters" title="UOM Masters" onImported={load} />
-          <Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button>
-          <Button onClick={() => openDrawer()}><PlusIcon />Add UOM</Button>
+          <Button variant="outline" onClick={() => void exportRows()}>
+            <DownloadIcon />
+            Export
+          </Button>
+          <Button onClick={() => openDrawer()}>
+            <PlusIcon />
+            Add UOM
+          </Button>
         </div>
       </div>
 
@@ -211,10 +248,15 @@ export function UOMMasterPage() {
             className="pl-9"
           />
         </div>
-        <Button variant="outline" onClick={() => {
-          setPagination((current) => ({ ...current, pageIndex: 0 }))
-          setSearch(searchDraft)
-        }}>Search</Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
       </div>
 
       <ServerDataTable
@@ -240,17 +282,33 @@ export function UOMMasterPage() {
               <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Field>
                   <FieldLabel htmlFor="pmc_uom_code">UOM Code *</FieldLabel>
-                  <Input id="pmc_uom_code" value={String(values.pmc_uom_code ?? "")} onChange={(event) => setField("pmc_uom_code", event.target.value)} maxLength={6} required />
+                  <Input
+                    id="pmc_uom_code"
+                    value={String(values.pmc_uom_code ?? "")}
+                    onChange={(event) => setField("pmc_uom_code", event.target.value)}
+                    maxLength={6}
+                    required
+                  />
                   <FieldDescription>Unique code. Maximum 6 characters.</FieldDescription>
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="pmc_uom_description">UOM Description</FieldLabel>
-                  <Input id="pmc_uom_description" value={String(values.pmc_uom_description ?? "")} onChange={(event) => setField("pmc_uom_description", event.target.value)} maxLength={40} />
+                  <Input
+                    id="pmc_uom_description"
+                    value={String(values.pmc_uom_description ?? "")}
+                    onChange={(event) => setField("pmc_uom_description", event.target.value)}
+                    maxLength={40}
+                  />
                   <FieldDescription>Maximum 40 characters.</FieldDescription>
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="pmc_remarks">Remarks</FieldLabel>
-                  <Input id="pmc_remarks" value={String(values.pmc_remarks ?? "")} onChange={(event) => setField("pmc_remarks", event.target.value)} maxLength={30} />
+                  <Input
+                    id="pmc_remarks"
+                    value={String(values.pmc_remarks ?? "")}
+                    onChange={(event) => setField("pmc_remarks", event.target.value)}
+                    maxLength={30}
+                  />
                   <FieldDescription>Maximum 30 characters.</FieldDescription>
                 </Field>
                 <Field>
@@ -271,8 +329,12 @@ export function UOMMasterPage() {
               </FieldGroup>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">Cancel</Button>
-              <Button type="submit" disabled={saving} className="flex-auto">{saving ? "Saving..." : "Save"}</Button>
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving} className="flex-auto">
+                {saving ? "Saving..." : "Save"}
+              </Button>
             </DrawerFooter>
           </form>
         </DrawerContent>

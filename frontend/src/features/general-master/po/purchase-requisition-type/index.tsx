@@ -5,7 +5,14 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -15,7 +22,13 @@ import { OptionCombobox } from "@/components/ui/option-combobox"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
-import { createMasterData, deleteMasterData, exportMasterData, listMasterData, updateMasterData } from "@/lib/master-data"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = {
   id: string
@@ -111,73 +124,92 @@ export function PurchaseRequisitionTypePage() {
 
   const openDrawer = useCallback((record: Row | null = null) => {
     setEditing(record)
-    setValues(record ? { ...record } : {
-      prt_purchase_type: "Y",
-      prt_disc_onpay: "N",
-      prt_edit_greater: "N",
-      prt_edit_less: "N",
-      prt_flag_reason: "N",
-      prt_flag_soref: "N",
-      prt_flag_uom: "N",
-      prt_flag_product: "N",
-      prt_flag_generate: "N",
-      prt_prref: "N",
-      prt_br_pr: "N",
-      prt_prd_pod: "N",
-      prt_interface_to_po: "Y",
-      prt_pr_uom: "1",
-      prt_po_no_based_on_pr_branch: "N",
-    })
+    setValues(
+      record
+        ? { ...record }
+        : {
+            prt_purchase_type: "Y",
+            prt_disc_onpay: "N",
+            prt_edit_greater: "N",
+            prt_edit_less: "N",
+            prt_flag_reason: "N",
+            prt_flag_soref: "N",
+            prt_flag_uom: "N",
+            prt_flag_product: "N",
+            prt_flag_generate: "N",
+            prt_prref: "N",
+            prt_br_pr: "N",
+            prt_prd_pod: "N",
+            prt_interface_to_po: "Y",
+            prt_pr_uom: "1",
+            prt_po_no_based_on_pr_branch: "N",
+          },
+    )
     setDrawerOpen(true)
   }, [])
 
-  const removeRecord = useCallback(async (record: Row) => {
-    if (!(await confirmDelete(
-      "Delete purchase requisition type?",
-      `${record.prt_id} will be permanently deleted. This action cannot be undone.`,
-    ))) return
-    try {
-      await deleteMasterData("po-purchase-requisition-types", record.id)
-      toast.add({ title: "Purchase requisition type deleted", type: "success" })
-      await load()
-    } catch (cause) {
-      toast.add({
-        title: "Could not delete purchase requisition type",
-        description: cause instanceof Error ? cause.message : "Please try again.",
-        type: "error",
-      })
-    }
-  }, [load])
+  const removeRecord = useCallback(
+    async (record: Row) => {
+      if (
+        !(await confirmDelete(
+          "Delete purchase requisition type?",
+          `${record.prt_id} will be permanently deleted. This action cannot be undone.`,
+        ))
+      )
+        return
+      try {
+        await deleteMasterData("po-purchase-requisition-types", record.id)
+        toast.add({ title: "Purchase requisition type deleted", type: "success" })
+        await load()
+      } catch (cause) {
+        toast.add({
+          title: "Could not delete purchase requisition type",
+          description: cause instanceof Error ? cause.message : "Please try again.",
+          type: "error",
+        })
+      }
+    },
+    [load],
+  )
 
   const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
-  const columns = useMemo(() => [
-    columnHelper.accessor("prt_id", {
-      header: "Purchase Requitistion Code",
-      cell: (info) => <span className="font-medium">{info.getValue()}</span>,
-    }),
-    columnHelper.accessor("prt_desc", { header: "Purchase Requitistion Description" }),
-    columnHelper.accessor("prt_purchase_type", {
-      header: "Purchase Type",
-      cell: (info) => info.getValue() === "Y" ? "Order" : info.getValue() === "N" ? "Return" : "-",
-    }),
-    columnHelper.accessor("prt_top", { header: "TOP" }),
-    columnHelper.accessor("prt_interface_to_po", { header: "Interface PO" }),
-    columnHelper.display({
-      id: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
-            <EllipsisIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => openDrawer(row.original)}><PencilIcon />Edit</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}><Trash2Icon />Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ),
-    }),
-  ], [columnHelper, openDrawer, removeRecord])
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("prt_id", {
+        header: "Purchase Requitistion Code",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("prt_desc", { header: "Purchase Requitistion Description" }),
+      columnHelper.accessor("prt_purchase_type", {
+        header: "Purchase Type",
+        cell: (info) => (info.getValue() === "Y" ? "Order" : info.getValue() === "N" ? "Return" : "-"),
+      }),
+      columnHelper.accessor("prt_top", { header: "TOP" }),
+      columnHelper.accessor("prt_interface_to_po", { header: "Interface PO" }),
+      columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => openDrawer(row.original)}>
+                <PencilIcon />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}>
+                <Trash2Icon />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      }),
+    ],
+    [columnHelper, openDrawer, removeRecord],
+  )
 
   function setField(name: string, value: unknown) {
     setValues((current) => ({ ...current, [name]: value }))
@@ -189,7 +221,10 @@ export function PurchaseRequisitionTypePage() {
     try {
       if (editing) await updateMasterData("po-purchase-requisition-types", editing.id, values)
       else await createMasterData("po-purchase-requisition-types", values)
-      toast.add({ title: editing ? "Purchase requisition type updated" : "Purchase requisition type created", type: "success" })
+      toast.add({
+        title: editing ? "Purchase requisition type updated" : "Purchase requisition type created",
+        type: "success",
+      })
       setDrawerOpen(false)
       await load()
     } catch (cause) {
@@ -225,10 +260,26 @@ export function PurchaseRequisitionTypePage() {
           <p className="text-sm text-muted-foreground">Configure purchase requisition behavior and document rules.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "po-purchase-requisition-types.xlsx")}><FileDownIcon />Template</Button>
-          <ImportExcelDialog endpoint="po-purchase-requisition-types" title="Purchase Requisition Types" onImported={load} />
-          <Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button>
-          <Button onClick={() => openDrawer()}><PlusIcon />Add requisition type</Button>
+          <Button
+            variant="outline"
+            onClick={() => void downloadExcelTemplate(excelColumns, "po-purchase-requisition-types.xlsx")}
+          >
+            <FileDownIcon />
+            Template
+          </Button>
+          <ImportExcelDialog
+            endpoint="po-purchase-requisition-types"
+            title="Purchase Requisition Types"
+            onImported={load}
+          />
+          <Button variant="outline" onClick={() => void exportRows()}>
+            <DownloadIcon />
+            Export
+          </Button>
+          <Button onClick={() => openDrawer()}>
+            <PlusIcon />
+            Add requisition type
+          </Button>
         </div>
       </div>
 
@@ -248,10 +299,15 @@ export function PurchaseRequisitionTypePage() {
             className="pl-9"
           />
         </div>
-        <Button variant="outline" onClick={() => {
-          setPagination((current) => ({ ...current, pageIndex: 0 }))
-          setSearch(searchDraft)
-        }}>Search</Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
       </div>
 
       <ServerDataTable
@@ -276,16 +332,31 @@ export function PurchaseRequisitionTypePage() {
             <div className="flex-1 overflow-y-auto px-4 py-5">
               <div className="flex flex-col gap-6">
                 <section className="flex flex-col gap-4">
-                  <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Purchase Requisition Information</h3><div className="h-px flex-1 bg-border" /></div>
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Purchase Requisition Information</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Field>
                       <FieldLabel htmlFor="prt_id">Purchase Requitistion Code *</FieldLabel>
-                      <Input id="prt_id" value={String(values.prt_id ?? "")} onChange={(event) => setField("prt_id", event.target.value)} maxLength={10} required />
+                      <Input
+                        id="prt_id"
+                        value={String(values.prt_id ?? "")}
+                        onChange={(event) => setField("prt_id", event.target.value)}
+                        maxLength={10}
+                        required
+                      />
                       <FieldDescription>Unique code. Maximum 10 characters.</FieldDescription>
                     </Field>
                     <Field>
                       <FieldLabel htmlFor="prt_desc">Purchase Requitistion Description *</FieldLabel>
-                      <Input id="prt_desc" value={String(values.prt_desc ?? "")} onChange={(event) => setField("prt_desc", event.target.value)} maxLength={50} required />
+                      <Input
+                        id="prt_desc"
+                        value={String(values.prt_desc ?? "")}
+                        onChange={(event) => setField("prt_desc", event.target.value)}
+                        maxLength={50}
+                        required
+                      />
                       <FieldDescription>Maximum 50 characters.</FieldDescription>
                     </Field>
                     <Field>
@@ -302,19 +373,44 @@ export function PurchaseRequisitionTypePage() {
                     </Field>
                     <Field>
                       <FieldLabel htmlFor="prt_duedate_appr">Purchase Requitistion Due Date to Approve</FieldLabel>
-                      <Input id="prt_duedate_appr" type="number" min={0} value={String(values.prt_duedate_appr ?? "")} onChange={(event) => setField("prt_duedate_appr", event.target.value)} />
+                      <Input
+                        id="prt_duedate_appr"
+                        type="number"
+                        min={0}
+                        value={String(values.prt_duedate_appr ?? "")}
+                        onChange={(event) => setField("prt_duedate_appr", event.target.value)}
+                      />
                       <FieldDescription>Approval period in days.</FieldDescription>
                     </Field>
                   </FieldGroup>
                 </section>
 
                 <section className="flex flex-col gap-4">
-                  <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Purchase Requisition Rules</h3><div className="h-px flex-1 bg-border" /></div>
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Purchase Requisition Rules</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <YnSwitch label="Purchase Requitistion Split By TOP" value={values.prt_top} onChange={(value) => setField("prt_top", value)} />
-                    <YnSwitch label="Purchase Requitistion Split By Disc Timely Payment" value={values.prt_disc_onpay} onChange={(value) => setField("prt_disc_onpay", value)} />
-                    <YnSwitch label="Purchase Requitistion Adjust Greater" value={values.prt_edit_greater} onChange={(value) => setField("prt_edit_greater", value)} />
-                    <YnSwitch label="Purchase Requitistion Adjust Less" value={values.prt_edit_less} onChange={(value) => setField("prt_edit_less", value)} />
+                    <YnSwitch
+                      label="Purchase Requitistion Split By TOP"
+                      value={values.prt_top}
+                      onChange={(value) => setField("prt_top", value)}
+                    />
+                    <YnSwitch
+                      label="Purchase Requitistion Split By Disc Timely Payment"
+                      value={values.prt_disc_onpay}
+                      onChange={(value) => setField("prt_disc_onpay", value)}
+                    />
+                    <YnSwitch
+                      label="Purchase Requitistion Adjust Greater"
+                      value={values.prt_edit_greater}
+                      onChange={(value) => setField("prt_edit_greater", value)}
+                    />
+                    <YnSwitch
+                      label="Purchase Requitistion Adjust Less"
+                      value={values.prt_edit_less}
+                      onChange={(value) => setField("prt_edit_less", value)}
+                    />
                     <Field>
                       <FieldLabel>Purchase Requitistion Default UOM</FieldLabel>
                       <OptionCombobox
@@ -334,25 +430,72 @@ export function PurchaseRequisitionTypePage() {
                 </section>
 
                 <section className="flex flex-col gap-4">
-                  <div className="flex items-center gap-3"><h3 className="text-sm font-semibold">Purchase Requisition Flags</h3><div className="h-px flex-1 bg-border" /></div>
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-sm font-semibold">Purchase Requisition Flags</h3>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
                   <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <YnSwitch label="Reason Flag" value={values.prt_flag_reason} onChange={(value) => setField("prt_flag_reason", value)} />
-                    <YnSwitch label="Flag SO Reference" value={values.prt_flag_soref} onChange={(value) => setField("prt_flag_soref", value)} />
-                    <YnSwitch label="Flag PR Reference" value={values.prt_prref} onChange={(value) => setField("prt_prref", value)} />
-                    <YnSwitch label="Edit Base UOM" value={values.prt_flag_uom} onChange={(value) => setField("prt_flag_uom", value)} />
-                    <YnSwitch label="Add Search Product" value={values.prt_flag_product} onChange={(value) => setField("prt_flag_product", value)} />
-                    <YnSwitch label="Generate Product" value={values.prt_flag_generate} onChange={(value) => setField("prt_flag_generate", value)} />
-                    <YnSwitch label="Set PO Branch same With PR" value={values.prt_br_pr} onChange={(value) => setField("prt_br_pr", value)} />
-                    <YnSwitch label="Interface To PO" value={values.prt_interface_to_po} onChange={(value) => setField("prt_interface_to_po", value)} />
-                    <YnSwitch label="PR Date as PO Date" value={values.prt_prd_pod} onChange={(value) => setField("prt_prd_pod", value)} />
-                    <YnSwitch label="PO Number Based on PR Branch" value={values.prt_po_no_based_on_pr_branch} onChange={(value) => setField("prt_po_no_based_on_pr_branch", value)} />
+                    <YnSwitch
+                      label="Reason Flag"
+                      value={values.prt_flag_reason}
+                      onChange={(value) => setField("prt_flag_reason", value)}
+                    />
+                    <YnSwitch
+                      label="Flag SO Reference"
+                      value={values.prt_flag_soref}
+                      onChange={(value) => setField("prt_flag_soref", value)}
+                    />
+                    <YnSwitch
+                      label="Flag PR Reference"
+                      value={values.prt_prref}
+                      onChange={(value) => setField("prt_prref", value)}
+                    />
+                    <YnSwitch
+                      label="Edit Base UOM"
+                      value={values.prt_flag_uom}
+                      onChange={(value) => setField("prt_flag_uom", value)}
+                    />
+                    <YnSwitch
+                      label="Add Search Product"
+                      value={values.prt_flag_product}
+                      onChange={(value) => setField("prt_flag_product", value)}
+                    />
+                    <YnSwitch
+                      label="Generate Product"
+                      value={values.prt_flag_generate}
+                      onChange={(value) => setField("prt_flag_generate", value)}
+                    />
+                    <YnSwitch
+                      label="Set PO Branch same With PR"
+                      value={values.prt_br_pr}
+                      onChange={(value) => setField("prt_br_pr", value)}
+                    />
+                    <YnSwitch
+                      label="Interface To PO"
+                      value={values.prt_interface_to_po}
+                      onChange={(value) => setField("prt_interface_to_po", value)}
+                    />
+                    <YnSwitch
+                      label="PR Date as PO Date"
+                      value={values.prt_prd_pod}
+                      onChange={(value) => setField("prt_prd_pod", value)}
+                    />
+                    <YnSwitch
+                      label="PO Number Based on PR Branch"
+                      value={values.prt_po_no_based_on_pr_branch}
+                      onChange={(value) => setField("prt_po_no_based_on_pr_branch", value)}
+                    />
                   </FieldGroup>
                 </section>
               </div>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">Cancel</Button>
-              <Button type="submit" disabled={saving} className="flex-auto">{saving ? "Saving..." : "Save"}</Button>
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving} className="flex-auto">
+                {saving ? "Saving..." : "Save"}
+              </Button>
             </DrawerFooter>
           </form>
         </DrawerContent>

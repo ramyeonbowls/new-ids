@@ -5,7 +5,14 @@ import { DownloadIcon, EllipsisIcon, FileDownIcon, PencilIcon, PlusIcon, SearchI
 import { ImportExcelDialog } from "@/components/import-excel-dialog"
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -14,7 +21,13 @@ import { YnSwitch } from "@/components/ui/yn-switch"
 import { toast } from "@/components/ui/toast"
 import { confirmDelete } from "@/lib/confirm-delete"
 import { downloadExcel, downloadExcelTemplate, type ExcelColumn } from "@/lib/excel"
-import { createMasterData, deleteMasterData, exportMasterData, listMasterData, updateMasterData } from "@/lib/master-data"
+import {
+  createMasterData,
+  deleteMasterData,
+  exportMasterData,
+  listMasterData,
+  updateMasterData,
+} from "@/lib/master-data"
 
 type Row = {
   id: string
@@ -107,21 +120,28 @@ export function PurchaseOrderTypePage() {
     const timeout = window.setTimeout(() => {
       void Promise.all([
         listMasterData<APInvoiceType>("ap-invoice-types", new URLSearchParams({ per_page: "100" })),
-        listMasterData<InventoryTransactionType>("inventory-transaction-types", new URLSearchParams({ per_page: "100" })),
+        listMasterData<InventoryTransactionType>(
+          "inventory-transaction-types",
+          new URLSearchParams({ per_page: "100" }),
+        ),
       ])
         .then(([invoiceResult, transactionResult]) => {
-          setAPInvoiceTypes(invoiceResult.data.map((item) => ({
-            value: item.ait_invoice_type,
-            label: item.ait_description
-              ? `${item.ait_invoice_type} - ${item.ait_description}`
-              : item.ait_invoice_type,
-          })))
-          setInventoryTransactions(transactionResult.data.map((item) => ({
-            value: item.tt_txn_type_code,
-            label: item.tt_txn_type_description
-              ? `${item.tt_txn_type_code} - ${item.tt_txn_type_description}`
-              : item.tt_txn_type_code,
-          })))
+          setAPInvoiceTypes(
+            invoiceResult.data.map((item) => ({
+              value: item.ait_invoice_type,
+              label: item.ait_description
+                ? `${item.ait_invoice_type} - ${item.ait_description}`
+                : item.ait_invoice_type,
+            })),
+          )
+          setInventoryTransactions(
+            transactionResult.data.map((item) => ({
+              value: item.tt_txn_type_code,
+              label: item.tt_txn_type_description
+                ? `${item.tt_txn_type_code} - ${item.tt_txn_type_description}`
+                : item.tt_txn_type_code,
+            })),
+          )
         })
         .catch(() => {
           setAPInvoiceTypes([])
@@ -134,59 +154,78 @@ export function PurchaseOrderTypePage() {
 
   const openDrawer = useCallback((record: Row | null = null) => {
     setEditing(record)
-    setValues(record ? { ...record } : {
-      po_pt_type_by_order: "Y",
-      po_pt_allow_account_payable_interface: "N",
-      po_pt_allow_edit_disc: "Y",
-    })
+    setValues(
+      record
+        ? { ...record }
+        : {
+            po_pt_type_by_order: "Y",
+            po_pt_allow_account_payable_interface: "N",
+            po_pt_allow_edit_disc: "Y",
+          },
+    )
     setDrawerOpen(true)
   }, [])
 
-  const removeRecord = useCallback(async (record: Row) => {
-    if (!(await confirmDelete(
-      "Delete purchase order type?",
-      `${record.po_pt_po_type_code} will be permanently deleted. This action cannot be undone.`,
-    ))) return
+  const removeRecord = useCallback(
+    async (record: Row) => {
+      if (
+        !(await confirmDelete(
+          "Delete purchase order type?",
+          `${record.po_pt_po_type_code} will be permanently deleted. This action cannot be undone.`,
+        ))
+      )
+        return
 
-    try {
-      await deleteMasterData("po-purchase-order-types", record.id)
-      toast.add({ title: "Purchase order type deleted", type: "success" })
-      await load()
-    } catch (cause) {
-      toast.add({
-        title: "Could not delete purchase order type",
-        description: cause instanceof Error ? cause.message : "Please try again.",
-        type: "error",
-      })
-    }
-  }, [load])
+      try {
+        await deleteMasterData("po-purchase-order-types", record.id)
+        toast.add({ title: "Purchase order type deleted", type: "success" })
+        await load()
+      } catch (cause) {
+        toast.add({
+          title: "Could not delete purchase order type",
+          description: cause instanceof Error ? cause.message : "Please try again.",
+          type: "error",
+        })
+      }
+    },
+    [load],
+  )
 
   const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
-  const columns = useMemo(() => [
-    columnHelper.accessor("po_pt_po_type_code", {
-      header: "PO Type Code",
-      cell: (info) => <span className="font-medium">{info.getValue()}</span>,
-    }),
-    columnHelper.accessor("po_pt_description", { header: "Description" }),
-    columnHelper.accessor("po_pt_type_by_order", { header: "Type by Order" }),
-    columnHelper.accessor("po_pt_allow_account_payable_interface", { header: "AP Interface" }),
-    columnHelper.accessor("po_pt_ap_invoice_type", { header: "AP Invoice Type" }),
-    columnHelper.display({
-      id: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
-            <EllipsisIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => openDrawer(row.original)}><PencilIcon />Edit</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}><Trash2Icon />Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ),
-    }),
-  ], [columnHelper, openDrawer, removeRecord])
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("po_pt_po_type_code", {
+        header: "PO Type Code",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("po_pt_description", { header: "Description" }),
+      columnHelper.accessor("po_pt_type_by_order", { header: "Type by Order" }),
+      columnHelper.accessor("po_pt_allow_account_payable_interface", { header: "AP Interface" }),
+      columnHelper.accessor("po_pt_ap_invoice_type", { header: "AP Invoice Type" }),
+      columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => openDrawer(row.original)}>
+                <PencilIcon />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}>
+                <Trash2Icon />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      }),
+    ],
+    [columnHelper, openDrawer, removeRecord],
+  )
 
   function setField(name: string, value: unknown) {
     setValues((current) => ({ ...current, [name]: value }))
@@ -231,13 +270,27 @@ export function PurchaseOrderTypePage() {
         <div>
           <p className="text-xs font-medium text-muted-foreground">GENERAL MASTER / PO MASTER</p>
           <h1 className="text-2xl font-semibold tracking-tight">Purchase Order Type</h1>
-          <p className="text-sm text-muted-foreground">Configure purchase order classification and transaction interfaces.</p>
+          <p className="text-sm text-muted-foreground">
+            Configure purchase order classification and transaction interfaces.
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void downloadExcelTemplate(excelColumns, "po-purchase-order-types.xlsx")}><FileDownIcon />Template</Button>
+          <Button
+            variant="outline"
+            onClick={() => void downloadExcelTemplate(excelColumns, "po-purchase-order-types.xlsx")}
+          >
+            <FileDownIcon />
+            Template
+          </Button>
           <ImportExcelDialog endpoint="po-purchase-order-types" title="Purchase Order Types" onImported={load} />
-          <Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button>
-          <Button onClick={() => openDrawer()}><PlusIcon />Add purchase order type</Button>
+          <Button variant="outline" onClick={() => void exportRows()}>
+            <DownloadIcon />
+            Export
+          </Button>
+          <Button onClick={() => openDrawer()}>
+            <PlusIcon />
+            Add purchase order type
+          </Button>
         </div>
       </div>
 
@@ -257,10 +310,15 @@ export function PurchaseOrderTypePage() {
             className="pl-9"
           />
         </div>
-        <Button variant="outline" onClick={() => {
-          setPagination((current) => ({ ...current, pageIndex: 0 }))
-          setSearch(searchDraft)
-        }}>Search</Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
       </div>
 
       <ServerDataTable
@@ -356,8 +414,12 @@ export function PurchaseOrderTypePage() {
               </FieldGroup>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">Cancel</Button>
-              <Button type="submit" disabled={saving} className="flex-auto">{saving ? "Saving..." : "Save"}</Button>
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving} className="flex-auto">
+                {saving ? "Saving..." : "Save"}
+              </Button>
             </DrawerFooter>
           </form>
         </DrawerContent>

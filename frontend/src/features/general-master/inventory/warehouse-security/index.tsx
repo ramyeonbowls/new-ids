@@ -4,7 +4,14 @@ import { DownloadIcon, EllipsisIcon, PencilIcon, PlusIcon, SearchIcon, Trash2Ico
 
 import { ServerDataTable } from "@/components/server-data-table"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -66,8 +73,16 @@ const excelColumns: ExcelColumn[] = [
   { key: "ws_receipt_entry", header: "ws_receipt_entry" },
 ]
 
-function warehouseKey(warehouse: Pick<WarehouseOption, "wh_region" | "wh_entity" | "wh_branch_id" | "wh_loc_id1" | "wh_loc_id2">) {
-  return [warehouse.wh_region, warehouse.wh_entity, warehouse.wh_branch_id, warehouse.wh_loc_id1, warehouse.wh_loc_id2].join("|")
+function warehouseKey(
+  warehouse: Pick<WarehouseOption, "wh_region" | "wh_entity" | "wh_branch_id" | "wh_loc_id1" | "wh_loc_id2">,
+) {
+  return [
+    warehouse.wh_region,
+    warehouse.wh_entity,
+    warehouse.wh_branch_id,
+    warehouse.wh_loc_id1,
+    warehouse.wh_loc_id2,
+  ].join("|")
 }
 
 export function WarehouseSecurityPage() {
@@ -92,40 +107,50 @@ export function WarehouseSecurityPage() {
   const [saving, setSaving] = useState(false)
 
   const regionOptions = useMemo(
-    () => [...new Set(warehouses.map((warehouse) => warehouse.wh_region))]
-      .filter(Boolean)
-      .map((value) => ({ value, label: value })),
+    () =>
+      [...new Set(warehouses.map((warehouse) => warehouse.wh_region))]
+        .filter(Boolean)
+        .map((value) => ({ value, label: value })),
     [warehouses],
   )
   const entityOptions = useMemo(
-    () => [...new Set(
-      warehouses
-        .filter((warehouse) => !regionCode || warehouse.wh_region === regionCode)
-        .map((warehouse) => warehouse.wh_entity),
-    )]
-      .filter(Boolean)
-      .map((value) => ({ value, label: value })),
+    () =>
+      [
+        ...new Set(
+          warehouses
+            .filter((warehouse) => !regionCode || warehouse.wh_region === regionCode)
+            .map((warehouse) => warehouse.wh_entity),
+        ),
+      ]
+        .filter(Boolean)
+        .map((value) => ({ value, label: value })),
     [regionCode, warehouses],
   )
   const branchOptions = useMemo(
-    () => [...new Set(
-      warehouses
-        .filter((warehouse) =>
-          (!regionCode || warehouse.wh_region === regionCode)
-          && (!entityCode || warehouse.wh_entity === entityCode),
-        )
-        .map((warehouse) => warehouse.wh_branch_id),
-    )]
-      .filter(Boolean)
-      .map((value) => ({ value, label: value })),
+    () =>
+      [
+        ...new Set(
+          warehouses
+            .filter(
+              (warehouse) =>
+                (!regionCode || warehouse.wh_region === regionCode) &&
+                (!entityCode || warehouse.wh_entity === entityCode),
+            )
+            .map((warehouse) => warehouse.wh_branch_id),
+        ),
+      ]
+        .filter(Boolean)
+        .map((value) => ({ value, label: value })),
     [entityCode, regionCode, warehouses],
   )
   const filteredWarehouses = useMemo(
-    () => warehouses.filter((warehouse) =>
-      (!regionCode || warehouse.wh_region === regionCode)
-      && (!entityCode || warehouse.wh_entity === entityCode)
-      && (!branchCode || warehouse.wh_branch_id === branchCode),
-    ),
+    () =>
+      warehouses.filter(
+        (warehouse) =>
+          (!regionCode || warehouse.wh_region === regionCode) &&
+          (!entityCode || warehouse.wh_entity === entityCode) &&
+          (!branchCode || warehouse.wh_branch_id === branchCode),
+      ),
     [branchCode, entityCode, regionCode, warehouses],
   )
 
@@ -219,46 +244,64 @@ export function WarehouseSecurityPage() {
     setDrawerOpen(true)
   }, [])
 
-  const removeRecord = useCallback(async (record: Row) => {
-    if (!(await confirmDelete(
-      "Delete warehouse security?",
-      `Security for warehouse ${record.ws_loc_id1}-${record.ws_loc_id2} will be deleted.`,
-    ))) return
-    try {
-      await deleteMasterData("warehouse-securities", record.id)
-      toast.add({ title: "Warehouse security deleted", type: "success" })
-      await load()
-    } catch (cause) {
-      toast.add({
-        title: "Could not delete warehouse security",
-        description: cause instanceof Error ? cause.message : "Please try again.",
-        type: "error",
-      })
-    }
-  }, [load])
+  const removeRecord = useCallback(
+    async (record: Row) => {
+      if (
+        !(await confirmDelete(
+          "Delete warehouse security?",
+          `Security for warehouse ${record.ws_loc_id1}-${record.ws_loc_id2} will be deleted.`,
+        ))
+      )
+        return
+      try {
+        await deleteMasterData("warehouse-securities", record.id)
+        toast.add({ title: "Warehouse security deleted", type: "success" })
+        await load()
+      } catch (cause) {
+        toast.add({
+          title: "Could not delete warehouse security",
+          description: cause instanceof Error ? cause.message : "Please try again.",
+          type: "error",
+        })
+      }
+    },
+    [load],
+  )
 
   const columnHelper = useMemo(() => createColumnHelper<Row>(), [])
-  const columns = useMemo(() => [
-    columnHelper.accessor("ws_user_id", { header: "User ID", cell: (info) => <span className="font-medium">{info.getValue()}</span> }),
-    columnHelper.accessor("ws_loc_id1", { header: "Location ID 1" }),
-    columnHelper.accessor("ws_loc_id2", { header: "Location ID 2" }),
-    columnHelper.accessor("ws_loc_branch", { header: "Branch" }),
-    columnHelper.display({
-      id: "actions",
-      header: "Actions",
-      cell: ({ row }) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
-            <EllipsisIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => openDrawer(row.original)}><PencilIcon />Edit</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}><Trash2Icon />Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ),
-    }),
-  ], [columnHelper, openDrawer, removeRecord])
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("ws_user_id", {
+        header: "User ID",
+        cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+      }),
+      columnHelper.accessor("ws_loc_id1", { header: "Location ID 1" }),
+      columnHelper.accessor("ws_loc_id2", { header: "Location ID 2" }),
+      columnHelper.accessor("ws_loc_branch", { header: "Branch" }),
+      columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Row actions" />}>
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => openDrawer(row.original)}>
+                <PencilIcon />
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive" onClick={() => void removeRecord(row.original)}>
+                <Trash2Icon />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      }),
+    ],
+    [columnHelper, openDrawer, removeRecord],
+  )
 
   function setWarehouseFlag(key: string, field: keyof WarehouseFlag, checked: boolean) {
     setWarehouseFlags((current) => ({
@@ -325,11 +368,19 @@ export function WarehouseSecurityPage() {
     }
     const selectedKeys = selectedWarehouses.filter((key) => key)
     if (new Set(selectedKeys).size !== selectedKeys.length) {
-      toast.add({ title: "Duplicate warehouse", description: "Each warehouse can only be selected once.", type: "validation" })
+      toast.add({
+        title: "Duplicate warehouse",
+        description: "Each warehouse can only be selected once.",
+        type: "validation",
+      })
       return
     }
     if (selectedWarehouses.some((key) => !key)) {
-      toast.add({ title: "Select all warehouses", description: "Every warehouse row must select a warehouse.", type: "validation" })
+      toast.add({
+        title: "Select all warehouses",
+        description: "Every warehouse row must select a warehouse.",
+        type: "validation",
+      })
       return
     }
 
@@ -394,8 +445,14 @@ export function WarehouseSecurityPage() {
           <p className="text-sm text-muted-foreground">Assign warehouse location permissions to users.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void exportRows()}><DownloadIcon />Export</Button>
-          <Button onClick={() => openDrawer()}><PlusIcon />Add security</Button>
+          <Button variant="outline" onClick={() => void exportRows()}>
+            <DownloadIcon />
+            Export
+          </Button>
+          <Button onClick={() => openDrawer()}>
+            <PlusIcon />
+            Add security
+          </Button>
         </div>
       </div>
 
@@ -415,10 +472,15 @@ export function WarehouseSecurityPage() {
             className="pl-9"
           />
         </div>
-        <Button variant="outline" onClick={() => {
-          setPagination((current) => ({ ...current, pageIndex: 0 }))
-          setSearch(searchDraft)
-        }}>Search</Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPagination((current) => ({ ...current, pageIndex: 0 }))
+            setSearch(searchDraft)
+          }}
+        >
+          Search
+        </Button>
       </div>
 
       <ServerDataTable
@@ -540,7 +602,9 @@ export function WarehouseSecurityPage() {
                             <TableCell colSpan={8} className="h-24 text-center">
                               <div className="flex flex-col gap-1 text-muted-foreground">
                                 <span className="font-medium">Select Region, Entity, and Branch</span>
-                                <span className="text-xs">Warehouse locations will appear after the hierarchy is selected.</span>
+                                <span className="text-xs">
+                                  Warehouse locations will appear after the hierarchy is selected.
+                                </span>
                               </div>
                             </TableCell>
                           </TableRow>
@@ -553,61 +617,71 @@ export function WarehouseSecurityPage() {
                               </div>
                             </TableCell>
                           </TableRow>
-                        ) : selectedWarehouses.map((key, index) => {
-                          const warehouse = warehouses.find((item) => warehouseKey(item) === key)
-                          const flags = warehouseFlags[key] ?? {
-                            ws_input_txn_allow: "N",
-                            ws_transfer_txn_allow: "N",
-                            ws_initial_physical: "Y",
-                            ws_release_physical: "N",
-                            ws_shipment_entry: "N",
-                            ws_receipt_entry: "N",
-                          }
-                          const warehouseOptions = filteredWarehouses
-                            .filter((item) => {
-                              const itemKey = warehouseKey(item)
-                              return itemKey === key || !selectedWarehouses.includes(itemKey)
-                            })
-                            .map((item) => ({
-                              value: warehouseKey(item),
-                              label: `${item.wh_loc_id1}${item.wh_loc_id2 ? ` / ${item.wh_loc_id2}` : ""}${item.wh_loc_name ? ` - ${item.wh_loc_name}` : ""}`,
-                            }))
-                          return (
-                            <TableRow key={`${key || "blank"}-${index}`}>
-                              <TableCell>
-                                <OptionCombobox
-                                  value={key}
-                                  options={warehouseOptions}
-                                  placeholder="Select warehouse"
-                                  onChange={(value) => changeWarehouseRow(index, value)}
-                                />
-                              </TableCell>
-                              {([
-                                ["ws_input_txn_allow", "Input Transaction"],
-                                ["ws_transfer_txn_allow", "Transfer Transaction"],
-                                ["ws_initial_physical", "Initial Physical"],
-                                ["ws_release_physical", "Release Physical"],
-                                ["ws_receipt_entry", "Receipt Entry"],
-                                ["ws_shipment_entry", "Shipment Entry"],
-                              ] as const).map(([field, label]) => (
-                                <TableCell key={field} className="text-center">
-                                  <Switch
-                                    aria-label={`${label} warehouse row ${index + 1}`}
-                                    size="sm"
-                                    disabled={!key || !warehouse}
-                                    checked={flags[field] === "Y"}
-                                    onCheckedChange={(checked) => setWarehouseFlag(key, field, checked)}
+                        ) : (
+                          selectedWarehouses.map((key, index) => {
+                            const warehouse = warehouses.find((item) => warehouseKey(item) === key)
+                            const flags = warehouseFlags[key] ?? {
+                              ws_input_txn_allow: "N",
+                              ws_transfer_txn_allow: "N",
+                              ws_initial_physical: "Y",
+                              ws_release_physical: "N",
+                              ws_shipment_entry: "N",
+                              ws_receipt_entry: "N",
+                            }
+                            const warehouseOptions = filteredWarehouses
+                              .filter((item) => {
+                                const itemKey = warehouseKey(item)
+                                return itemKey === key || !selectedWarehouses.includes(itemKey)
+                              })
+                              .map((item) => ({
+                                value: warehouseKey(item),
+                                label: `${item.wh_loc_id1}${item.wh_loc_id2 ? ` / ${item.wh_loc_id2}` : ""}${item.wh_loc_name ? ` - ${item.wh_loc_name}` : ""}`,
+                              }))
+                            return (
+                              <TableRow key={`${key || "blank"}-${index}`}>
+                                <TableCell>
+                                  <OptionCombobox
+                                    value={key}
+                                    options={warehouseOptions}
+                                    placeholder="Select warehouse"
+                                    onChange={(value) => changeWarehouseRow(index, value)}
                                   />
                                 </TableCell>
-                              ))}
-                              <TableCell>
-                                <Button type="button" variant="ghost" size="icon-sm" aria-label="Remove warehouse" onClick={() => removeWarehouseRow(index)}>
-                                  <Trash2Icon data-icon="inline" />
-                                </Button>
-                              </TableCell>
-                            </TableRow>
-                          )
-                        })}
+                                {(
+                                  [
+                                    ["ws_input_txn_allow", "Input Transaction"],
+                                    ["ws_transfer_txn_allow", "Transfer Transaction"],
+                                    ["ws_initial_physical", "Initial Physical"],
+                                    ["ws_release_physical", "Release Physical"],
+                                    ["ws_receipt_entry", "Receipt Entry"],
+                                    ["ws_shipment_entry", "Shipment Entry"],
+                                  ] as const
+                                ).map(([field, label]) => (
+                                  <TableCell key={field} className="text-center">
+                                    <Switch
+                                      aria-label={`${label} warehouse row ${index + 1}`}
+                                      size="sm"
+                                      disabled={!key || !warehouse}
+                                      checked={flags[field] === "Y"}
+                                      onCheckedChange={(checked) => setWarehouseFlag(key, field, checked)}
+                                    />
+                                  </TableCell>
+                                ))}
+                                <TableCell>
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon-sm"
+                                    aria-label="Remove warehouse"
+                                    onClick={() => removeWarehouseRow(index)}
+                                  >
+                                    <Trash2Icon data-icon="inline" />
+                                  </Button>
+                                </TableCell>
+                              </TableRow>
+                            )
+                          })
+                        )}
                       </TableBody>
                     </Table>
                   </div>
@@ -615,8 +689,12 @@ export function WarehouseSecurityPage() {
               </FieldGroup>
             </div>
             <DrawerFooter className="flex-row border-t px-4 py-2">
-              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">Cancel</Button>
-              <Button type="submit" disabled={saving} className="flex-auto">{saving ? "Saving..." : "Save"}</Button>
+              <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)} className="flex-auto">
+                Cancel
+              </Button>
+              <Button type="submit" disabled={saving} className="flex-auto">
+                {saving ? "Saving..." : "Save"}
+              </Button>
             </DrawerFooter>
           </form>
         </DrawerContent>

@@ -71,11 +71,7 @@ function App() {
       setAuth({ status: "signed-in", token, user })
       notifyAction("success", "Signed in", `Welcome, ${user.name}.`)
     } catch (error) {
-      notifyAction(
-        "error",
-        "Sign in failed",
-        error instanceof Error ? error.message : "Please check your credentials.",
-      )
+      notifyAction("error", "Sign in failed", error instanceof Error ? error.message : "Please check your credentials.")
       throw error
     }
   }

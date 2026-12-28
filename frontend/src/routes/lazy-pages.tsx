@@ -297,10 +297,14 @@ const APInvoiceTypePage = lazy(() =>
   import("@/features/general-master/ap/ap-invoice-type").then((module) => ({ default: module.APInvoiceTypePage })),
 )
 const PurchaseOrderTypePage = lazy(() =>
-  import("@/features/general-master/po/purchase-order-type").then((module) => ({ default: module.PurchaseOrderTypePage })),
+  import("@/features/general-master/po/purchase-order-type").then((module) => ({
+    default: module.PurchaseOrderTypePage,
+  })),
 )
 const PurchaseRequisitionTypePage = lazy(() =>
-  import("@/features/general-master/po/purchase-requisition-type").then((module) => ({ default: module.PurchaseRequisitionTypePage })),
+  import("@/features/general-master/po/purchase-requisition-type").then((module) => ({
+    default: module.PurchaseRequisitionTypePage,
+  })),
 )
 const BankGroupPage = lazy(() =>
   import("@/features/general-master/cb/bank-group").then((module) => ({ default: module.BankGroupPage })),
@@ -321,7 +325,9 @@ const TaxTypePage = lazy(() =>
   import("@/features/general-master/tax/tax-type").then((module) => ({ default: module.TaxTypePage })),
 )
 const VendorMasterPage = lazy(() =>
-  import("@/features/general-master/sales-order/vendor/vendor-master").then((module) => ({ default: module.VendorMasterPage })),
+  import("@/features/general-master/sales-order/vendor/vendor-master").then((module) => ({
+    default: module.VendorMasterPage,
+  })),
 )
 const UserMasterGroupPage = lazy(() =>
   import("@/features/general-master/user-master-group").then((module) => ({

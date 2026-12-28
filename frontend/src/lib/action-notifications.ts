@@ -2,11 +2,7 @@ import { toast } from "@/components/ui/toast"
 
 export type ActionNotificationType = "success" | "error" | "info" | "warning" | "validation"
 
-export function notifyAction(
-  type: ActionNotificationType,
-  title: string,
-  description?: string,
-) {
+export function notifyAction(type: ActionNotificationType, title: string, description?: string) {
   toast.add({
     title,
     description,
@@ -17,7 +13,7 @@ export function notifyAction(
 export function notifyValidation(errors: unknown) {
   if (typeof errors === "object" && errors !== null) {
     const values = Object.values(errors)
-      .flatMap((messages) => Array.isArray(messages) ? messages : [messages])
+      .flatMap((messages) => (Array.isArray(messages) ? messages : [messages]))
       .filter((message): message is string => typeof message === "string")
 
     notifyAction(
