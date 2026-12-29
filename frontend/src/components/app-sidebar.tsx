@@ -139,6 +139,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
     title: "Customer",
     defaultOpen: pathname.startsWith("/sales-order/customer"),
     children: [
+      { title: "Customer Master", url: "/sales-order/customer/customer-masters", icon: UsersRoundIcon },
       { title: "Customer Title", url: "/sales-order/customer/customer-titles", icon: UserRoundIcon },
       { title: "Customer Type", url: "/sales-order/customer/customer-types", icon: CircleUserRoundIcon },
       { title: "Customer Type Level 2", url: "/sales-order/customer/customer-type-level2", icon: Layers3Icon },
@@ -300,6 +301,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
       { title: "AR General Parameter", url: "/ar-master/general-parameters", icon: SlidersHorizontalIcon },
       { title: "Biaya Materai", url: "/ar-master/materai", icon: ReceiptTextIcon },
       { title: "AR Type", url: "/ar-master/ar-types", icon: Layers3Icon },
+      { title: "Master AR Payment", url: "/ar-master/ar-payments", icon: ReceiptTextIcon },
     ],
   }
 

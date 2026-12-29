@@ -62,6 +62,8 @@ import { SystemUsagePage } from "@/routes/lazy-pages"
 import { ARGeneralParameterPage } from "@/routes/lazy-pages"
 import { MateraiPage } from "@/routes/lazy-pages"
 import { ARTypePage } from "@/routes/lazy-pages"
+import { ARPaymentPage } from "@/routes/lazy-pages"
+import { CustomerMasterPage } from "@/routes/lazy-pages"
 import { BatchSourcePage } from "@/routes/lazy-pages"
 import { JournalTypePage } from "@/routes/lazy-pages"
 import { MasterCOAPage } from "@/routes/lazy-pages"
@@ -645,6 +647,22 @@ export function AppRoutes({ user }: { user: User }) {
         element={
           <Suspense fallback={<p role="status">Loading AR Type...</p>}>
             <ARTypePage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/sales-order/customer/customer-masters"
+        element={
+          <Suspense fallback={<p role="status">Loading Customer Master...</p>}>
+            <CustomerMasterPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/ar-master/ar-payments"
+        element={
+          <Suspense fallback={<p role="status">Loading Master AR Payment...</p>}>
+            <ARPaymentPage />
           </Suspense>
         }
       />

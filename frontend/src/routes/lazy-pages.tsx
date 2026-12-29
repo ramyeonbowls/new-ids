@@ -202,6 +202,11 @@ const SalesmanOperationTypePage = lazy(() =>
     default: module.SalesmanOperationTypePage,
   })),
 )
+const CustomerMasterPage = lazy(() =>
+  import("@/features/general-master/sales-order/customer/customer-master").then((module) => ({
+    default: module.CustomerMasterPage,
+  })),
+)
 const SalesmanMasterPage = lazy(() =>
   import("@/features/general-master/sales-order/salesman/salesman-master").then((module) => ({
     default: module.SalesmanMasterPage,
@@ -280,6 +285,9 @@ const MateraiPage = lazy(() =>
 )
 const ARTypePage = lazy(() =>
   import("@/features/general-master/ar/ar-type").then((module) => ({ default: module.ARTypePage })),
+)
+const ARPaymentPage = lazy(() =>
+  import("@/features/general-master/ar/ar-payment").then((module) => ({ default: module.ARPaymentPage })),
 )
 const MasterCOAPage = lazy(() =>
   import("@/features/general-master/gl/master-coa").then((module) => ({ default: module.MasterCOAPage })),
@@ -396,6 +404,7 @@ export {
   SIMTypePage,
   SalesmanOperationTypePage,
   SalesmanMasterPage,
+  CustomerMasterPage,
   VendorTypePage,
   VendorCategoryPage,
   VendorClassificationPage,
@@ -414,6 +423,7 @@ export {
   ARGeneralParameterPage,
   MateraiPage,
   ARTypePage,
+  ARPaymentPage,
   MasterCOAPage,
   AddressBookTypePage,
   AddressBookPage,

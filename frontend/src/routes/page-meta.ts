@@ -34,6 +34,8 @@ export function getPageTitle(pathname: string): string {
     "/ar-master/general-parameters": "AR General Parameter",
     "/ar-master/materai": "Biaya Materai",
     "/ar-master/ar-types": "AR Type",
+    "/ar-master/ar-payments": "Master AR Payment",
+    "/sales-order/customer/customer-masters": "Customer Master",
     "/gl-master/master-coa": "Master COA",
     "/gl-master/address-book-types": "Address Book Type",
     "/gl-master/address-books": "Address Book",

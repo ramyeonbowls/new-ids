@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GeneralMaster\AP\APInvoiceTypeController;
 use App\Http\Controllers\GeneralMaster\AP\APTypeController;
 use App\Http\Controllers\GeneralMaster\AR\ARGeneralParameterController;
+use App\Http\Controllers\GeneralMaster\AR\ARPaymentController;
+use App\Http\Controllers\GeneralMaster\AR\ARPaymentTemplateController;
 use App\Http\Controllers\GeneralMaster\AR\ARTypeController;
 use App\Http\Controllers\GeneralMaster\AR\MateraiController;
 use App\Http\Controllers\GeneralMaster\CB\BankGroupController;
@@ -52,6 +54,7 @@ use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerGroupControll
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerIndustryController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerLocationController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerMarketController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerMasterController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerSubBeatController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTitleController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerTopController;
@@ -124,6 +127,7 @@ Route::middleware('auth:api')->group(function (): void {
         'customer-markets' => CustomerMarketController::class,
         'customer-locations' => CustomerLocationController::class,
         'customer-tops' => CustomerTopController::class,
+        'customer-masters' => CustomerMasterController::class,
         'price-types' => PriceTypeController::class,
         'product-models' => ModelProductController::class,
         'uom-masters' => UOMMasterController::class,
@@ -169,6 +173,8 @@ Route::middleware('auth:api')->group(function (): void {
         'ar-general-parameters' => ARGeneralParameterController::class,
         'ar-materai' => MateraiController::class,
         'ar-types' => ARTypeController::class,
+        'ar-payments' => ARPaymentController::class,
+        'ar-payment-templates' => ARPaymentTemplateController::class,
         'so-invoice-types' => InvoiceTypeController::class,
         'so-order-types' => OrderTypeController::class,
         'so-reasons' => ReasonOfCancellationController::class,
@@ -211,6 +217,7 @@ Route::middleware('auth:api')->group(function (): void {
             'customer-markets',
             'customer-locations',
             'customer-tops',
+            'customer-masters',
             'user-groups',
             'web-menus',
             'user-group-acls',
@@ -258,6 +265,8 @@ Route::middleware('auth:api')->group(function (): void {
             'ar-general-parameters',
             'ar-materai',
             'ar-types',
+            'ar-payments',
+            'ar-payment-templates',
             'so-invoice-types',
             'so-order-types',
             'so-reasons',
@@ -281,6 +290,7 @@ Route::middleware('auth:api')->group(function (): void {
         Route::get("/{$path}/export", [$controller, 'export']);
     }
 
+    Route::get('/customer-masters/options', [CustomerMasterController::class, 'options']);
     Route::get('/salesman-masters/options', [SalesmanMasterController::class, 'options']);
     Route::get('/vendor-masters/options', [VendorMasterController::class, 'options']);
     Route::get('/warehouse-securities/warehouses', [WarehouseSecurityController::class, 'warehouses']);
