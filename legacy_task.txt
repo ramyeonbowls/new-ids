@@ -1,309 +1,380 @@
 Next menu :
 - **General Master**
-    - **Sales Order**
-        - **Customer**
-            - **Customer Master**
+    - **Product Master**
+        - **Product Master**
 
 - DDL:         
     -- =========================================================
-    -- 1. gm_cust_master
+    -- TABLE: im_prd_pack_type
     -- =========================================================
-    CREATE TABLE public.gm_cust_master (
+    CREATE TABLE public.im_prd_pack_type (
         id uuid NOT NULL,
-        cm_region varchar(20) NOT NULL,
-        cm_entity varchar(20) NOT NULL,
-        cm_branch varchar(20) NOT NULL,
-        cm_area varchar(20),
-        cm_wilayah varchar(20),
-        cm_rayon varchar(20),
-        cm_cust_group varchar(20),
-        cm_cust_type varchar(10),
-        cm_cust_counter_type varchar(10),
-        cm_cust_class varchar(10),
-        cm_cust_catg_code varchar(10),
-        cm_cust_code1 varchar(30) NOT NULL,
-        cm_cust_code2 varchar(30),
-        cm_cust_name varchar(100),
-        cm_cust_short_name varchar(100),
-        cm_cust_sts varchar(5) DEFAULT 'REG' NULL,
-        cm_cust_with_wh_flag varchar(1),
-        cm_cust_with_wh_code1 varchar(5),
-        cm_cust_with_wh_code2 varchar(5),
-        cm_cust_top_id varchar(5),
-        cm_cust_active_flag varchar(1) DEFAULT 'Y' NULL,
-        cm_cust_barcode_code varchar(20),
-        cm_cust_po_cust_code varchar(20),
-        cm_cust_birth_date date,
-        cm_cust_lead_time integer,
-        cm_cust_location varchar(5),
-        cm_cust_industry varchar(5),
-        cm_cust_market_code varchar(5),
-        cm_cust_reseler_flag varchar(1),
-        cm_cust_credit_limit_flag varchar(1),
-        cm_cust_credit_limit_amt decimal(20,4),
-        cm_cust_pay_type varchar(2),
-        cm_cust_rpp13 decimal(20,4),
-        cm_cust_first_txn_date date,
-        cm_cust_last_txn_date date,
-        cm_cust_open_date date,
-        cm_cust_register_date date,
-        cm_cust_industry_type varchar(5),
-        cm_cust_ship_and_bill_flag varchar(1),
-        cm_ship_to_code1 varchar(30),
-        cm_ship_to_code2 varchar(30),
-        cm_ship_via_code varchar(30),
-        cm_ship_from_warehouse_flag varchar(1),
-        cm_ship_from_wh_code1 varchar(5),
-        cm_ship_from_wh_code2 varchar(5),
-        cm_ship_name varchar(100),
-        cm_ship_email_name varchar(50),
-        cm_ship_address1 varchar(100),
-        cm_ship_address2 varchar(100),
-        cm_ship_address3 varchar(100),
-        cm_ship_address4 varchar(100),
-        cm_ship_zip_code varchar(10),
-        cm_ship_city varchar(50),
-        cm_ship_proviency varchar(50),
-        cm_ship_country varchar(50),
-        cm_ship_phone varchar(50),
-        cm_ship_fax varchar(50),
-        cm_ship_contact_person varchar(50),
-        cm_bill_to_code1 varchar(30),
-        cm_bill_to_code2 varchar(30),
-        cm_bill_name varchar(100),
-        cm_bill_email_name varchar(50),
-        cm_bill_adrress1 varchar(100),
-        cm_bill_adrress2 varchar(100),
-        cm_bill_adrress3 varchar(100),
-        cm_bill_adrress4 varchar(100),
-        cm_bill_zip_code varchar(10),
-        cm_bill_city varchar(50),
-        cm_bill_proviency varchar(50),
-        cm_bill_country varchar(50),
-        cm_bill_phone varchar(50),
-        cm_bill_fax varchar(50),
-        cm_bill_contact_person varchar(100),
-        cm_ar_saldo_amt decimal(20,4),
-        cm_so_comitted_amt decimal(20,4),
-        cm_def_price_code varchar(15),
-        cm_def_disc_code varchar(10),
-        cm_with_warehouse_flag varchar(1),
-        cm_cust_wh_code1 varchar(5),
-        cm_cust_wh_code2 varchar(5),
-        cm_cust_tax_flaq varchar(3),
-        cm_cust_tax_code varchar(5),
-        cm_cust_tax_number varchar(50),
-        cm_cust_tax_name varchar(100),
-        cm_cust_tax_address1 varchar(200),
-        cm_cust_tax_address2 varchar(200),
-        cm_cust_tax_address3 varchar(200),
-        cm_cust_tax_address4 varchar(200),
-        cm_cust_tax_zip_code varchar(10),
-        cm_cust_tax_city varchar(50),
-        cm_cust_tax_proviency varchar(50),
-        cm_cust_tax_country varchar(50),
-        cm_cust_tax_phone varchar(50),
-        cm_cust_tax_fax varchar(50),
-        cm_cust_tax_contact_person varchar(100),
-        cm_bank_code varchar(5),
-        cm_bank_group varchar(5),
-        cm_bank_account varchar(20),
-        cm_cust_currency varchar(5) DEFAULT 'IDR' NULL,
-        cm_lat varchar(50) DEFAULT '' NULL,
-        cm_lng varchar(50) DEFAULT '' NULL,
-        cm_daycode varchar(25) DEFAULT '1' NULL,
-        cm_visit1 varchar(25) DEFAULT 'T' NULL,
-        cm_visit2 varchar(25) DEFAULT 'T' NULL,
-        cm_visit3 varchar(25) DEFAULT 'T' NULL,
-        cm_visit4 varchar(25) DEFAULT 'T' NULL,
-        cm_cust_ho1 varchar(20),
-        cm_cust_ho2 varchar(20),
-        cm_flag_ho varchar(1) DEFAULT 'N' NULL,
-        cm_last_outstanding decimal(20,4),
-        cm_collected_receipt varchar(1) DEFAULT '1' NULL,
-        cm_days_collected integer DEFAULT '1' NULL,
-        cm_id_card_number varchar(25),
-        cm_cust_signature varchar(150),
-        cm_downpayment_use varchar(1) DEFAULT 'Y' NULL,
-        cm_downpayment_amt decimal(20,4) DEFAULT 0 NULL,
-        cm_downpayment_last timestamptz,
-        cm_cust_img1 varchar(150),
-        cm_cust_img2 varchar(150),
-        cm_cust_img1_desc varchar(50),
-        cm_cust_img2_desc varchar(50),
-        cm_foto_signature varchar(150),
-        cm_foto_ktp varchar(150),
-        cm_foto_t varchar(150),
-        cm_flg_additional_disc varchar(1) DEFAULT 'N' NULL,
-        cm_salesman_area varchar(20),
-        cm_delivery_area varchar(20),
-        cm_collector_area varchar(20),
-        cm_cash_disc decimal(20,4),
-        cm_flg_allowed varchar(1) DEFAULT 'N' NULL,
-        cm_rek_bank varchar(30),
-        cm_title varchar(50),
-        cm_collection_type varchar(10),
-        cm_collection_day varchar(10),
-        cm_collection_date1 date,
-        cm_collection_date2 date,
-        cm_collection_date3 date,
-        cm_collection_date4 date,
-        cm_collection_date5 date,
-        cm_sika varchar(20),
-        cm_pharmacist varchar(100),
-        cm_pbf varchar(20),
-        cm_pbf_date date,
-        cm_driver_id varchar(20),
-        cm_collector_id varchar(30),
-        cm_cito varchar(255),
-        cm_flg_pkp varchar(1),
-        cm_no_pkp varchar(30),
-        cm_tgl_pkp date,
-        cm_flg_tipe_pjk varchar(1),
-        cm_no_tipe_pjk varchar(20),
-        cm_materai varchar(1),
-        cm_longitude varchar(255),
-        cm_latitude varchar(255),
-        cm_expedisi_code varchar(25),
-        cm_win_rec_time varchar(10),
-        cm_unloadtime integer,
-        cm_expedisi_code_2 varchar(25),
-        cm_expedisi_code_3 varchar(25),
-        cm_expedisi_code_4 varchar(25),
-        cm_expedisi_code_5 varchar(25),
-        cm_cust_type_2 varchar(10),
-        cm_cust_type_3 varchar(10),
-        cm_cust_type_4 varchar(10),
-        cm_cust_type_5 varchar(10),
-        cm_blacklist_flag varchar(1) DEFAULT 'N' NULL,
-        cm_zone_id varchar(20),
-        cm_one_bill varchar(20),
-        cm_remark1 varchar(100),
-        cm_remark2 varchar(100),
-        cm_remark3 varchar(100),
-        uraian_po varchar(50),
-        title_name varchar(100),
-        cm_cust_parent_code varchar(30),
-        cm_uploaded varchar(30),
-        cm_receiving_time varchar(10),
-        cm_rek_bank2 varchar(30),
-        cm_rek_bank3 varchar(30),
-        cm_tolerance integer,
-        cm_pp_flag varchar(1) DEFAULT 'N' NULL,
-        cm_cust_pp_top varchar(5),
-        cm_pp_disc decimal(20,4),
-        cm_foto_sm varchar(150),
-        cm_foto_p varchar(150),
-        cm_foto_npwp varchar(150),
-        cm_foto_pkp varchar(150),
-        cm_spc_flag varchar(1),
-        cm_additional_product_desc varchar(100),
-        cm_flag_pkp varchar(3),
-        cm_foto1 varchar(150),
-        cm_foto2 varchar(150),
-        cm_foto3 varchar(150),
-        cm_foto4 varchar(150),
-        cm_kd_pendukung varchar(30),
-        wp_pajak_id integer,
-        npwp_16_id varchar(16),
-        nitku_id varchar(50),
-        pro_new_txnumber varchar(50),
-        pro_new_txtlp varchar(20),
-        pro_new_txname varchar(100),
-        pro_new_txposcode varchar(10),
-        pro_new_txadr1 varchar(255),
-        pro_new_txprovince varchar(50),
-        pro_new_txadr2 varchar(255),
-        pro_new_txcity varchar(50),
-        pro_new_txadr3 varchar(255),
-        pro_new_txfax varchar(20),
-        pro_new_txadr4 varchar(255),
-        pro_new_txcountry varchar(50),
-        pro_pkp boolean,
-        pro_nopkp varchar(50),
-        pro_datepkp date,
-        new_sika_date date,
-        new_cdob date,
-        new_cdob_date date,
-        cm_nitku varchar(30),
-        cm_nitku_flag varchar(1),
+
+        ipt_type_code varchar(5) NOT NULL,
+        ipt_type_short_desc varchar(40),
+        ipt_type_long_desc varchar(30),
+
         created_by bigint NOT NULL,
         updated_by bigint,
         created_at timestamptz NOT NULL DEFAULT now(),
         updated_at timestamptz,
-        CONSTRAINT pk_gm_cust_master PRIMARY KEY (id),
-        CONSTRAINT uq_gm_cust_master_cust_code1 UNIQUE (cm_cust_code1),
-        CONSTRAINT uq_gm_cust_master_cust_code1_code2 UNIQUE (cm_cust_code1, cm_cust_code2),
-        CONSTRAINT fk_gm_cust_master_region FOREIGN KEY (cm_region) REFERENCES public.gm_org_region (rg_region_code),
-        CONSTRAINT fk_gm_cust_master_entity FOREIGN KEY (cm_region, cm_entity) REFERENCES public.gm_org_entity (ge_region_id, ge_entity_id),
-        CONSTRAINT fk_gm_cust_master_branch FOREIGN KEY (cm_region, cm_entity, cm_branch) REFERENCES public.gm_org_branch (br_region, br_entity, br_branch_id),
-        CONSTRAINT fk_gm_cust_master_area FOREIGN KEY (cm_area) REFERENCES public.gm_cust_area (ac_area_id),
-        CONSTRAINT fk_gm_cust_master_wilayah FOREIGN KEY (cm_area, cm_wilayah) REFERENCES public.gm_cust_wilayah (wc_area_id, wc_wilayah_id),
-        CONSTRAINT fk_gm_cust_master_rayon FOREIGN KEY (cm_area, cm_wilayah, cm_rayon) REFERENCES public.gm_cust_rayon (rc_area_id, rc_wilayah_id, rc_rayon_id),
-        CONSTRAINT fk_gm_cust_master_group FOREIGN KEY (cm_cust_group) REFERENCES public.gm_cust_group (cg_cust_group),
-        CONSTRAINT fk_gm_cust_master_type FOREIGN KEY (cm_cust_type) REFERENCES public.gm_cust_type (ct_cust_type),
-        CONSTRAINT fk_gm_cust_master_counter_type FOREIGN KEY (cm_cust_counter_type) REFERENCES public.gm_cust_counter_type (cct_cust_counter_type),
-        CONSTRAINT fk_gm_cust_master_class FOREIGN KEY (cm_cust_class) REFERENCES public.gm_cust_class (cc_cust_class_code),
-        CONSTRAINT fk_gm_cust_master_category FOREIGN KEY (cm_cust_catg_code) REFERENCES public.gm_cust_cat (ctg_cust_type),
-        CONSTRAINT fk_gm_cust_master_warehouse FOREIGN KEY (cm_region, cm_entity, cm_branch, cm_cust_with_wh_code1, cm_cust_with_wh_code2) REFERENCES public.im_wh_loc (wh_region, wh_entity, wh_branch_id, wh_loc_id1, wh_loc_id2),
-        CONSTRAINT fk_gm_cust_master_term FOREIGN KEY (cm_cust_top_id) REFERENCES public.gm_term (gmt_term_id),
-        CONSTRAINT fk_gm_cust_master_location FOREIGN KEY (cm_cust_location) REFERENCES public.gm_cust_location (cl_cust_location),
-        CONSTRAINT fk_gm_cust_master_industry FOREIGN KEY (cm_cust_industry) REFERENCES public.gm_cust_industry (ci_cust_industry),
-        CONSTRAINT fk_gm_cust_master_market FOREIGN KEY (cm_cust_market_code) REFERENCES public.gm_cust_market (psr_pasar_id),
-        CONSTRAINT fk_gm_cust_master_bill_to FOREIGN KEY (cm_bill_to_code1, cm_bill_to_code2) REFERENCES public.gm_cust_master (cm_cust_code1, cm_cust_code2),
-        CONSTRAINT fk_gm_cust_master_title FOREIGN KEY (cm_title) REFERENCES public.gm_cust_title (ct_cust_title_code),
-        CONSTRAINT fk_gm_cust_master_collector FOREIGN KEY (cm_collector_id, cm_region, cm_entity, cm_branch) REFERENCES public.gm_spgm_master (gms_salesman_id, gms_region, gms_entity, gms_branch),
-        CONSTRAINT fk_gm_cust_master_currency FOREIGN KEY (cm_cust_currency) REFERENCES public.gm_currency (cc_currency_code),
-        CONSTRAINT fk_gm_cust_master_tax FOREIGN KEY (cm_cust_tax_code) REFERENCES public.gs_tax (gt_tax_id),
-        CONSTRAINT fk_gm_cust_master_tax_type FOREIGN KEY (cm_no_tipe_pjk) REFERENCES public.gm_tipe_pajak (gmp_kode),
-        CONSTRAINT fk_gm_cust_master_expedisi_1 FOREIGN KEY (cm_expedisi_code) REFERENCES public.gm_expedisi_master (em_expedisi_code),
-        CONSTRAINT fk_gm_cust_master_expedisi_2 FOREIGN KEY (cm_expedisi_code_2) REFERENCES public.gm_expedisi_master (em_expedisi_code),
-        CONSTRAINT fk_gm_cust_master_expedisi_3 FOREIGN KEY (cm_expedisi_code_3) REFERENCES public.gm_expedisi_master (em_expedisi_code),
-        CONSTRAINT fk_gm_cust_master_expedisi_4 FOREIGN KEY (cm_expedisi_code_4) REFERENCES public.gm_expedisi_master (em_expedisi_code),
-        CONSTRAINT fk_gm_cust_master_expedisi_5 FOREIGN KEY (cm_expedisi_code_5) REFERENCES public.gm_expedisi_master (em_expedisi_code)
+
+        CONSTRAINT pk_im_prd_pack_type
+            PRIMARY KEY (id),
+
+        CONSTRAINT uq_im_prd_pack_type_code
+            UNIQUE (ipt_type_code),
+
+        CONSTRAINT fk_im_prd_pack_type_created_by
+            FOREIGN KEY (created_by) REFERENCES public.users(id),
+
+        CONSTRAINT fk_im_prd_pack_type_updated_by
+            FOREIGN KEY (updated_by) REFERENCES public.users(id)
     );
 
-    CREATE TABLE public.frute (
-        id uuid NOT NULL DEFAULT gen_random_uuid(),
-        koderegion varchar(20) NOT NULL,
-        kodeentity varchar(20) NOT NULL,
-        kodecabang varchar(20) NOT NULL,
-        slsno varchar(20) NOT NULL,
-        norute varchar(50) NOT NULL,
-        custno varchar(30) NOT NULL,
-        h1 varchar(1) NOT NULL,
-        h2 varchar(1) NOT NULL,
-        h3 varchar(1) NOT NULL,
-        h4 varchar(1) NOT NULL,
-        h5 varchar(1) NOT NULL,
-        h6 varchar(1) NOT NULL,
-        h7 varchar(1) NOT NULL,
-        m1 varchar(1) NOT NULL,
-        m2 varchar(1) NOT NULL,
-        m3 varchar(1) NOT NULL,
-        m4 varchar(1) NOT NULL,
-        s1 varchar(3),
-        s2 varchar(3),
-        s3 varchar(3),
-        s4 varchar(3),
-        s5 varchar(3),
-        s6 varchar(3),
-        tp varchar(1),
+    -- =========================================================
+    -- TABLE: im_prd_pack_size
+    -- =========================================================
+    CREATE TABLE public.im_prd_pack_size (
+        id uuid NOT NULL,
+
+        ips_size_code varchar(5) NOT NULL,
+        ips_size_short_desc varchar(40),
+        ips_size_long_desc varchar(30),
+
         created_by bigint NOT NULL,
         updated_by bigint,
         created_at timestamptz NOT NULL DEFAULT now(),
         updated_at timestamptz,
-        CONSTRAINT pk_frute PRIMARY KEY (id),
-        CONSTRAINT uq_frute_route UNIQUE (koderegion, kodeentity, kodecabang, slsno, custno, norute),
-        CONSTRAINT fk_frute_region FOREIGN KEY (koderegion) REFERENCES public.gm_org_region (rg_region_code),
-        CONSTRAINT fk_frute_entity FOREIGN KEY (koderegion, kodeentity) REFERENCES public.gm_org_entity (ge_region_id, ge_entity_id),
-        CONSTRAINT fk_frute_branch FOREIGN KEY (koderegion, kodeentity, kodecabang) REFERENCES public.gm_org_branch (br_region, br_entity, br_branch_id),
-        CONSTRAINT fk_frute_salesman FOREIGN KEY (slsno, koderegion, kodeentity, kodecabang) REFERENCES public.gm_spgm_master (gms_salesman_id, gms_region, gms_entity, gms_branch),
-        CONSTRAINT fk_frute_customer FOREIGN KEY (custno) REFERENCES public.gm_cust_master (cm_cust_code1)
+
+        CONSTRAINT pk_im_prd_pack_size
+            PRIMARY KEY (id),
+
+        CONSTRAINT uq_im_prd_pack_size_code
+            UNIQUE (ips_size_code),
+
+        CONSTRAINT fk_im_prd_pack_size_created_by
+            FOREIGN KEY (created_by) REFERENCES public.users(id),
+
+        CONSTRAINT fk_im_prd_pack_size_updated_by
+            FOREIGN KEY (updated_by) REFERENCES public.users(id)
+    );
+
+    -- =========================================================
+    -- TABLE: im_prd_season
+    -- =========================================================
+    CREATE TABLE public.im_prd_season (
+        id uuid NOT NULL DEFAULT gen_random_uuid(),
+
+        ipn_season_code varchar(5) NOT NULL,
+        ipn_season_short_desc varchar(40),
+        ipn_season_long_desc varchar(30),
+
+        created_by bigint NOT NULL,
+        updated_by bigint,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        updated_at timestamptz,
+
+        CONSTRAINT pk_im_prd_season
+            PRIMARY KEY (id),
+
+        CONSTRAINT uq_im_prd_season_code
+            UNIQUE (ipn_season_code),
+
+        CONSTRAINT fk_im_prd_season_created_by
+            FOREIGN KEY (created_by) REFERENCES public.users(id),
+
+        CONSTRAINT fk_im_prd_season_updated_by
+            FOREIGN KEY (updated_by) REFERENCES public.users(id)
+    );
+
+
+    -- =========================================================
+    -- TABLE: im_prd_master
+    -- =========================================================
+    CREATE TABLE public.im_prd_master (
+        id uuid NOT NULL,
+
+        prm_region varchar(20),
+        prm_entity varchar(20),
+        prm_branch varchar(20),
+        prm_prd_line_code varchar(10),
+        prm_prd_master_code varchar(25) NOT NULL,
+        prm_prd_grade varchar(5),
+        prm_prd_size varchar(5),
+        prm_prd_collor_code varchar(5),
+        prm_prd_model_code varchar(5),
+        prm_prd_short_desc varchar(50),
+        prm_prd_long_desc varchar(100),
+        prm_mfg_code varchar(5),
+        prm_mfg_periode_mm_yy date,
+        prm_prd_active_flag varchar(1),
+        prm_prd_type varchar(1),
+        prm_prd_status varchar(1),
+        prm_prd_tax_code varchar(5),
+        prm_raw_mat_used_code varchar(5),
+        prm_default_disc_code varchar(5),
+        prm_prd_um_1 varchar(6),
+        prm_prd_um_2 varchar(6),
+        prm_prd_um_3 varchar(6),
+        prm_conversion_2 varchar(6) DEFAULT '1',
+        prm_conversion_3 varchar(6) DEFAULT '1',
+        prm_unit_weight_gr numeric(20,4),
+        prm_unit_volume_cm3 numeric(20,4),
+        prm_unit_volume_lt numeric(20,4),
+        prm_non_stock_flag varchar(1) DEFAULT 'N',
+        prm_wh_control_flag varchar(1),
+        prm_tech_constrain_flag varchar(1),
+        prm_serial_number_flag varchar(1),
+        prm_sex varchar(1),
+        prm_trend varchar(5),
+        prm_season varchar(5),
+        prm_process_code varchar(5),
+        prm_pack_size varchar(5),
+        prm_pack_type varchar(5),
+        prm_report_name1 varchar(50),
+        prm_report_name2 varchar(50),
+        prm_report_name3 varchar(50),
+        prm_report_name4 varchar(50),
+        prm_report_name5 varchar(50),
+        prm_rpp double precision,
+        prm_hpp double precision,
+        prm_min_item varchar(3),
+        prm_barcode varchar(20),
+        prm_ob_formula varchar(1),
+        prm_ob_round_flag varchar(1),
+        prm_min_stock_qty varchar(9),
+        prm_safety_stock_qty varchar(9),
+        prm_max_stock_qty varchar(9),
+        prm_batch_flaq varchar(1),
+        prm_min_rem_sled varchar(3),
+        prm_period_ind varchar(1),
+        prm_prd_promo_flag varchar(1) DEFAULT 'N',
+        prm_prd_cust_flag varchar(1),
+        prm_prd_um_4 varchar(6),
+        prm_prd_um_5 varchar(6),
+        prm_conversion_4 varchar(3) DEFAULT '1',
+        prm_conversion_5 varchar(3) DEFAULT '1',
+        prm_prd_oth_tax_code varchar(5),
+        prm_fillable_um1_flag varchar(1) DEFAULT 'N',
+        prm_fillable_um2_flag varchar(1) DEFAULT 'Y',
+        prm_fillable_um3_flag varchar(1) DEFAULT 'N',
+        prm_fillable_um4_flag varchar(1) DEFAULT 'N',
+        prm_fillable_um5_flag varchar(1) DEFAULT 'N',
+        prm_vendor_code1 varchar(7),
+        prm_vendor_code2 varchar(7),
+        prm_med_exist_flag varchar(1),
+        prm_top varchar(5),
+        prm_timely_payment varchar(1),
+        prm_flag_bundling varchar(1),
+        prm_flag_relaunch varchar(1),
+        prm_parent_code varchar(30),
+
+        created_by bigint NOT NULL,
+        updated_by bigint,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        updated_at timestamptz,
+
+        CONSTRAINT pk_im_prd_master
+            PRIMARY KEY (id),
+
+        CONSTRAINT uq_im_prd_master_code
+            UNIQUE (prm_prd_master_code),
+
+        -- Organization
+        CONSTRAINT fk_im_prd_master_region
+            FOREIGN KEY (prm_region)
+            REFERENCES public.gm_org_region (rg_region_code),
+
+        CONSTRAINT fk_im_prd_master_entity
+            FOREIGN KEY (prm_region, prm_entity)
+            REFERENCES public.gm_org_entity (ge_region_id, ge_entity_id),
+
+        CONSTRAINT fk_im_prd_master_branch
+            FOREIGN KEY (prm_region, prm_entity, prm_branch)
+            REFERENCES public.gm_org_branch (br_region, br_entity, br_branch_id),
+
+        -- Vendor
+        CONSTRAINT fk_im_prd_master_vendor
+            FOREIGN KEY (prm_vendor_code1, prm_vendor_code2)
+            REFERENCES public.gm_vendor_master (gvm_vendor_code1, gvm_vendor_code2),
+
+        -- Tax
+        CONSTRAINT fk_im_prd_master_tax
+            FOREIGN KEY (prm_prd_tax_code)
+            REFERENCES public.gs_tax (gt_tax_id),
+
+        CONSTRAINT fk_im_prd_master_other_tax
+            FOREIGN KEY (prm_prd_oth_tax_code)
+            REFERENCES public.gs_tax (gt_tax_id),
+
+        -- Product model
+        CONSTRAINT fk_im_prd_master_model
+            FOREIGN KEY (prm_prd_model_code)
+            REFERENCES public.im_prd_model (ipm_model_code),
+
+        -- Payment term
+        CONSTRAINT fk_im_prd_master_term
+            FOREIGN KEY (prm_top)
+            REFERENCES public.gm_term (gmt_term_id),
+
+        -- Product measurement units
+        CONSTRAINT fk_im_prd_master_um1
+            FOREIGN KEY (prm_prd_um_1)
+            REFERENCES public.im_prd_measure (pmc_unit_code),
+
+        CONSTRAINT fk_im_prd_master_um2
+            FOREIGN KEY (prm_prd_um_2)
+            REFERENCES public.im_prd_measure (pmc_unit_code),
+
+        CONSTRAINT fk_im_prd_master_um3
+            FOREIGN KEY (prm_prd_um_3)
+            REFERENCES public.im_prd_measure (pmc_unit_code),
+
+        CONSTRAINT fk_im_prd_master_um4
+            FOREIGN KEY (prm_prd_um_4)
+            REFERENCES public.im_prd_measure (pmc_unit_code),
+
+        CONSTRAINT fk_im_prd_master_um5
+            FOREIGN KEY (prm_prd_um_5)
+            REFERENCES public.im_prd_measure (pmc_unit_code),
+
+        -- Product packaging
+        CONSTRAINT fk_im_prd_master_pack_size
+            FOREIGN KEY (prm_pack_size)
+            REFERENCES public.im_prd_pack_size (ips_size_code),
+
+        CONSTRAINT fk_im_prd_master_pack_type
+            FOREIGN KEY (prm_pack_type)
+            REFERENCES public.im_prd_pack_type (ipt_type_code),
+
+        -- Season
+        CONSTRAINT fk_im_prd_master_season
+            FOREIGN KEY (prm_season)
+            REFERENCES public.im_prd_season (ipn_season_code)
+
+        -- Audit
+        CONSTRAINT fk_im_prd_master_created_by
+            FOREIGN KEY (created_by) REFERENCES public.users(id),
+
+        CONSTRAINT fk_im_prd_master_updated_by
+            FOREIGN KEY (updated_by) REFERENCES public.users(id)
+    );
+
+    -- =========================================================
+    -- TABLE: im_prd_master_d1
+    -- =========================================================
+    CREATE TABLE public.im_prd_master_d1 (
+        id uuid NOT NULL,
+
+        prmd1_line varchar(16) NOT NULL,
+        prmd1_level2 varchar(16),
+        prmd1_level3 varchar(16),
+        prmd1_level4 varchar(16),
+        prmd1_level5 varchar(16),
+        prmd1_level6 varchar(16),
+        prmd1_level7 varchar(16),
+        prmd1_level8 varchar(16),
+        prmd1_level9 varchar(16),
+        prmd1_level10 varchar(16),
+        prmd1_level11 varchar(16),
+        prmd1_level12 varchar(16),
+        prmd1_prd_code varchar(25) NOT NULL,
+        prmd1_vendor_code1 varchar(7),
+        prmd1_vendor_code2 varchar(7),
+
+        created_by bigint NOT NULL,
+        updated_by bigint,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        updated_at timestamptz,
+
+        CONSTRAINT pk_im_prd_master_d1
+            PRIMARY KEY (id),
+
+        CONSTRAINT uq_im_prd_master_d1_business_key
+            UNIQUE (prmd1_line, prmd1_prd_code),
+
+        -- Product master
+        CONSTRAINT fk_im_prd_master_d1_product
+            FOREIGN KEY (prmd1_prd_code)
+            REFERENCES public.im_prd_master (prm_prd_master_code),
+
+        -- Vendor
+        CONSTRAINT fk_im_prd_master_d1_vendor
+            FOREIGN KEY (prmd1_vendor_code1, prmd1_vendor_code2)
+            REFERENCES public.gm_vendor_master (gvm_vendor_code1, gvm_vendor_code2),
+
+        -- Product line
+        CONSTRAINT fk_im_prd_master_d1_line
+            FOREIGN KEY (prmd1_line)
+            REFERENCES public.im_prd_line (pl_prd_line_code),
+
+        -- Product hierarchy level 2
+        CONSTRAINT fk_im_prd_master_d1_level2
+            FOREIGN KEY (prmd1_line, prmd1_level2)
+            REFERENCES public.im_prd_level2 (pl2_line_code, pl2_level2_code),
+
+        -- Product hierarchy level 3
+        CONSTRAINT fk_im_prd_master_d1_level3
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3)
+            REFERENCES public.im_prd_level3 (pl3_line_code, pl3_level2_code, pl3_level3_code),
+
+        -- Product hierarchy level 4
+        CONSTRAINT fk_im_prd_master_d1_level4
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3, prmd1_level4)
+            REFERENCES public.im_prd_level4 (pl4_line_code, pl4_level2_code, pl4_level3_code, pl4_level4_code),
+
+        -- Product hierarchy level 5
+        CONSTRAINT fk_im_prd_master_d1_level5
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3, prmd1_level4, prmd1_level5)
+            REFERENCES public.im_prd_level5 (pl5_line_code, pl5_level2_code, pl5_level3_code, pl5_level4_code, pl5_level5_code),
+
+        -- Product hierarchy level 6
+        CONSTRAINT fk_im_prd_master_d1_level6
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3, prmd1_level4, prmd1_level5, prmd1_level6)
+            REFERENCES public.im_prd_level6 (pl6_line_code, pl6_level2_code, pl6_level3_code, pl6_level4_code, pl6_level5_code, pl6_level6_code),
+
+        -- Product hierarchy level 7
+        CONSTRAINT fk_im_prd_master_d1_level7
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3, prmd1_level4, prmd1_level5, prmd1_level6, prmd1_level7)
+            REFERENCES public.im_prd_level7 (pl7_line_code, pl7_level2_code, pl7_level3_code, pl7_level4_code, pl7_level5_code, pl7_level6_code, pl7_level7_code),
+
+        -- Product hierarchy level 8
+        CONSTRAINT fk_im_prd_master_d1_level8
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3, prmd1_level4, prmd1_level5, prmd1_level6, prmd1_level7, prmd1_level8)
+            REFERENCES public.im_prd_level8 (pl8_line_code, pl8_level2_code, pl8_level3_code, pl8_level4_code, pl8_level5_code, pl8_level6_code, pl8_level7_code, pl8_level8_code),
+
+        -- Product hierarchy level 9
+        CONSTRAINT fk_im_prd_master_d1_level9
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3, prmd1_level4, prmd1_level5, prmd1_level6, prmd1_level7, prmd1_level8, prmd1_level9)
+            REFERENCES public.im_prd_level9 (pl9_line_code, pl9_level2_code, pl9_level3_code, pl9_level4_code, pl9_level5_code, pl9_level6_code, pl9_level7_code, pl9_level8_code, pl9_level9_code),
+
+        -- Product hierarchy level 10
+        CONSTRAINT fk_im_prd_master_d1_level10
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3, prmd1_level4, prmd1_level5, prmd1_level6, prmd1_level7, prmd1_level8, prmd1_level9, prmd1_level10)
+            REFERENCES public.im_prd_level10 (pl10_line_code, pl10_level2_code, pl10_level3_code, pl10_level4_code, pl10_level5_code, pl10_level6_code, pl10_level7_code, pl10_level8_code, pl10_level9_code, pl10_level10_code),
+
+        -- Product hierarchy level 11
+        CONSTRAINT fk_im_prd_master_d1_level11
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3, prmd1_level4, prmd1_level5, prmd1_level6, prmd1_level7, prmd1_level8, prmd1_level9, prmd1_level10, prmd1_level11)
+            REFERENCES public.im_prd_level11 (pl11_line_code, pl11_level2_code, pl11_level3_code, pl11_level4_code, pl11_level5_code, pl11_level6_code, pl11_level7_code, pl11_level8_code, pl11_level9_code, pl11_level10_code, pl11_level11_code),
+
+        -- Product hierarchy level 12
+        CONSTRAINT fk_im_prd_master_d1_level12
+            FOREIGN KEY (prmd1_line, prmd1_level2, prmd1_level3, prmd1_level4, prmd1_level5, prmd1_level6, prmd1_level7, prmd1_level8, prmd1_level9, prmd1_level10, prmd1_level11, prmd1_level12)
+            REFERENCES public.im_prd_level12 (pl12_line_code, pl12_level2_code, pl12_level3_code, pl12_level4_code, pl12_level5_code, pl12_level6_code, pl12_level7_code, pl12_level8_code, pl12_level9_code, pl12_level10_code, pl12_level11_code, pl12_level12_code),
+
+        -- Audit
+        CONSTRAINT fk_im_prd_master_d1_created_by
+            FOREIGN KEY (created_by) REFERENCES public.users(id),
+
+        CONSTRAINT fk_im_prd_master_d1_updated_by
+            FOREIGN KEY (updated_by) REFERENCES public.users(id)
     );
 
 Note : 
 1. ikuti yang sudah ada.
 2. setiap menu harus independen.
 3. migrtion: harus bisa di postgre dan sqlserver
-4. references modul csm_new dan csm_save.
+4. references modul di folder example new.php dan save.php
+5. untuk im_prd_pack_type, im_prd_pack_size dan im_prd_season buatkan menu baru.

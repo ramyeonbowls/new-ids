@@ -31,6 +31,8 @@ use App\Http\Controllers\GeneralMaster\PO\POReturnTypeController;
 use App\Http\Controllers\GeneralMaster\PO\PurchaseOrderTypeController;
 use App\Http\Controllers\GeneralMaster\PO\PurchaseRequisitionTypeController;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ModelProductController;
+use App\Http\Controllers\GeneralMaster\ProductMaster\PackSizeController;
+use App\Http\Controllers\GeneralMaster\ProductMaster\PackTypeController;
 use App\Http\Controllers\GeneralMaster\ProductMaster\PriceTypeController;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel10Controller;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel11Controller;
@@ -44,6 +46,8 @@ use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel7Contr
 use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel8Controller;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLevel9Controller;
 use App\Http\Controllers\GeneralMaster\ProductMaster\ProductHierarchyLineController;
+use App\Http\Controllers\GeneralMaster\ProductMaster\ProductMasterController;
+use App\Http\Controllers\GeneralMaster\ProductMaster\SeasonController;
 use App\Http\Controllers\GeneralMaster\ProductMaster\UOMMasterController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerBeatController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Customer\CustomerCategoryController;
@@ -72,6 +76,8 @@ use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanMasterControl
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SalesmanOperationTypeController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\ShippingZoneController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Salesman\SIMTypeController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\LeadTimeMasterController;
+use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorBranchMappingController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorCategoryController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorClassificationController;
 use App\Http\Controllers\GeneralMaster\SalesOrder\Vendor\VendorMasterController;
@@ -131,6 +137,10 @@ Route::middleware('auth:api')->group(function (): void {
         'price-types' => PriceTypeController::class,
         'product-models' => ModelProductController::class,
         'uom-masters' => UOMMasterController::class,
+        'pack-types' => PackTypeController::class,
+        'pack-sizes' => PackSizeController::class,
+        'seasons' => SeasonController::class,
+        'product-masters' => ProductMasterController::class,
         'product-hierarchy-level1' => ProductHierarchyLineController::class,
         'product-hierarchy-level2' => ProductHierarchyLevel2Controller::class,
         'product-hierarchy-level3' => ProductHierarchyLevel3Controller::class,
@@ -155,6 +165,8 @@ Route::middleware('auth:api')->group(function (): void {
         'vendor-categories' => VendorCategoryController::class,
         'vendor-classifications' => VendorClassificationController::class,
         'vendor-masters' => VendorMasterController::class,
+        'lead-time-masters' => LeadTimeMasterController::class,
+        'vendor-branch-mappings' => VendorBranchMappingController::class,
         'expedisi-masters' => ExpedisiMasterController::class,
         'inventory-transaction-types' => InventoryTransactionTypeController::class,
         'inventory-transfer-types' => InventoryTransferTypeController::class,
@@ -223,6 +235,10 @@ Route::middleware('auth:api')->group(function (): void {
             'user-group-acls',
             'product-models',
             'uom-masters',
+            'pack-types',
+            'pack-sizes',
+            'seasons',
+            'product-masters',
             'product-hierarchy-level1',
             'product-hierarchy-level2',
             'product-hierarchy-level3',
@@ -247,6 +263,8 @@ Route::middleware('auth:api')->group(function (): void {
             'vendor-categories',
             'vendor-classifications',
             'vendor-masters',
+            'lead-time-masters',
+            'vendor-branch-mappings',
             'expedisi-masters',
             'inventory-transaction-types',
             'inventory-transfer-types',
@@ -293,6 +311,9 @@ Route::middleware('auth:api')->group(function (): void {
     Route::get('/customer-masters/options', [CustomerMasterController::class, 'options']);
     Route::get('/salesman-masters/options', [SalesmanMasterController::class, 'options']);
     Route::get('/vendor-masters/options', [VendorMasterController::class, 'options']);
+    Route::get('/lead-time-masters/options', [LeadTimeMasterController::class, 'options']);
+    Route::get('/vendor-branch-mappings/options', [VendorBranchMappingController::class, 'options']);
+    Route::get('/product-masters/options', [ProductMasterController::class, 'options']);
     Route::get('/warehouse-securities/warehouses', [WarehouseSecurityController::class, 'warehouses']);
 
     Route::get('/so-order-types/{id}/customer-types', [OrderTypeController::class, 'customerTypes']);

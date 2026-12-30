@@ -1,9 +1,10 @@
-import type { ComponentType } from "react"
+import { useEffect, useRef, useState, type ComponentType } from "react"
 import {
   BadgeDollarSignIcon,
   Building2Icon,
   BanknoteIcon,
   LandmarkIcon,
+  ChevronLeftIcon,
   ChevronRightIcon,
   CircleUserRoundIcon,
   HouseIcon,
@@ -12,16 +13,26 @@ import {
   OrbitIcon,
   ReceiptTextIcon,
   RulerIcon,
+  SearchIcon,
   SlidersHorizontalIcon,
   StoreIcon,
   TicketIcon,
   UserRoundIcon,
   UsersRoundIcon,
+  BookOpenIcon,
+  BoxesIcon,
+  ClipboardListIcon,
+  DatabaseIcon,
+  PackageIcon,
+  ShoppingCartIcon,
+  WalletIcon,
+  WarehouseIcon,
 } from "lucide-react"
-import { Link, useLocation } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 
 import { NavUser } from "@/components/nav-user"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import {
   Sidebar,
   SidebarContent,
@@ -32,10 +43,8 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar"
 import type { User } from "@/lib/auth"
 
@@ -45,89 +54,48 @@ type MenuLeaf = {
   icon: ComponentType
 }
 
+const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent)
+
 type MenuBranch = {
   title: string
-  children: Array<MenuBranch | MenuLeaf>
-  defaultOpen?: boolean
+  children: MenuItem[]
+  icon?: ComponentType
 }
 
-function isMenuBranch(item: MenuBranch | MenuLeaf): item is MenuBranch {
+type MenuItem = MenuBranch | MenuLeaf
+
+function isMenuBranch(item: MenuItem): item is MenuBranch {
   return "children" in item
 }
 
-function NavigationBranch({
-  item,
-  pathname,
-  nested = false,
-}: {
-  item: MenuBranch
-  pathname: string
-  nested?: boolean
-}) {
-  const hasActiveChild = (children: Array<MenuBranch | MenuLeaf>): boolean =>
-    children.some((child) => (isMenuBranch(child) ? hasActiveChild(child.children) : pathname === child.url))
+// Branches leading to the page at `pathname`, outermost first.
+function findTrail(items: MenuItem[], pathname: string): MenuBranch[] | null {
+  for (const item of items) {
+    if (!isMenuBranch(item)) {
+      if (item.url === pathname) return []
+      continue
+    }
+    const trail = findTrail(item.children, pathname)
+    if (trail) return [item, ...trail]
+  }
+  return null
+}
 
-  const isOpen = item.defaultOpen || hasActiveChild(item.children)
-
-  return (
-    <Collapsible
-      defaultOpen={isOpen}
-      className="group/navigation"
-      render={nested ? <SidebarMenuSubItem /> : <SidebarMenuItem />}
-    >
-      {nested ? (
-        <CollapsibleTrigger
-          render={
-            <SidebarMenuSubButton
-              render={<button type="button" />}
-              isActive={hasActiveChild(item.children)}
-              size="sm"
-              className="w-full justify-start group-data-[collapsible=icon]:hidden"
-            />
-          }
-        >
-          <span className="truncate">{item.title}</span>
-          <ChevronRightIcon className="ml-auto size-3.5 shrink-0 transition-transform duration-200 group-data-open/navigation:rotate-90 group-data-[collapsible=icon]:hidden" />
-        </CollapsibleTrigger>
-      ) : (
-        <CollapsibleTrigger
-          render={
-            <SidebarMenuButton
-              tooltip={item.title}
-              className="h-8 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden"
-            />
-          }
-        >
-          <span className="truncate">{item.title}</span>
-          <ChevronRightIcon className="ml-auto size-3.5 shrink-0 transition-transform duration-200 group-data-open/navigation:rotate-90 group-data-[collapsible=icon]:hidden" />
-        </CollapsibleTrigger>
-      )}
-      <CollapsibleContent className="group-data-[collapsible=icon]:hidden">
-        <SidebarMenuSub>
-          {item.children.map((child) =>
-            isMenuBranch(child) ? (
-              <NavigationBranch key={child.title} item={child} pathname={pathname} nested />
-            ) : (
-              <SidebarMenuSubItem key={child.url}>
-                <SidebarMenuSubButton isActive={pathname === child.url} render={<Link to={child.url} />} size="sm">
-                  <child.icon />
-                  <span>{child.title}</span>
-                </SidebarMenuSubButton>
-              </SidebarMenuSubItem>
-            ),
-          )}
-        </SidebarMenuSub>
-      </CollapsibleContent>
-    </Collapsible>
+function flattenPages(items: MenuItem[], parents: string[] = []): Array<MenuLeaf & { parents: string[] }> {
+  return items.flatMap((item) =>
+    isMenuBranch(item) ? flattenPages(item.children, [...parents, item.title]) : [{ ...item, parents }],
   )
 }
 
 export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => void }) {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const { state, isMobile, setOpen, setOpenMobile } = useSidebar()
+  const collapsed = state === "collapsed" && !isMobile
 
   const salesOrganization: MenuBranch = {
     title: "Sales Organization",
-    defaultOpen: pathname.startsWith("/sales-organizations"),
+    icon: Building2Icon,
     children: [
       { title: "Region", url: "/sales-organizations/regions", icon: MapPinIcon },
       { title: "Entity", url: "/sales-organizations/entities", icon: Building2Icon },
@@ -137,7 +105,6 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const customer: MenuBranch = {
     title: "Customer",
-    defaultOpen: pathname.startsWith("/sales-order/customer"),
     children: [
       { title: "Customer Master", url: "/sales-order/customer/customer-masters", icon: UsersRoundIcon },
       { title: "Customer Title", url: "/sales-order/customer/customer-titles", icon: UserRoundIcon },
@@ -166,7 +133,6 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const employee: MenuBranch = {
     title: "Employee",
-    defaultOpen: pathname.startsWith("/sales-order/employee"),
     children: [
       { title: "Employee Level", url: "/sales-order/employee/employee-levels", icon: Layers3Icon },
       { title: "Employee Master", url: "/sales-order/employee/employees", icon: CircleUserRoundIcon },
@@ -175,7 +141,6 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const salesman: MenuBranch = {
     title: "Salesman",
-    defaultOpen: pathname.startsWith("/sales-order/salesman"),
     children: [
       { title: "Shipping Zone", url: "/sales-order/salesman/shipping-zones", icon: MapPinIcon },
       { title: "Salesman Category", url: "/sales-order/salesman/salesman-categories", icon: Layers3Icon },
@@ -188,30 +153,30 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const vendor: MenuBranch = {
     title: "Vendor",
-    defaultOpen: pathname.startsWith("/sales-order/vendor"),
     children: [
       { title: "Vendor Type", url: "/sales-order/vendor/vendor-types", icon: Layers3Icon },
       { title: "Vendor Category", url: "/sales-order/vendor/vendor-categories", icon: CircleUserRoundIcon },
       { title: "Vendor Classification", url: "/sales-order/vendor/vendor-classifications", icon: Building2Icon },
       { title: "Vendor Master", url: "/sales-order/vendor/vendor-masters", icon: Building2Icon },
+      { title: "Lead Time Master", url: "/sales-order/vendor/lead-time-masters", icon: Building2Icon },
+      { title: "Vendor Mapping To Branch", url: "/sales-order/vendor/vendor-branch-mappings", icon: MapPinIcon },
     ],
   }
 
   const expedisi: MenuBranch = {
     title: "Expedisi",
-    defaultOpen: pathname.startsWith("/sales-order/expedisi"),
     children: [{ title: "Expedisi Master", url: "/sales-order/expedisi/expedisi-masters", icon: Building2Icon }],
   }
 
   const salesOrder: MenuBranch = {
     title: "Sales Order",
-    defaultOpen: pathname.startsWith("/sales-order"),
+    icon: ShoppingCartIcon,
     children: [customer, employee, salesman, vendor, expedisi],
   }
 
   const inventoryMaster: MenuBranch = {
     title: "Inventory Master",
-    defaultOpen: pathname.startsWith("/inventory-master"),
+    icon: WarehouseIcon,
     children: [
       { title: "Inventory Transaction Type", url: "/inventory-master/inventory-transaction-types", icon: Layers3Icon },
       { title: "Inventory Transfer Type", url: "/inventory-master/inventory-transfer-types", icon: Layers3Icon },
@@ -223,14 +188,17 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const productMaster: MenuBranch = {
     title: "Product Master",
-    defaultOpen: pathname.startsWith("/product-master"),
+    icon: PackageIcon,
     children: [
+      { title: "Product Master", url: "/product-master/product-masters", icon: PackageIcon },
+      { title: "Pack Type", url: "/product-master/pack-types", icon: Layers3Icon },
+      { title: "Pack Size", url: "/product-master/pack-sizes", icon: RulerIcon },
+      { title: "Season", url: "/product-master/seasons", icon: Layers3Icon },
       { title: "Model Product", url: "/product-master/model-products", icon: Layers3Icon },
       { title: "Price Type", url: "/product-master/price-types", icon: BadgeDollarSignIcon },
       { title: "UOM Master", url: "/product-master/uom-masters", icon: RulerIcon },
       {
         title: "Product Hierarchy",
-        defaultOpen: pathname.startsWith("/product-master/product-hierarchy"),
         children: [
           { title: "Level 1", url: "/product-master/product-hierarchy/level1", icon: Layers3Icon },
           { title: "Level 2", url: "/product-master/product-hierarchy/level2", icon: Layers3Icon },
@@ -251,7 +219,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const taxMaster: MenuBranch = {
     title: "Tax Master",
-    defaultOpen: pathname.startsWith("/tax-master"),
+    icon: ReceiptTextIcon,
     children: [
       { title: "Master Tax", url: "/tax-master/master-taxes", icon: ReceiptTextIcon },
       { title: "Master Unit Tax", url: "/tax-master/master-unit-taxes", icon: RulerIcon },
@@ -261,7 +229,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const soMaster: MenuBranch = {
     title: "SO Master",
-    defaultOpen: pathname.startsWith("/so-master"),
+    icon: TicketIcon,
     children: [
       { title: "Invoice Type", url: "/so-master/invoice-types", icon: ReceiptTextIcon },
       { title: "Sales Order Type", url: "/so-master/sales-order-types", icon: ReceiptTextIcon },
@@ -271,7 +239,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const glMaster: MenuBranch = {
     title: "GL Master",
-    defaultOpen: pathname.startsWith("/gl-master"),
+    icon: BookOpenIcon,
     children: [
       { title: "Account Type", url: "/gl-master/account-types", icon: Layers3Icon },
       { title: "System Usage", url: "/gl-master/system-usages", icon: RulerIcon },
@@ -287,7 +255,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const apMaster: MenuBranch = {
     title: "AP Master",
-    defaultOpen: pathname.startsWith("/ap-master"),
+    icon: WalletIcon,
     children: [
       { title: "AP Type", url: "/ap-master/ap-types", icon: ReceiptTextIcon },
       { title: "AP Invoice Type", url: "/ap-master/ap-invoice-types", icon: ReceiptTextIcon },
@@ -296,7 +264,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const arMaster: MenuBranch = {
     title: "AR Master",
-    defaultOpen: pathname.startsWith("/ar-master"),
+    icon: BadgeDollarSignIcon,
     children: [
       { title: "AR General Parameter", url: "/ar-master/general-parameters", icon: SlidersHorizontalIcon },
       { title: "Biaya Materai", url: "/ar-master/materai", icon: ReceiptTextIcon },
@@ -307,7 +275,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const poMaster: MenuBranch = {
     title: "PO Master",
-    defaultOpen: pathname.startsWith("/po-master"),
+    icon: StoreIcon,
     children: [
       { title: "Purchase Order Type", url: "/po-master/purchase-order-types", icon: ReceiptTextIcon },
       { title: "Purchase Requisition Type", url: "/po-master/purchase-requisition-types", icon: ReceiptTextIcon },
@@ -317,7 +285,7 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
 
   const cbMaster: MenuBranch = {
     title: "CB Master",
-    defaultOpen: pathname.startsWith("/cb-master"),
+    icon: LandmarkIcon,
     children: [
       { title: "Bank Group", url: "/cb-master/bank-groups", icon: LandmarkIcon },
       { title: "Bank Type", url: "/cb-master/bank-types", icon: Building2Icon },
@@ -325,6 +293,128 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
       { title: "Currency Master", url: "/cb-master/currencies", icon: BanknoteIcon },
     ],
   }
+
+  const home: MenuLeaf = { title: "Home", url: "/", icon: HouseIcon }
+  const modules: MenuBranch[] = [
+    {
+      title: "General Master",
+      icon: DatabaseIcon,
+      children: [
+        { title: "User Master Group", url: "/general-master/user-master-group", icon: UsersRoundIcon },
+        salesOrganization,
+        salesOrder,
+        inventoryMaster,
+        productMaster,
+        taxMaster,
+        glMaster,
+        soMaster,
+        apMaster,
+        arMaster,
+        poMaster,
+        cbMaster,
+      ],
+    },
+    // No pages yet; add them to `children` as they are built.
+    { title: "Inventory", icon: BoxesIcon, children: [] },
+    { title: "Purchase Order", icon: ClipboardListIcon, children: [] },
+  ]
+
+  const activeTitles = (findTrail(modules, pathname) ?? []).map((branch) => branch.title)
+  const [nav, setNav] = useState({ pathname, titles: activeTitles, back: false })
+  const [query, setQuery] = useState("")
+  const searchRef = useRef<HTMLInputElement>(null)
+
+  // Follow the current page whenever the route changes.
+  if (nav.pathname !== pathname) {
+    setNav({ pathname, titles: activeTitles, back: false })
+    setQuery("")
+  }
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return
+      event.preventDefault()
+      if (isMobile) setOpenMobile(true)
+      else setOpen(true)
+      // Wait for the sidebar to mount or expand before focusing.
+      setTimeout(() => searchRef.current?.focus(), 100)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [isMobile, setOpen, setOpenMobile])
+
+  // Resolve the drill-down path; the collapsed icon rail always shows level 1.
+  const trail: MenuBranch[] = []
+  let items: MenuItem[] = modules
+  for (const title of collapsed ? [] : nav.titles) {
+    const branch = items.find((item): item is MenuBranch => isMenuBranch(item) && item.title === title)
+    if (!branch) break
+    trail.push(branch)
+    items = branch.children
+  }
+  const current = trail.at(-1)
+
+  const search = collapsed ? "" : query.trim().toLowerCase()
+  const results = search
+    ? flattenPages([home, ...modules]).filter((page) =>
+        [...page.parents, page.title].join(" ").toLowerCase().includes(search),
+      )
+    : []
+
+  function goTo(titles: string[], back = false) {
+    setNav({ pathname, titles, back })
+  }
+
+  function selectPage() {
+    setQuery("")
+    setOpenMobile(false)
+  }
+
+  function renderItem(item: MenuItem, parents?: string[]) {
+    if (isMenuBranch(item)) {
+      return (
+        <SidebarMenuItem key={item.title}>
+          <SidebarMenuButton
+            tooltip={item.title}
+            isActive={activeTitles[trail.length] === item.title}
+            onClick={() => {
+              if (collapsed) setOpen(true)
+              goTo([...trail.map((branch) => branch.title), item.title])
+            }}
+            className="h-9"
+          >
+            {item.icon ? <item.icon /> : null}
+            <span>{item.title}</span>
+            <ChevronRightIcon className="ml-auto text-muted-foreground group-data-[collapsible=icon]:hidden" />
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      )
+    }
+
+    return (
+      <SidebarMenuItem key={item.url}>
+        <SidebarMenuButton
+          tooltip={item.title}
+          isActive={pathname === item.url}
+          render={<Link to={item.url} />}
+          onClick={selectPage}
+          className={parents?.length ? "h-auto py-1.5" : "h-9"}
+        >
+          <item.icon />
+          {parents?.length ? (
+            <span className="grid min-w-0">
+              <span className="truncate">{item.title}</span>
+              <span className="truncate text-[11px] text-muted-foreground">{parents.join(" / ")}</span>
+            </span>
+          ) : (
+            <span>{item.title}</span>
+          )}
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    )
+  }
+
+  const groupLabel = "px-2 text-[11px] font-medium group-data-[collapsible=icon]:hidden"
 
   return (
     <Sidebar collapsible="icon">
@@ -338,49 +428,106 @@ export function AppSidebar({ user, onLogout }: { user: User; onLogout: () => voi
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent className="gap-1 px-1 py-2 group-data-[collapsible=icon]:px-0">
-        <SidebarGroup>
-          <SidebarGroupLabel className="px-2 text-[11px] font-medium group-data-[collapsible=icon]:hidden">
-            Workspace
-          </SidebarGroupLabel>
-          <SidebarMenu className="gap-0.5">
-            <SidebarMenuItem>
-              <SidebarMenuButton isActive={pathname === "/"} render={<Link to="/" />} tooltip="Home" className="h-9">
-                <HouseIcon />
-                <span>Home</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
-        <SidebarGroup className="pt-1">
-          <SidebarGroupLabel className="px-2 text-[11px] font-medium group-data-[collapsible=icon]:hidden">
-            General Master
-          </SidebarGroupLabel>
-          <SidebarMenu className="gap-0.5">
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                isActive={pathname === "/general-master/user-master-group"}
-                render={<Link to="/general-master/user-master-group" />}
-                tooltip="User Master Group"
-                className="h-8 text-xs"
-              >
-                <UsersRoundIcon />
-                <span>User Master Group</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <NavigationBranch item={salesOrganization} pathname={pathname} />
-            <NavigationBranch item={salesOrder} pathname={pathname} />
-            <NavigationBranch item={inventoryMaster} pathname={pathname} />
-            <NavigationBranch item={productMaster} pathname={pathname} />
-            <NavigationBranch item={taxMaster} pathname={pathname} />
-            <NavigationBranch item={glMaster} pathname={pathname} />
-            <NavigationBranch item={soMaster} pathname={pathname} />
-            <NavigationBranch item={apMaster} pathname={pathname} />
-            <NavigationBranch item={arMaster} pathname={pathname} />
-            <NavigationBranch item={poMaster} pathname={pathname} />
-            <NavigationBranch item={cbMaster} pathname={pathname} />
-          </SidebarMenu>
-        </SidebarGroup>
+      <div className="px-3 pt-3 group-data-[collapsible=icon]:hidden">
+        <InputGroup className="bg-input-background">
+          <InputGroupInput
+            ref={searchRef}
+            type="search"
+            aria-label="Search menu"
+            placeholder="Search..."
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setQuery("")
+              if (event.key === "Enter" && results[0]) {
+                navigate(results[0].url)
+                selectPage()
+              }
+            }}
+          />
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            <KbdGroup>
+              <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
+              <Kbd>K</Kbd>
+            </KbdGroup>
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+      <SidebarContent className="gap-1 overflow-x-hidden px-1 py-2 group-data-[collapsible=icon]:px-0">
+        {search ? (
+          <SidebarGroup>
+            <SidebarGroupLabel className={groupLabel}>Search results</SidebarGroupLabel>
+            {results.length ? (
+              <SidebarMenu className="gap-0.5">{results.map((page) => renderItem(page, page.parents))}</SidebarMenu>
+            ) : (
+              <p className="px-2 text-xs text-muted-foreground">No menu found.</p>
+            )}
+          </SidebarGroup>
+        ) : (
+          <div
+            key={trail.map((branch) => branch.title).join("/")}
+            className={`animate-in duration-200 fade-in motion-reduce:animate-none ${nav.back ? "slide-in-from-left-8" : "slide-in-from-right-8"}`}
+          >
+            {current ? (
+              <SidebarGroup>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      onClick={() =>
+                        goTo(
+                          trail.slice(0, -1).map((branch) => branch.title),
+                          true,
+                        )
+                      }
+                      className="h-9 text-muted-foreground"
+                    >
+                      <ChevronLeftIcon />
+                      <span>Back</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+                {trail.length > 1 ? (
+                  <nav aria-label="Menu path" className="flex flex-wrap gap-1 px-2 text-[11px] text-muted-foreground">
+                    {trail.slice(0, -1).map((branch, index) => (
+                      <button
+                        key={branch.title}
+                        type="button"
+                        className="hover:text-sidebar-foreground hover:underline"
+                        onClick={() =>
+                          goTo(
+                            trail.slice(0, index + 1).map((item) => item.title),
+                            true,
+                          )
+                        }
+                      >
+                        {branch.title} /
+                      </button>
+                    ))}
+                  </nav>
+                ) : null}
+                <SidebarGroupLabel className="px-2 text-sm font-semibold text-sidebar-foreground">
+                  {current.title}
+                </SidebarGroupLabel>
+                <SidebarMenu className="gap-0.5">{items.map((item) => renderItem(item))}</SidebarMenu>
+                {items.length ? null : <p className="px-2 text-xs text-muted-foreground">No menu yet.</p>}
+              </SidebarGroup>
+            ) : (
+              <>
+                <SidebarGroup>
+                  <SidebarGroupLabel className={groupLabel}>Workspace</SidebarGroupLabel>
+                  <SidebarMenu className="gap-0.5">{renderItem(home)}</SidebarMenu>
+                </SidebarGroup>
+                <SidebarGroup className="pt-1">
+                  <SidebarGroupLabel className={groupLabel}>Modules</SidebarGroupLabel>
+                  <SidebarMenu className="gap-0.5">{items.map((item) => renderItem(item))}</SidebarMenu>
+                </SidebarGroup>
+              </>
+            )}
+          </div>
+        )}
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={user} onLogout={onLogout} />

@@ -17,6 +17,26 @@ const CustomerTitlePage = lazy(() =>
 const PriceTypePage = lazy(() =>
   import("@/features/general-master/product-master/price-type").then((module) => ({ default: module.PriceTypePage })),
 )
+const ProductMasterPage = lazy(() =>
+  import("@/features/general-master/product-master/product-master").then((module) => ({
+    default: module.ProductMasterPage,
+  })),
+)
+const PackTypePage = lazy(() =>
+  import("@/features/general-master/product-master/pack-type").then((module) => ({
+    default: module.PackTypePage,
+  })),
+)
+const PackSizePage = lazy(() =>
+  import("@/features/general-master/product-master/pack-size").then((module) => ({
+    default: module.PackSizePage,
+  })),
+)
+const SeasonPage = lazy(() =>
+  import("@/features/general-master/product-master/season").then((module) => ({
+    default: module.SeasonPage,
+  })),
+)
 const ModelProductPage = lazy(() =>
   import("@/features/general-master/product-master/model-product").then((module) => ({
     default: module.ModelProductPage,
@@ -212,6 +232,16 @@ const SalesmanMasterPage = lazy(() =>
     default: module.SalesmanMasterPage,
   })),
 )
+const LeadTimeMasterPage = lazy(() =>
+  import("@/features/general-master/sales-order/vendor/lead-time-master").then((module) => ({
+    default: module.LeadTimeMasterPage,
+  })),
+)
+const VendorBranchMappingPage = lazy(() =>
+  import("@/features/general-master/sales-order/vendor/vendor-branch-mapping").then((module) => ({
+    default: module.VendorBranchMappingPage,
+  })),
+)
 const VendorTypePage = lazy(() =>
   import("@/features/general-master/sales-order/vendor/vendor-type").then((module) => ({
     default: module.VendorTypePage,
@@ -367,6 +397,10 @@ export {
   CustomerTitlePage,
   PriceTypePage,
   ModelProductPage,
+  ProductMasterPage,
+  PackTypePage,
+  PackSizePage,
+  SeasonPage,
   UOMMasterPage,
   ProductHierarchyLevel1Page,
   ProductHierarchyLevel2Page,
@@ -405,6 +439,8 @@ export {
   SalesmanOperationTypePage,
   SalesmanMasterPage,
   CustomerMasterPage,
+  LeadTimeMasterPage,
+  VendorBranchMappingPage,
   VendorTypePage,
   VendorCategoryPage,
   VendorClassificationPage,

@@ -9,6 +9,10 @@ import { BranchPage } from "@/routes/lazy-pages"
 import { CustomerTitlePage } from "@/routes/lazy-pages"
 import { PriceTypePage } from "@/routes/lazy-pages"
 import { ModelProductPage } from "@/routes/lazy-pages"
+import { ProductMasterPage } from "@/routes/lazy-pages"
+import { PackTypePage } from "@/routes/lazy-pages"
+import { PackSizePage } from "@/routes/lazy-pages"
+import { SeasonPage } from "@/routes/lazy-pages"
 import { UOMMasterPage } from "@/routes/lazy-pages"
 import { ProductHierarchyLevel1Page } from "@/routes/lazy-pages"
 import { ProductHierarchyLevel2Page } from "@/routes/lazy-pages"
@@ -46,6 +50,8 @@ import { SalesmanGroupPage } from "@/routes/lazy-pages"
 import { SIMTypePage } from "@/routes/lazy-pages"
 import { SalesmanOperationTypePage } from "@/routes/lazy-pages"
 import { SalesmanMasterPage } from "@/routes/lazy-pages"
+import { LeadTimeMasterPage } from "@/routes/lazy-pages"
+import { VendorBranchMappingPage } from "@/routes/lazy-pages"
 import { VendorTypePage } from "@/routes/lazy-pages"
 import { VendorCategoryPage } from "@/routes/lazy-pages"
 import { VendorClassificationPage } from "@/routes/lazy-pages"
@@ -483,6 +489,22 @@ export function AppRoutes({ user }: { user: User }) {
         }
       />
       <Route
+        path="/sales-order/vendor/lead-time-masters"
+        element={
+          <Suspense fallback={<p role="status">Loading Lead Time Master...</p>}>
+            <LeadTimeMasterPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/sales-order/vendor/vendor-branch-mappings"
+        element={
+          <Suspense fallback={<p role="status">Loading Vendor Mapping To Branch...</p>}>
+            <VendorBranchMappingPage />
+          </Suspense>
+        }
+      />
+      <Route
         path="/sales-order/vendor/vendor-types"
         element={
           <Suspense
@@ -791,6 +813,38 @@ export function AppRoutes({ user }: { user: User }) {
         element={
           <Suspense fallback={<p role="status">Loading Currency Master...</p>}>
             <CurrencyMasterPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/product-master/product-masters"
+        element={
+          <Suspense fallback={<p role="status">Loading Product Master...</p>}>
+            <ProductMasterPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/product-master/pack-types"
+        element={
+          <Suspense fallback={<p role="status">Loading Pack Type...</p>}>
+            <PackTypePage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/product-master/pack-sizes"
+        element={
+          <Suspense fallback={<p role="status">Loading Pack Size...</p>}>
+            <PackSizePage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/product-master/seasons"
+        element={
+          <Suspense fallback={<p role="status">Loading Season...</p>}>
+            <SeasonPage />
           </Suspense>
         }
       />
