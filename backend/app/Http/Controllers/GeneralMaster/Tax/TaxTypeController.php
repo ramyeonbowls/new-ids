@@ -52,7 +52,7 @@ class TaxTypeController extends Controller
             $taxType = TaxType::create([...$validated['master'], 'created_by' => $request->user()->id]);
             $this->replaceDetails($taxType, $validated['details'], $request->user()->id);
 
-            return response()->json(['data' => $taxType->fresh('details')], 201);
+            return $this->success($taxType->fresh('details'null, null, 201);
         });
     }
 
@@ -65,7 +65,7 @@ class TaxTypeController extends Controller
             $taxType->update([...$validated['master'], 'updated_by' => $request->user()->id]);
             $this->replaceDetails($taxType, $validated['details'], $request->user()->id);
 
-            return response()->json(['data' => $taxType->fresh('details')]);
+            return $this->success($taxType->fresh('details')]);
         });
     }
 
@@ -78,7 +78,7 @@ class TaxTypeController extends Controller
             $taxType->delete();
         });
 
-        return response()->json(['message' => 'Tax type deleted successfully.']);
+        return $this->success(null, 'Tax type deleted successfully.']);
     }
 
     private function validatePayload(Request $request, ?TaxType $taxType = null): array
@@ -107,7 +107,7 @@ class TaxTypeController extends Controller
     {
         $rows = TaxType::query()->with('details')->orderBy('gmp_kode')->get();
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows]);
     }
 
     public function import(Request $request): JsonResponse
@@ -125,7 +125,7 @@ class TaxTypeController extends Controller
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     private function replaceDetails(TaxType $taxType, array $details, int $userId): void

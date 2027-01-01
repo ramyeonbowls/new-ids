@@ -85,14 +85,14 @@ class CustomerMasterController extends Controller
 
     public function store(Request $request): JsonResponse
     {
-        return response()->json(['data' => $this->save($request->all(), $request->user()->id)], 201);
+        return $this->success($this->save($request->all(), $request->user()->id, null, null, 201);
     }
 
     public function update(Request $request, string $id): JsonResponse
     {
         $customer = CustomerMaster::query()->findOrFail($id);
 
-        return response()->json(['data' => $this->save($request->all(), $request->user()->id, $customer)]);
+        return $this->success($this->save($request->all(), $request->user()->id, $customer)]);
     }
 
     public function destroy(string $id): JsonResponse
@@ -116,7 +116,7 @@ class CustomerMasterController extends Controller
             $customer->delete();
         });
 
-        return response()->json(['message' => 'Customer deleted successfully.']);
+        return $this->success(null, 'Customer deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -134,12 +134,12 @@ class CustomerMasterController extends Controller
             }
         });
 
-        return response()->json(['imported' => count($payload['rows'])]);
+        return $this->success(['imported' => count($payload['rows'])]);
     }
 
     public function export(): JsonResponse
     {
-        return response()->json(['data' => CustomerMaster::query()->orderBy('cm_cust_code1')->get(self::EXPORT_FIELDS)]);
+        return $this->success(CustomerMaster::query()->orderBy('cm_cust_code1')->get(self::EXPORT_FIELDS)]);
     }
 
     /**

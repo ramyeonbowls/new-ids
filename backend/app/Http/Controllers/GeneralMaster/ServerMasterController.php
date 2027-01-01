@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\GeneralMaster;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\BaseController;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
-abstract class ServerMasterController extends Controller
+abstract class ServerMasterController extends BaseController
 {
     protected string $modelClass;
 
@@ -42,8 +42,18 @@ abstract class ServerMasterController extends Controller
             : 'created_at';
         $query->orderBy($sort, ($validated['direction'] ?? 'desc') === 'asc' ? 'asc' : 'desc');
 
-        return response()->json(
-            $query->paginate((int) ($validated['per_page'] ?? 10), ['*'], 'page', (int) ($validated['page'] ?? 1))
+        $perPage = (int) ($validated['per_page'] ?? 10);
+        $page = (int) ($validated['page'] ?? 1);
+        $paginated = $query->paginate($perPage, ['*'], 'page', $page);
+
+        return $this->paginated(
+            $paginated->items(),
+            [
+                'current_page' => $paginated->currentPage(),
+                'last_page' => $paginated->lastPage(),
+                'per_page' => $paginated->perPage(),
+                'total' => $paginated->total(),
+            ]
         );
     }
 
@@ -65,7 +75,7 @@ abstract class ServerMasterController extends Controller
         $validated = $request->validate($this->rules);
         $record = $this->modelClass::create([...$validated, 'created_by' => $request->user()->id]);
 
-        return response()->json(['data' => $record], 201);
+        return response()->json([$record], 201);
     }
 
     public function update(Request $request, string $id): JsonResponse
@@ -74,7 +84,7 @@ abstract class ServerMasterController extends Controller
         $record = $this->modelClass::query()->findOrFail($id);
         $record->update([...$validated, 'updated_by' => $request->user()->id]);
 
-        return response()->json(['data' => $record->fresh()]);
+        return $this->success($record->fresh());
     }
 
     public function destroy(Request $request, string $id): JsonResponse
@@ -82,7 +92,7 @@ abstract class ServerMasterController extends Controller
         $record = $this->modelClass::query()->findOrFail($id);
         $record->delete();
 
-        return response()->json(['message' => 'Record deleted successfully.']);
+        return $this->success(null, 'Record deleted successfully.');
     }
 
     public function import(Request $request): JsonResponse
@@ -93,10 +103,10 @@ abstract class ServerMasterController extends Controller
         foreach ($payload['rows'] as $index => $row) {
             $validator = Validator::make($row, $this->rules);
             if ($validator->fails()) {
-                return response()->json([
-                    'message' => 'Invalid data in row '.($index + 2),
-                    'errors' => $validator->errors(),
-                ], 422);
+                return $this->validationError(
+                    $validator->errors()->toArray(),
+                    'Invalid data in row '.($index + 2)
+                );
             }
 
             $data = $validator->validated();
@@ -112,7 +122,7 @@ abstract class ServerMasterController extends Controller
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return response()->json([\'data\' => ['imported' => $imported]);
     }
 
     public function export(Request $request): JsonResponse
@@ -121,6 +131,6 @@ abstract class ServerMasterController extends Controller
             ->orderBy($this->uniqueKey[0])
             ->get($this->fields);
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows);
     }
 }

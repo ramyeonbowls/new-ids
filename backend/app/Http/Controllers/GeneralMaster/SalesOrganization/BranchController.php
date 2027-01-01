@@ -117,7 +117,7 @@ class BranchController extends Controller
         $validated = $request->validate(self::RULES);
         $branch = Branch::create([...$validated, 'created_by' => $request->user()->id]);
 
-        return response()->json(['data' => $branch], 201);
+        return $this->success($branchnull, null, 201);
     }
 
     public function update(Request $request, Branch $branch): JsonResponse
@@ -125,14 +125,14 @@ class BranchController extends Controller
         $validated = $request->validate(self::RULES);
         $branch->update([...$validated, 'updated_by' => $request->user()->id]);
 
-        return response()->json(['data' => $branch->fresh()]);
+        return $this->success($branch->fresh()]);
     }
 
     public function destroy(Branch $branch): JsonResponse
     {
         $branch->delete();
 
-        return response()->json(['message' => 'Branch deleted successfully.']);
+        return $this->success(null, 'Branch deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -156,7 +156,7 @@ class BranchController extends Controller
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     public function export(): JsonResponse

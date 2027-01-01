@@ -47,7 +47,7 @@ class CustomerTitleController extends Controller
         ]);
         $record = CustomerTitle::create([...$validated, 'created_by' => $request->user()->id]);
 
-        return response()->json(['data' => $record], 201);
+        return $this->success($recordnull, null, 201);
     }
 
     public function update(Request $request, CustomerTitle $customerTitle): JsonResponse
@@ -59,14 +59,14 @@ class CustomerTitleController extends Controller
         ]);
         $customerTitle->update([...$validated, 'updated_by' => $request->user()->id]);
 
-        return response()->json(['data' => $customerTitle->fresh()]);
+        return $this->success($customerTitle->fresh()]);
     }
 
     public function destroy(CustomerTitle $customerTitle): JsonResponse
     {
         $customerTitle->delete();
 
-        return response()->json(['message' => 'Customer title deleted successfully.']);
+        return $this->success(null, 'Customer title deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -80,10 +80,10 @@ class CustomerTitleController extends Controller
                 'ct_cust_title_desc' => ['nullable', 'string', 'max:100'],
             ]);
             if ($validator->fails()) {
-                return response()->json(['message' => 'Invalid data in row '.($index + 2), 'errors' => $validator->errors()], 422);
+                return $this->success(null, 'Invalid data in row '.($index + 2), 'errors' => $validator->errors()], 422);
             }
             $data = $validator->validated();
-            if (! empty($data['ct_cust_title_code'])) {
+            if (! empty($data['ct_cust_title_code')) {
                 CustomerTitle::updateOrCreate(
                     ['ct_cust_title_code' => $data['ct_cust_title_code']],
                     [...$data, 'created_by' => $request->user()->id, 'updated_by' => $request->user()->id]
@@ -94,7 +94,7 @@ class CustomerTitleController extends Controller
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     public function export(): JsonResponse
@@ -103,6 +103,6 @@ class CustomerTitleController extends Controller
             'ct_cust_title_code', 'ct_cust_title', 'ct_cust_title_desc',
         ]);
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows]);
     }
 }

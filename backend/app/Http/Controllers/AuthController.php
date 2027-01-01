@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
-class AuthController extends Controller
+class AuthController extends BaseController
 {
     public function login(Request $request): JsonResponse
     {
@@ -26,7 +26,7 @@ class AuthController extends Controller
         /** @var User $user */
         $user = Auth::guard('web')->user();
 
-        return response()->json([
+        return $this->success([
             'token' => $user->createToken('Frontend')->accessToken,
             'user' => $user->only(['id', 'name', 'email']),
         ])->header('Cache-Control', 'no-store');
@@ -34,7 +34,7 @@ class AuthController extends Controller
 
     public function user(Request $request): JsonResponse
     {
-        return response()->json(['user' => $request->user()->only(['id', 'name', 'email'])]);
+        return $this->success(['user' => $request->user()->only(['id', 'name', 'email'])]);
     }
 
     public function logout(Request $request): JsonResponse
@@ -42,6 +42,6 @@ class AuthController extends Controller
         $user = $request->user();
         $request->user()->token()->revoke();
 
-        return response()->json(['message' => 'Signed out successfully.']);
+        return $this->success(null, 'Signed out successfully.');
     }
 }

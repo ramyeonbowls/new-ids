@@ -94,7 +94,7 @@ class VendorBranchMappingController extends ServerMasterController
                 VendorBranchMapping::query()->firstOrCreate($validator->validated(), ['created_by' => $request->user()->id]);
             }
 
-            return response()->json(['imported' => count($payload['rows'])]);
+            return $this->success(['imported' => count($payload['rows'])]);
         });
     }
 

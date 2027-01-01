@@ -111,7 +111,7 @@ class SalesmanMasterController extends Controller
             $this->replaceProductLines($master, $validated['product_lines'], $request->user()->id, false);
             $this->replaceAreas($master, $validated['areas'] ?? [], $request->user()->id);
 
-            return response()->json(['data' => $master->fresh(['productLines', 'areas'])], 201);
+            return $this->success($master->fresh(['productLines', 'areas']null, null, 201);
         });
     }
 
@@ -150,7 +150,7 @@ class SalesmanMasterController extends Controller
             $this->replaceProductLines($master, $validated['product_lines'], $request->user()->id, true);
             $this->replaceAreas($master, $validated['areas'] ?? [], $request->user()->id);
 
-            return response()->json(['data' => $master->fresh(['productLines', 'areas'])]);
+            return $this->success($master->fresh(['productLines', 'areas'])]);
         });
     }
 
@@ -175,7 +175,7 @@ class SalesmanMasterController extends Controller
             $master->delete();
         });
 
-        return response()->json(['message' => 'Salesman master deleted successfully.']);
+        return $this->success(null, 'Salesman master deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -202,7 +202,7 @@ class SalesmanMasterController extends Controller
             });
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     public function export(Request $request): JsonResponse
@@ -214,7 +214,7 @@ class SalesmanMasterController extends Controller
             ->orderBy('gms_salesman_id')
             ->get(self::MASTER_FIELDS);
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows]);
     }
 
     private function validatePayload(Request $request, ?SalesmanMaster $master = null): array

@@ -25,7 +25,7 @@ class ARPaymentController extends ServerMasterController
     {
         $validated = $request->validate($this->paymentRules());
 
-        return response()->json(['data' => $this->save(new ARPayment, $validated, $request->user()->id)], 201);
+        return response()->json([$this->save(new ARPayment, $validated, $request->user()->id], 201);
     }
 
     public function update(Request $request, string $id): JsonResponse
@@ -33,7 +33,7 @@ class ARPaymentController extends ServerMasterController
         $payment = ARPayment::query()->findOrFail($id);
         $validated = $request->validate($this->paymentRules($payment));
 
-        return response()->json(['data' => $this->save($payment, $validated, $request->user()->id)]);
+        return $this->success($this->save($payment, $validated, $request->user()->id)]);
     }
 
     public function destroy(Request $request, string $id): JsonResponse
@@ -45,7 +45,7 @@ class ARPaymentController extends ServerMasterController
             $payment->delete();
         });
 
-        return response()->json(['message' => 'Record deleted successfully.']);
+        return response()->json([\'data\' => null, 'Record deleted successfully.']);
     }
 
     /** Upsert by pay_id. Rows without a "details" key keep their existing details. */
@@ -61,13 +61,13 @@ class ARPaymentController extends ServerMasterController
                 $this->save($payment, Validator::make($row, $rules)->validate(), $request->user()->id);
             }
 
-            return response()->json(['imported' => count($rows)]);
+            return $this->success(['imported' => count($rows)]);
         });
     }
 
     public function export(Request $request): JsonResponse
     {
-        return response()->json(['data' => ARPayment::query()->orderBy('pay_id')->get()]);
+        return $this->success(ARPayment::query()->orderBy('pay_id')->get()]);
     }
 
     protected function applySearch(Builder $query, string $search): void
