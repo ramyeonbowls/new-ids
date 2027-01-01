@@ -89,7 +89,7 @@ class EntityController extends Controller
         $validated = $request->validate(self::RULES);
         $entity = Entity::create([...$validated, 'created_by' => $request->user()->id]);
 
-        return response()->json(['data' => $entity], 201);
+        return $this->success($entitynull, null, 201);
     }
 
     public function update(Request $request, Entity $entity): JsonResponse
@@ -97,14 +97,14 @@ class EntityController extends Controller
         $validated = $request->validate(self::RULES);
         $entity->update([...$validated, 'updated_by' => $request->user()->id]);
 
-        return response()->json(['data' => $entity->fresh()]);
+        return $this->success($entity->fresh()]);
     }
 
     public function destroy(Entity $entity): JsonResponse
     {
         $entity->delete();
 
-        return response()->json(['message' => 'Entity deleted successfully.']);
+        return $this->success(null, 'Entity deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -128,11 +128,11 @@ class EntityController extends Controller
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     public function export(): JsonResponse
     {
-        return response()->json(['data' => Entity::query()->orderBy('ge_region_id')->orderBy('ge_entity_id')->get(self::FILLABLE)]);
+        return $this->success(Entity::query()->orderBy('ge_region_id')->orderBy('ge_entity_id')->get(self::FILLABLE)]);
     }
 }

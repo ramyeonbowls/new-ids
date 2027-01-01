@@ -82,7 +82,7 @@ class OrderTypeController extends ServerMasterController
             'customer_flags.*.ship' => ['nullable', 'string', 'size:1', 'in:Y,N'],
             'customer_flags.*.pod' => ['nullable', 'string', 'size:1', 'in:Y,N'],
             'customer_flags.*.invoice' => ['nullable', 'string', 'size:1', 'in:Y,N'],
-        ]));
+        ));
 
         $customerTypes = $payload['customer_types'] ?? [];
         $customerFlags = $payload['customer_flags'] ?? [];
@@ -105,7 +105,7 @@ class OrderTypeController extends ServerMasterController
             }
         }
 
-        return response()->json(['data' => $record], 201);
+        return $this->success($recordnull, null, 201);
     }
 
     public function update(Request $request, string $id): JsonResponse
@@ -119,7 +119,7 @@ class OrderTypeController extends ServerMasterController
             'customer_flags.*.ship' => ['nullable', 'string', 'size:1', 'in:Y,N'],
             'customer_flags.*.pod' => ['nullable', 'string', 'size:1', 'in:Y,N'],
             'customer_flags.*.invoice' => ['nullable', 'string', 'size:1', 'in:Y,N'],
-        ]));
+        ));
 
         $customerTypes = $payload['customer_types'] ?? [];
         $customerFlags = $payload['customer_flags'] ?? [];
@@ -146,7 +146,7 @@ class OrderTypeController extends ServerMasterController
             }
         }
 
-        return response()->json(['data' => $record->fresh()]);
+        return $this->success($record->fresh()]);
     }
 
     public function customerTypes(string $id): JsonResponse
@@ -169,6 +169,6 @@ class OrderTypeController extends ServerMasterController
         OrderTypeCf::query()->where('otc_order_type', $record->ot_order_type)->delete();
         $record->delete();
 
-        return response()->json(['message' => 'Record deleted successfully.']);
+        return $this->success(null, 'Record deleted successfully.']);
     }
 }

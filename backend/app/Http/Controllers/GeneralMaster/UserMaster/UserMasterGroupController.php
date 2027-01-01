@@ -91,7 +91,7 @@ class UserMasterGroupController extends Controller
             }
         });
 
-        return response()->json(['data' => $group], 201);
+        return $this->success($groupnull, null, 201);
     }
 
     public function menus(Request $request): JsonResponse
@@ -168,7 +168,7 @@ class UserMasterGroupController extends Controller
             $group->delete();
         });
 
-        return response()->json(['message' => 'User master group deleted successfully.']);
+        return $this->success(null, 'User master group deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -186,7 +186,7 @@ class UserMasterGroupController extends Controller
                 $menuIds = $row['menuids'] ?? $row['menuid'] ?? [];
 
                 if (is_string($menuIds)) {
-                    $menuIds = array_values(array_filter(array_map('intval', preg_split('/[,;|]/', $menuIds) ?: [])));
+                    $menuIds = array_values(array_filter(array_map('intval', preg_split('/[,;|]/', $menuIds) ?: [)));
                 }
                 if (! is_array($menuIds)) {
                     $menuIds = [];
@@ -222,7 +222,7 @@ class UserMasterGroupController extends Controller
             }
         });
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     public function export(): JsonResponse
@@ -241,6 +241,6 @@ class UserMasterGroupController extends Controller
             ];
         });
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows]);
     }
 }

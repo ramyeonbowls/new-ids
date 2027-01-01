@@ -66,7 +66,7 @@ class APInvoiceTypeController extends ServerMasterController
         $validated = $request->validate($this->rules);
         $record = $this->modelClass::create([...$validated, 'ait_ap_acc_entity_id' => '', 'created_by' => $request->user()->id]);
 
-        return response()->json(['data' => $record], 201);
+        return $this->success($recordnull, null, 201);
     }
 
     public function import(Request $request): JsonResponse
@@ -77,7 +77,7 @@ class APInvoiceTypeController extends ServerMasterController
         foreach ($payload['rows'] as $index => $row) {
             $validator = Validator::make($row, $this->rules);
             if ($validator->fails()) {
-                return response()->json(['message' => 'Invalid data in row '.($index + 2), 'errors' => $validator->errors()], 422);
+                return $this->success(null, 'Invalid data in row '.($index + 2), 'errors' => $validator->errors()], 422);
             }
 
             $data = $validator->validated();
@@ -90,6 +90,6 @@ class APInvoiceTypeController extends ServerMasterController
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 }

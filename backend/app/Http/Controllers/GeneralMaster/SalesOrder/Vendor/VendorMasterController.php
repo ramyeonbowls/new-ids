@@ -103,7 +103,7 @@ class VendorMasterController extends Controller
             $vendor = VendorMaster::create([...$validated['master'], 'created_by' => $request->user()->id]);
             $this->replaceDetails($vendor, $validated, $request->user()->id);
 
-            return response()->json(['data' => $vendor->fresh(['banks', 'products', 'guarantees'])], 201);
+            return $this->success($vendor->fresh(['banks', 'products', 'guarantees']null, null, 201);
         });
     }
 
@@ -121,7 +121,7 @@ class VendorMasterController extends Controller
             $vendor->update([...$validated['master'], 'updated_by' => $request->user()->id]);
             $this->replaceDetails($vendor, $validated, $request->user()->id);
 
-            return response()->json(['data' => $vendor->fresh(['banks', 'products', 'guarantees'])]);
+            return $this->success($vendor->fresh(['banks', 'products', 'guarantees'])]);
         });
     }
 
@@ -136,7 +136,7 @@ class VendorMasterController extends Controller
             $vendor->delete();
         });
 
-        return response()->json(['message' => 'Vendor master deleted successfully.']);
+        return $this->success(null, 'Vendor master deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -157,14 +157,14 @@ class VendorMasterController extends Controller
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     public function export(Request $request): JsonResponse
     {
         $rows = VendorMaster::query()->orderBy('gvm_vendor_code1')->get(self::MASTER_FIELDS);
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows]);
     }
 
     private function validatePayload(Request $request, ?VendorMaster $vendor = null): array
@@ -274,7 +274,7 @@ class VendorMasterController extends Controller
             'guarantees.*.vbg_guarantee_due_date' => ['nullable', 'date'],
             'guarantees.*.vbg_guarantee_amt' => ['nullable', 'numeric'],
             'guarantees.*.vbg_active_flag' => ['nullable', 'string', 'size:1', 'in:Y,N'],
-        ]));
+        ));
 
         $master = collect($validated)->only(self::MASTER_FIELDS)->all();
 

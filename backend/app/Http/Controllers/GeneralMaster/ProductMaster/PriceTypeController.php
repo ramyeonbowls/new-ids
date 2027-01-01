@@ -44,7 +44,7 @@ class PriceTypeController extends Controller
         ]);
         $record = PriceType::create([...$validated, 'created_by' => $request->user()->id]);
 
-        return response()->json(['data' => $record], 201);
+        return $this->success($recordnull, null, 201);
     }
 
     public function update(Request $request, PriceType $priceType): JsonResponse
@@ -55,14 +55,14 @@ class PriceTypeController extends Controller
         ]);
         $priceType->update([...$validated, 'updated_by' => $request->user()->id]);
 
-        return response()->json(['data' => $priceType->fresh()]);
+        return $this->success($priceType->fresh()]);
     }
 
     public function destroy(PriceType $priceType): JsonResponse
     {
         $priceType->delete();
 
-        return response()->json(['message' => 'Price type deleted successfully.']);
+        return $this->success(null, 'Price type deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -75,7 +75,7 @@ class PriceTypeController extends Controller
                 'ipc_desc' => ['nullable', 'string', 'max:30'],
             ]);
             if ($validator->fails()) {
-                return response()->json(['message' => 'Invalid data in row '.($index + 2), 'errors' => $validator->errors()], 422);
+                return $this->success(null, 'Invalid data in row '.($index + 2), 'errors' => $validator->errors()], 422);
             }
             $data = $validator->validated();
             PriceType::updateOrCreate(
@@ -85,13 +85,13 @@ class PriceTypeController extends Controller
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     public function export(): JsonResponse
     {
         $rows = PriceType::query()->orderBy('ipc_code')->get(['ipc_code', 'ipc_desc']);
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows]);
     }
 }

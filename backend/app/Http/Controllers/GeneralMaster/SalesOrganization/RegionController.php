@@ -58,7 +58,7 @@ class RegionController extends Controller
 
         $region = Region::create([...$validated, 'created_by' => $request->user()->id]);
 
-        return response()->json(['data' => $region], 201);
+        return $this->success($regionnull, null, 201);
     }
 
     public function update(Request $request, Region $region): JsonResponse
@@ -72,14 +72,14 @@ class RegionController extends Controller
 
         $region->update([...$validated, 'updated_by' => $request->user()->id]);
 
-        return response()->json(['data' => $region->fresh()]);
+        return $this->success($region->fresh()]);
     }
 
     public function destroy(Region $region): JsonResponse
     {
         $region->delete();
 
-        return response()->json(['message' => 'Region deleted successfully.']);
+        return $this->success(null, 'Region deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -109,7 +109,7 @@ class RegionController extends Controller
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     public function export(): JsonResponse
@@ -118,6 +118,6 @@ class RegionController extends Controller
             ->orderBy('rg_region_code')
             ->get(['rg_region_code', 'rg_region_desc', 'rg_region_short', 'rg_pin']);
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows]);
     }
 }

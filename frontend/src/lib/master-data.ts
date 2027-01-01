@@ -1,5 +1,6 @@
 import { queryClient } from "@/lib/query-client"
 import { notifyAction, notifyValidation } from "@/lib/action-notifications"
+import { request as apiRequest, normalizeResponse, ApiResponse } from "@/lib/api-adapter"
 
 const TOKEN_KEY = "ids.auth.token"
 
@@ -27,26 +28,26 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
       ...options.headers,
     },
   })
-  const data = await response.json().catch(() => null)
+  
+  const rawData = await response.json().catch(() => null)
+  
+  // Normalize response to new format
+  const data = normalizeResponse<T>(rawData)
+  
   if (!response.ok) {
-    if (typeof data === "object" && data !== null && "errors" in data) {
+    if (data.errors) {
       notifyValidation(data.errors)
     } else {
       notifyAction(
         "error",
         "Action failed",
-        typeof data === "object" && data !== null && "message" in data && typeof data.message === "string"
-          ? data.message
-          : "Request failed.",
+        data.message ?? "Request failed.",
       )
     }
-    throw new Error(
-      typeof data === "object" && data !== null && "message" in data && typeof data.message === "string"
-        ? data.message
-        : "Request failed.",
-    )
+    throw new Error(data.message || "Request failed.")
   }
-  return data as T
+  
+  return data as any
 }
 
 export function listMasterData<T>(path: string, params: URLSearchParams) {
@@ -54,10 +55,25 @@ export function listMasterData<T>(path: string, params: URLSearchParams) {
   return queryClient.fetchQuery({
     queryKey: key,
     staleTime: 30_000,
-    queryFn: () =>
-      request<{ data: T[]; current_page: number; last_page: number; per_page: number; total: number }>(
+    queryFn: async () => {
+      const response = await request<ApiResponse<T[]>>(
         `/api/${path}?${params.toString()}`,
-      ),
+      )
+      
+      // Handle both new and old format
+      if (response.meta?.pagination) {
+        return {
+          data: response.data,
+          current_page: response.meta.pagination.current_page,
+          last_page: response.meta.pagination.last_page,
+          per_page: response.meta.pagination.per_page,
+          total: response.meta.pagination.total,
+        }
+      }
+      
+      // Fallback for old format that might not be wrapped
+      return response as any
+    },
   })
 }
 

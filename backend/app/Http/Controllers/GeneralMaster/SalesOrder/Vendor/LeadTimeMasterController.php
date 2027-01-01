@@ -103,7 +103,7 @@ class LeadTimeMasterController extends ServerMasterController
                 $record->fill([...$data, $record->exists ? 'updated_by' : 'created_by' => $request->user()->id])->save();
             }
 
-            return response()->json(['imported' => count($payload['rows'])]);
+            return $this->success(['imported' => count($payload['rows'])]);
         });
     }
 

@@ -15,7 +15,7 @@ class WarehouseSecurityController extends Controller
     {
         $users = DB::table('users')->select('id', 'name', 'email')->orderBy('name')->limit(500)->get();
 
-        return response()->json(['data' => $users]);
+        return $this->success($users]);
     }
 
     public function warehouses(): JsonResponse
@@ -26,7 +26,7 @@ class WarehouseSecurityController extends Controller
             ->limit(500)
             ->get();
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows]);
     }
 
     public function index(Request $request): JsonResponse
@@ -71,7 +71,7 @@ class WarehouseSecurityController extends Controller
             }
         });
 
-        return response()->json(['data' => $records], 201);
+        return $this->success($recordsnull, null, 201);
     }
 
     public function update(Request $request, string $id): JsonResponse
@@ -100,14 +100,14 @@ class WarehouseSecurityController extends Controller
             $record->delete();
         });
 
-        return response()->json(['data' => $record->fresh()], 200);
+        return $this->success($record->fresh());
     }
 
     public function destroy(Request $request, string $id): JsonResponse
     {
         WarehouseSecurity::query()->findOrFail($id)->delete();
 
-        return response()->json(['message' => 'Record deleted successfully.']);
+        return $this->success(null, 'Record deleted successfully.']);
     }
 
     public function import(Request $request): JsonResponse
@@ -129,16 +129,16 @@ class WarehouseSecurityController extends Controller
                 'ws_receipt_entry' => $row['ws_receipt_entry'] ?? 'N',
             ];
             if (! ($row['ws_user_id'] ?? null)) {
-                return response()->json(['message' => 'Invalid data in row '.($index + 2), 'errors' => ['ws_user_id' => ['The ws user id field is required.']]], 422);
+                return $this->success(null, 'Invalid data in row '.($index + 2), 'errors' => ['ws_user_id' => ['The ws user id field is required.']]], 422);
             }
             WarehouseSecurity::updateOrCreate([
                 'ws_user_id' => $row['ws_user_id'],
-                ...array_combine(['ws_loc_region', 'ws_loc_entity', 'ws_loc_branch', 'ws_loc_id1', 'ws_loc_id2'], array_values(array_intersect_key($warehouse, array_flip(['ws_loc_region', 'ws_loc_entity', 'ws_loc_branch', 'ws_loc_id1', 'ws_loc_id2'])))),
+                ...array_combine(['ws_loc_region', 'ws_loc_entity', 'ws_loc_branch', 'ws_loc_id1', 'ws_loc_id2'], array_values(array_intersect_key($warehouse, array_flip(['ws_loc_region', 'ws_loc_entity', 'ws_loc_branch', 'ws_loc_id1', 'ws_loc_id2')))),
             ], [...$warehouse, 'ws_user_id' => $row['ws_user_id'], 'created_by' => $request->user()->id, 'updated_by' => $request->user()->id]);
             $imported++;
         }
 
-        return response()->json(['imported' => $imported]);
+        return $this->success(['imported' => $imported]);
     }
 
     public function export(): JsonResponse
@@ -149,7 +149,7 @@ class WarehouseSecurityController extends Controller
             'ws_shipment_entry', 'ws_receipt_entry',
         ]);
 
-        return response()->json(['data' => $rows]);
+        return $this->success($rows]);
     }
 
     private function assertUniqueWarehouses(array $warehouses): void

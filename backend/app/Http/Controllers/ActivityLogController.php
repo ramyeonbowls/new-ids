@@ -6,7 +6,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class ActivityLogController extends Controller
+class ActivityLogController extends BaseController
 {
     public function index(Request $request): JsonResponse
     {
@@ -38,6 +38,18 @@ class ActivityLogController extends Controller
             $query->where('activity_logs.action', $action);
         }
 
-        return response()->json($query->orderByDesc('activity_logs.created_at')->paginate((int) ($validated['per_page'] ?? 20), ['*'], 'page', (int) ($validated['page'] ?? 1)));
+        $perPage = (int) ($validated['per_page'] ?? 20);
+        $page = (int) ($validated['page'] ?? 1);
+        $paginated = $query->orderByDesc('activity_logs.created_at')->paginate($perPage, ['*'], 'page', $page);
+
+        return $this->paginated(
+            $paginated->items(),
+            [
+                'current_page' => $paginated->currentPage(),
+                'last_page' => $paginated->lastPage(),
+                'per_page' => $paginated->perPage(),
+                'total' => $paginated->total(),
+            ]
+        );
     }
 }

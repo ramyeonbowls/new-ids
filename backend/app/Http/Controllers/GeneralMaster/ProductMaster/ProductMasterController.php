@@ -50,7 +50,7 @@ class ProductMasterController extends ServerMasterController
     public function index(Request $request): JsonResponse
     {
         $page = parent::index($request)->getData(true);
-        $page['data'] = $this->withDetails(collect($page['data']))->all();
+        $page['data'] = $this->withDetails(collect($page['data'))->all();
 
         return response()->json($page);
     }
@@ -101,7 +101,7 @@ class ProductMasterController extends ServerMasterController
 
         $record = DB::transaction(fn (): ProductMaster => $this->save(new ProductMaster, $data, $request->user()->id));
 
-        return response()->json(['data' => $record], 201);
+        return $this->success($recordnull, null, 201);
     }
 
     /** The product code is the business key and cannot be changed. */
@@ -116,7 +116,7 @@ class ProductMasterController extends ServerMasterController
 
         DB::transaction(fn (): ProductMaster => $this->save($record, $data, $request->user()->id));
 
-        return response()->json(['data' => $record->fresh()]);
+        return $this->success($record->fresh()]);
     }
 
     public function destroy(Request $request, string $id): JsonResponse
@@ -134,7 +134,7 @@ class ProductMasterController extends ServerMasterController
             $record->delete();
         });
 
-        return response()->json(['message' => 'Record deleted successfully.']);
+        return $this->success(null, 'Record deleted successfully.']);
     }
 
     /** Upserts by product code. Bundling items are not part of the spreadsheet and are left as they are. */
@@ -160,7 +160,7 @@ class ProductMasterController extends ServerMasterController
                 $this->save($record, $validator->validated(), $request->user()->id);
             }
 
-            return response()->json(['imported' => count($payload['rows'])]);
+            return $this->success(['imported' => count($payload['rows'])]);
         });
     }
 
@@ -169,7 +169,7 @@ class ProductMasterController extends ServerMasterController
         $rows = ProductMaster::query()->orderBy('prm_prd_master_code')->get()->toArray();
         $columns = [...array_keys(self::MASTER_DEFAULTS), ...self::HIERARCHY_FIELDS];
 
-        return response()->json(['data' => $this->withDetails(collect($rows))
+        return $this->success($this->withDetails(collect($rows))
             ->map(fn (array $row): array => array_replace(array_fill_keys($columns, null), array_intersect_key($row, array_flip($columns))))
             ->all()]);
     }
